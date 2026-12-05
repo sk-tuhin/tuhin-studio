@@ -1,0 +1,15 @@
+{
+  "name": "sk-tuhin",
+  "description": "Tuhin Studio plugins by SK Tuhin Islam: make explainer videos with Python animation.",
+  "owner": {
+    "name": "SK Tuhin Islam"
+  },
+  "plugins": [
+    {
+      "name": "tuhin-studio",
+      "source": "./plugins/tuhin-studio",
+      "description": "Make explainer videos with Python animation (Manim, Blender, FFmpeg).",
+      "version": "0.1.0"
+    }
+  ]
+}

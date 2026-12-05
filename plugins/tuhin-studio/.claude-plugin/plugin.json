@@ -1,0 +1,19 @@
+{
+  "name": "tuhin-studio",
+  "version": "0.1.0",
+  "description": "Make explainer videos with Python animation (Manim, Blender, FFmpeg): voiceover-driven visual plans, act-by-act rendering and final assembly.",
+  "author": {
+    "name": "SK Tuhin Islam"
+  },
+  "license": "MIT",
+  "keywords": [
+    "video",
+    "animation",
+    "manim",
+    "blender",
+    "youtube",
+    "explainer"
+  ],
+  "homepage": "https://github.com/sk-tuhin/tuhin-studio",
+  "repository": "https://github.com/sk-tuhin/tuhin-studio"
+}
