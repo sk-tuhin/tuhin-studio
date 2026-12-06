@@ -112,8 +112,20 @@ Then: how many items will be installed, the approximate download size
 
 Warn when free disk space is under 8 GB or RAM is under 8 GB.
 
+**Blender is a separate yes/no choice**, because it is optional. When its
+status is `missing` or `incomplete` (older than 4.2), ask:
+**"Blender (optional, about 400 MB download, ~1 GB installed) is needed only
+for realistic 3D shots such as planets or Earth. Recommended for this
+computer: Yes/No. Install it?"**
+- Recommend **Yes** when free disk is at least 10 GB and RAM at least 8 GB;
+  otherwise **No**.
+- If `incomplete`, say the installed version is too old and installing
+  upgrades it.
+- On no: it can be added any time by running `/sk-setup` again.
+
 Ask: **"Install the missing items now?"** On no, stop and say `/sk-setup`
-can be run any time. In `check` mode, stop here.
+can be run any time. In `check` mode, stop here. Pass `blender` in
+`<ids>` only if the user said yes to Blender.
 
 ## Step 4 — Install system components
 
@@ -126,8 +138,8 @@ Run the script in `install` mode with the approved ids. Components, in order:
 | `sysdeps` | `Microsoft.VCRedist.2015+.x64` | `cairo`, `pkg-config` (brew) | `build-essential`, `pkg-config`, `libcairo2-dev`, `libpango1.0-dev` | yes |
 | `uv` | `astral-sh.uv` (fallback: official installer) | `uv` (brew) | official installer, no admin | yes |
 | `ffmpeg` | `Gyan.FFmpeg` | `ffmpeg` (brew) | `ffmpeg` | yes |
-| `latex` | `MiKTeX.MiKTeX`, auto-install of missing packages turned on | BasicTeX + Manim's LaTeX package list (tlmgr) | `texlive`, `texlive-latex-extra`, `texlive-fonts-extra`, `texlive-science`, `texlive-xetex`, `dvisvgm`, `cm-super` | yes |
-| `blender` | `BlenderFoundation.Blender` | Blender (brew cask) | `snap install blender --classic` | no — only when a video plan needs realistic 3D |
+| `latex` | `MiKTeX.MiKTeX`, then MiKTeX updates + Manim's LaTeX package list (`miktex packages require`); auto-install kept on as a backup | BasicTeX + Manim's LaTeX package list (tlmgr) | `texlive`, `texlive-latex-extra`, `texlive-fonts-extra`, `texlive-science`, `texlive-xetex`, `dvisvgm`, `cm-super` | yes |
+| `blender` | `BlenderFoundation.Blender` (upgrades an old one) | Blender (brew cask) | `snap install blender --classic` | no — optional, asked in Step 3; version 4.2 or newer |
 | `engine` | check only | check only | check only | yes — installed in Step 5 |
 
 Notes:
@@ -143,6 +155,9 @@ Notes:
 - If the user cancels a dialog or types a wrong password, the component's
   `note` says the install did not finish. Ask whether to try again, and
   rerun the script for that component.
+- Windows: MiKTeX may keep printing "So far, you have not checked for MiKTeX
+  updates" even after the script updated it. It is harmless (LaTeX still
+  succeeds); do not report it as a failure.
 - Windows: if winget is missing, the script repairs it itself. If that
   fails, it opens "App Installer" in the Microsoft Store and reports
   `pkgmgr` as `pending`; ask the user to click Get or Update, then continue.

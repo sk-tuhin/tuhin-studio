@@ -28,6 +28,7 @@ ORDER="pkgmgr git sysdeps uv ffmpeg latex blender engine"
 SYSDEPS_PKGS="build-essential pkg-config libcairo2-dev libpango1.0-dev"
 LATEX_PKGS="texlive texlive-latex-extra texlive-fonts-extra texlive-science texlive-xetex dvisvgm cm-super"
 TEX_PROBE_FILES="standalone.cls preview.sty dsfont.sty physics.sty relsize.sty"
+BLENDER_MIN="4.2"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ASKPASS=""
 ATTEMPTED=""
@@ -37,6 +38,12 @@ json_escape() { printf '%s' "$1" | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g' -e 's/\t/
 first_version() { "$@" 2>&1 | head -n 1 | grep -Eo '[0-9]+(\.[0-9]+)+' | head -n 1; }
 have() { command -v "$1" >/dev/null 2>&1; }
 pkg_installed() { dpkg-query -W -f='${Status}' "$1" 2>/dev/null | grep -q "install ok installed"; }
+# version_lt A B: true when version A is lower than B (compares major.minor.patch)
+version_lt() {
+  awk -v a="$1" -v b="$2" 'BEGIN { split(a, x, "."); split(b, y, ".");
+    for (i = 1; i <= 3; i++) { if ((x[i] + 0) < (y[i] + 0)) exit 0; if ((x[i] + 0) > (y[i] + 0)) exit 1 }
+    exit 1 }'
+}
 
 refresh_path() {
   for p in "$HOME/.local/bin" "$HOME/.cargo/bin" /snap/bin; do
@@ -97,8 +104,16 @@ check() {
         else set_state latex ok "$ver" "$exe" ""; fi
       fi ;;
     blender)
-      if have blender; then set_state blender ok "$(first_version blender --version)" "$(command -v blender)" ""
-      else set_state blender missing "" "" "Optional. Only needed for realistic 3D shots."; fi ;;
+      # Prefer the snap build: Ubuntu's apt Blender is often older than the minimum.
+      exe=""
+      if [ -x /snap/bin/blender ]; then exe=/snap/bin/blender; elif have blender; then exe="$(command -v blender)"; fi
+      if [ -z "$exe" ]; then set_state blender missing "" "" "Optional. Only needed for realistic 3D shots."
+      else
+        ver="$(first_version "$exe" --version)"
+        if version_lt "$ver" "$BLENDER_MIN"; then
+          set_state blender incomplete "$ver" "$exe" "Blender $ver is too old; Tuhin Studio needs $BLENDER_MIN or newer. Installing adds the current version (snap)."
+        else set_state blender ok "$ver" "$exe" ""; fi
+      fi ;;
     engine)
       if have tuhin; then set_state engine ok "$(first_version tuhin --version)" "$(command -v tuhin)" ""
       else set_state engine missing "" "" "Installed by sk-setup Step 5, not by this script."; fi ;;
@@ -222,7 +237,7 @@ if [ "$MODE" = "install" ]; then
   fi
   if [ -n "$SNAP_BLENDER" ]; then
     if [ -n "$ROOT_CMD" ]; then ROOT_CMD="$ROOT_CMD && "; ROOT_IDS="$ROOT_IDS,"; fi
-    ROOT_CMD="${ROOT_CMD}snap install blender --classic"
+    ROOT_CMD="${ROOT_CMD}(snap install blender --classic || snap refresh blender)"
     ROOT_IDS="${ROOT_IDS}blender"
   fi
   if [ -n "$ROOT_CMD" ]; then

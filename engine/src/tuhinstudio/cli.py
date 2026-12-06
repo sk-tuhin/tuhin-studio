@@ -8,7 +8,12 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import warnings
 from pathlib import Path
+
+# pydub 0.25.1 (the latest release) triggers harmless SyntaxWarnings on
+# Python 3.12; hide them so users only see messages that matter.
+warnings.filterwarnings("ignore", category=SyntaxWarning)
 
 from . import __version__
 from .config import ensure_config_dir, load_config, update_config
@@ -61,6 +66,22 @@ def _cmd_doctor(args: argparse.Namespace) -> int:
     return 0 if report["ok"] else 1
 
 
+def _cmd_fonts(args: argparse.Namespace) -> int:
+    from .fontlib import load_catalog
+
+    fonts = load_catalog()
+    if args.json:
+        print(json.dumps({"fonts": fonts}))
+        return 0
+    for f in fonts:
+        print(f"{f['family']}  ({f['style']}, {f['source_kind']})")
+        print(f"    mood: {', '.join(f['mood'])}")
+        print(f"    best for: {', '.join(f['best_for'])}")
+        if f.get("avoid_for"):
+            print(f"    avoid for: {', '.join(f['avoid_for'])}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="tuhin",
@@ -85,6 +106,11 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_doc.add_argument("--json", action="store_true", help="print a JSON report")
     p_doc.set_defaults(func=_cmd_doctor)
+
+    p_fonts = sub.add_parser("fonts", help="list the fonts videos can use, with their descriptions")
+    p_fonts.add_argument("action", choices=["list"], help="list: show every available font")
+    p_fonts.add_argument("--json", action="store_true", help="print JSON (used by the visual planner)")
+    p_fonts.set_defaults(func=_cmd_fonts)
     return parser
 
 

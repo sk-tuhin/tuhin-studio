@@ -1,0 +1,57 @@
+# Tuhin Studio core fonts: shipped inside the engine.
+# The visual planner reads these descriptions (`tuhin fonts list --json`)
+# to pick fonts that fit each visual. All fonts are SIL Open Font License 1.1:
+# free for commercial use and may be bundled; licenses are in licenses/.
+schema_version: 1
+fonts:
+  - id: inter
+    family: Inter
+    file: Inter.ttf
+    style: sans-serif
+    weights: [100, 200, 300, 400, 500, 600, 700, 800, 900]
+    mood: [neutral, modern, clean, clear]
+    best_for: [titles, labels, captions, on-screen text, small sizes on phones]
+    avoid_for: []
+    languages: [latin, greek, cyrillic]
+    license: OFL-1.1
+    license_file: licenses/Inter-OFL.txt
+    source: https://github.com/rsms/inter
+
+  - id: jetbrains-mono
+    family: JetBrains Mono
+    file: JetBrainsMono.ttf
+    style: monospace
+    weights: [100, 200, 300, 400, 500, 600, 700, 800]
+    mood: [technical, precise, digital]
+    best_for: [code, numbers that must line up, data tables, counters and timers]
+    avoid_for: [long sentences, emotional or story moments]
+    languages: [latin, greek, cyrillic]
+    license: OFL-1.1
+    license_file: licenses/JetBrainsMono-OFL.txt
+    source: https://github.com/JetBrains/JetBrainsMono
+
+  - id: source-serif-4
+    family: Source Serif 4
+    file: SourceSerif4.ttf
+    style: serif
+    weights: [200, 300, 400, 500, 600, 700, 800, 900]
+    mood: [classic, scholarly, elegant, serious]
+    best_for: [quotes, historical moments, chapter titles, book or paper references]
+    avoid_for: [tiny labels, playful scenes]
+    languages: [latin, greek, cyrillic]
+    license: OFL-1.1
+    license_file: licenses/SourceSerif4-OFL.txt
+    source: https://github.com/adobe-fonts/source-serif
+
+  - id: caveat
+    family: Caveat
+    file: Caveat.ttf
+    style: handwritten
+    weights: [400, 500, 600, 700]
+    mood: [friendly, casual, personal, whiteboard]
+    best_for: [annotations, arrows and side notes, hand-drawn explanations]
+    avoid_for: [long text, small sizes, formal or serious moments]
+    languages: [latin, cyrillic]
+    license: OFL-1.1
+    license_file: licenses/Caveat-OFL.txt
+    source: https://github.com/googlefonts/caveat

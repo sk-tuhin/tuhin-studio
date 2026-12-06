@@ -117,6 +117,36 @@ def test_update_config_replace_removes_keys():
     assert "final_queue" not in config.load_config()["render"]
 
 
+def test_font_catalog_matches_files():
+    from tuhinstudio import fontlib
+
+    fonts = fontlib.load_catalog()
+    assert [f["family"] for f in fonts] == ["Inter", "JetBrains Mono", "Source Serif 4", "Caveat"]
+    assert fontlib.missing_files() == []
+    for f in fonts:
+        assert (fontlib.FONTS_DIR / f["license_file"]).is_file()
+        assert f["license"] == "OFL-1.1"
+        for key in ("style", "mood", "best_for", "languages", "weights"):
+            assert f[key], f"{f['id']} has no {key}"
+
+
+def test_fonts_list_json(capsys):
+    assert cli.main(["fonts", "list", "--json"]) == 0
+    data = json.loads(capsys.readouterr().out)
+    assert {f["id"] for f in data["fonts"]} == {"inter", "jetbrains-mono", "source-serif-4", "caveat"}
+
+
+def test_pyproject_lists_direct_libraries_with_upper_bounds():
+    import tomllib
+    from pathlib import Path
+
+    pyproject = Path(__file__).resolve().parents[1] / "pyproject.toml"
+    deps = tomllib.loads(pyproject.read_text(encoding="utf-8"))["project"]["dependencies"]
+    names = {d.split(">")[0].split("<")[0].split("=")[0].strip() for d in deps}
+    assert {"manim", "manimpango", "faster-whisper", "pydub", "srt", "pillow", "numpy", "pyyaml"} <= names
+    assert all("<" in d for d in deps), "every library needs a tested upper version limit"
+
+
 @pytest.mark.parametrize(
     ("gpus", "ram", "expected"),
     [

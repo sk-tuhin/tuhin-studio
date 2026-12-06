@@ -27,14 +27,17 @@ WHISPER_MODEL = "small"
 
 _TEST_SCENE = '''\
 from manim import *
+from tuhinstudio.fontlib import register_fonts
+
+register_fonts()
 
 
 class SkDoctorCheck(Scene):
-    """5-second test: LaTeX, text, motion."""
+    """5-second test: LaTeX (with package macros), core font, motion."""
 
     def construct(self):
         eq = MathTex(r"E = mc^2", font_size=96)
-        label = Text("Tuhin Studio", font_size=40).next_to(eq, DOWN, buff=0.6)
+        label = Text("Tuhin Studio", font="Inter", weight=BOLD, font_size=40).next_to(eq, DOWN, buff=0.6)
         self.play(Write(eq), run_time=2)
         self.play(FadeIn(label, shift=UP * 0.3), run_time=1)
         self.play(eq.animate.scale(1.4).set_color(BLUE), run_time=1)
@@ -85,27 +88,71 @@ def check_ffmpeg(work: Path) -> Check:
     return Check("ffmpeg", "FFmpeg encodes video", True, version)
 
 
-def check_latex() -> Check:
+# Uses Manim's own LaTeX preamble plus macros from its key packages, so a
+# LaTeX installation that lacks packages fails here, during setup, with the
+# package name, instead of in the middle of a video.
+_LATEX_TEST_EXPR = r"\dv{x}{t} + \mathds{R} + \mathscr{L} + \lesssim \frac{a}{b}"
+
+
+def check_latex(work: Path) -> Check:
+    label = "LaTeX for equations"
     missing = [t for t in ("latex", "dvisvgm") if not system.which(t)]
     if missing:
-        return Check("latex", "LaTeX for equations", False, f"missing: {', '.join(missing)}. Run /sk-setup.")
-    return Check("latex", "LaTeX for equations", True, system.first_line(["latex", "--version"]))
+        return Check("latex", label, False, f"missing: {', '.join(missing)}. Run /sk-setup.")
+    version = system.first_line(["latex", "--version"])
+    try:
+        from manim.utils.tex_templates import TexTemplateLibrary
+
+        # Same wrapping as Manim's MathTex: the expression inside an align* environment.
+        code = TexTemplateLibrary.default.get_texcode_for_expression_in_env(_LATEX_TEST_EXPR, "align*")
+    except Exception as exc:  # noqa: BLE001
+        return Check("latex", label, False, f"could not prepare the LaTeX test: {exc}")
+    tex = work / "sk_latex_test.tex"
+    tex.write_text(code, encoding="utf-8")
+    rc, err = _run(
+        ["latex", "-interaction=nonstopmode", "-halt-on-error", f"-output-directory={work}", str(tex)],
+        timeout=600, cwd=work,
+    )
+    log = work / "sk_latex_test.log"
+    log_text = log.read_text(encoding="utf-8", errors="replace") if log.exists() else ""
+    if rc != 0 or not (work / "sk_latex_test.dvi").exists():
+        import re
+
+        files = sorted(set(re.findall(r"File `([^']+)' not found", log_text)))
+        if files:
+            return Check("latex", label, False,
+                         f"missing LaTeX packages: {', '.join(files)}. Run /sk-setup to install them.")
+        return Check("latex", label, False, _tail(log_text or err) or "LaTeX test failed")
+    return Check("latex", label, True, f"{version}; Manim's packages OK")
 
 
 def check_fonts() -> Check:
+    from . import fontlib
+
+    label = "Fonts for text"
+    lost = fontlib.missing_files()
+    if lost:
+        return Check("fonts", label, False, f"core font files missing: {', '.join(lost)}. Reinstall the engine.")
     try:
         import manimpango
 
-        count = len(manimpango.list_fonts())
+        families = fontlib.register_fonts()
+        available = set(manimpango.list_fonts())
     except Exception as exc:  # noqa: BLE001 - report any failure in plain words
-        return Check("fonts", "Fonts for text", False, f"font system did not load: {exc}")
-    if count == 0:
-        return Check("fonts", "Fonts for text", False, "no fonts found")
-    return Check("fonts", "Fonts for text", True, f"{count} fonts available")
+        return Check("fonts", label, False, f"font system did not load: {exc}")
+    expected = [f["family"] for f in fontlib.load_catalog()]
+    not_visible = [f for f in expected if f not in available or f not in families]
+    if not_visible:
+        return Check("fonts", label, False, f"fonts not usable: {', '.join(not_visible)}")
+    return Check("fonts", label, True, f"{len(expected)} core fonts ready ({', '.join(expected)})")
 
 
 def check_whisper(model: str) -> Check:
     try:
+        import logging
+
+        for noisy in ("httpx", "httpx2", "huggingface_hub"):
+            logging.getLogger(noisy).setLevel(logging.WARNING)
         from faster_whisper import WhisperModel
 
         WhisperModel(model, device="cpu", compute_type="int8")
@@ -114,11 +161,65 @@ def check_whisper(model: str) -> Check:
     return Check("whisper", "Whisper speech timing", True, f"model '{model}' ready (CPU, int8)")
 
 
-def check_blender() -> Check:
+BLENDER_MIN = (4, 2)
+
+# Renders one small frame of Blender's default scene, headless.
+_BLENDER_TEST = '''\
+import sys
+import bpy
+
+kind, out = sys.argv[sys.argv.index("--") + 1:][:2]
+scene = bpy.context.scene
+engines = bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items.keys()
+if kind == "eevee":
+    scene.render.engine = next(e for e in engines if "EEVEE" in e)
+    try:
+        scene.eevee.taa_render_samples = 4
+    except AttributeError:
+        pass
+else:
+    scene.render.engine = "CYCLES"
+    scene.cycles.device = "CPU"
+    scene.cycles.samples = 4
+scene.render.resolution_x, scene.render.resolution_y = 320, 180
+scene.render.resolution_percentage = 100
+scene.render.image_settings.file_format = "PNG"
+scene.render.filepath = out
+bpy.ops.render.render(write_still=True)
+'''
+
+
+def _blender_try(exe: str, work: Path, kind: str) -> bool:
+    script = work / "sk_blender_test.py"
+    script.write_text(_BLENDER_TEST, encoding="utf-8")
+    out = work / f"blender_{kind}.png"
+    code, _ = _run(
+        [exe, "-b", "--factory-startup", "--python-exit-code", "1", "--python", str(script), "--", kind, str(out)],
+        timeout=600, cwd=work,
+    )
+    return code == 0 and out.exists()
+
+
+def check_blender(work: Path) -> tuple[Check, bool | None]:
+    """Blender is optional. Returns the check and whether Eevee (the fast
+    renderer) works on this computer; None when Blender is not usable."""
+    label = "Blender for realistic 3D"
     exe = system.find_blender()
     if not exe:
-        return Check("blender", "Blender for realistic 3D", False, "not installed (optional)", required=False)
-    return Check("blender", "Blender for realistic 3D", True, system.first_line([exe, "--version"]), required=False)
+        return Check("blender", label, False, "not installed (optional)", required=False), None
+    line = system.first_line([exe, "--version"])
+    parts = [int(p) for p in __import__("re").findall(r"\d+", line)[:2]] or [0, 0]
+    if tuple(parts) < BLENDER_MIN:
+        return Check("blender", label, False,
+                     f"{line} is too old; version {BLENDER_MIN[0]}.{BLENDER_MIN[1]} or newer is needed. "
+                     "Run /sk-setup to upgrade.", required=False), None
+    if _blender_try(exe, work, "eevee"):
+        return Check("blender", label, True, f"{line}; 3D test render OK (Eevee)", required=False), True
+    if _blender_try(exe, work, "cycles"):
+        return Check("blender", label, True,
+                     f"{line}; the fast renderer (Eevee) does not work on this computer, "
+                     "so 3D uses Cycles on the processor (slower)", required=False), False
+    return Check("blender", label, False, f"{line}; 3D test render failed", required=False), None
 
 
 def render_test(work: Path, size: dict[str, int], timeout: int) -> tuple[bool, float, Path | None, str]:
@@ -162,13 +263,14 @@ def run_doctor(quick: bool = False, skip_whisper: bool = False, final: str | Non
         # MiKTeX fails on short names without writing a log.
         work = system.long_path(Path(tmp))
         checks.append(check_ffmpeg(work))
-        checks.append(check_latex())
+        checks.append(check_latex(work))
         checks.append(check_fonts())
         if skip_whisper:
             checks.append(Check("whisper", "Whisper speech timing", True, "skipped"))
         else:
             checks.append(check_whisper(WHISPER_MODEL))
-        checks.append(check_blender())
+        blender_check, eevee_ok = check_blender(work)
+        checks.append(blender_check)
 
         ok, secs, video, err = render_test(work, PREVIEW, timeout=900)
         checks.append(Check("render_preview", "Test animation (preview quality)", ok,
@@ -206,12 +308,16 @@ def run_doctor(quick: bool = False, skip_whisper: bool = False, final: str | Non
     # With --quick there is no new speed measurement: reuse the last one.
     mpm = speed.get("minutes_per_video_minute_4k",
                     (saved.get("hardware") or {}).get("minutes_per_video_minute_4k"))
-    renderer = system.blender_renderer_for(gpus, ram)
+    # Eevee needs a working graphics driver; if the 3D test showed it does not
+    # work here, Cycles is the only option, whatever was chosen before.
+    renderer = "cycles" if eevee_ok is False else system.blender_renderer_for(gpus, ram)
     rec_name = quality.recommend_final(mpm)
     recommended = {"final": rec_name, "blender_renderer": renderer}
 
     # The user's choices are kept; only missing ones come from the recommendation.
     render = quality.choose_render(saved.get("render"), rec_name, renderer, WHISPER_MODEL, final)
+    if eevee_ok is False:
+        render["blender_renderer"] = "cycles"
     final_minutes = quality.estimate_minutes(mpm, render["final"])
 
     all_ok = all(c.ok for c in checks if c.required)

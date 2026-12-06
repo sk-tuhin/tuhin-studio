@@ -33,6 +33,17 @@ $WingetId = @{
     latex   = 'MiKTeX.MiKTeX'
     blender = 'BlenderFoundation.Blender'
 }
+# Manim's LaTeX package list (same as the macOS script), as MiKTeX package ids.
+# Installed up front so renders never pause to download packages or fail offline.
+$TexPackages = @(
+    'amsmath', 'amsfonts', 'babel-english', 'cbfonts-fd', 'cm-super', 'count1to', 'ctex',
+    'doublestroke', 'everysel', 'fontspec', 'frcursive', 'fundus-calligra', 'gnu-freefont',
+    'jknappen', 'lm', 'mathastext', 'microtype', 'multitoc', 'physics', 'preview', 'prelim2e',
+    'ragged2e', 'relsize', 'rsfs', 'setspace', 'standalone', 'tipa', 'wasy', 'wasysym',
+    'xcolor', 'xkeyval'
+)
+$TexProbeFiles = @('standalone.cls', 'preview.sty', 'dsfont.sty', 'physics.sty', 'relsize.sty', 'mathastext.sty', 'setspace.sty')
+$BlenderMinVersion = [version]'4.2'
 $ManualCommands = New-Object System.Collections.ArrayList
 $Pending = @{}
 $Attempted = @()
@@ -137,6 +148,10 @@ function Test-Component([string]$Id) {
             if (-not $latex) { return (New-State 'missing' '' '' 'MiKTeX') }
             if (-not $dvisvgm) { return (New-State 'incomplete' '' $latex 'dvisvgm is missing.') }
             $version = Get-Version (Get-FirstLine $latex @('--version'))
+            $missingTex = @(Get-MissingTexFiles)
+            if ($missingTex.Count -gt 0) {
+                return (New-State 'incomplete' $version $latex "Missing LaTeX files: $($missingTex -join ', ')")
+            }
             $initexmf = Find-Exe 'initexmf'
             if ($initexmf) {
                 $auto = Get-FirstLine $initexmf @('--show-config-value=[MPM]AutoInstall')
@@ -149,7 +164,12 @@ function Test-Component([string]$Id) {
         'blender' {
             $exe = Find-Blender
             if (-not $exe) { return (New-State 'missing' '' '' 'Optional. Only needed for realistic 3D shots.') }
-            return (New-State 'ok' (Get-Version (Get-FirstLine $exe @('--version'))) $exe)
+            $version = Get-Version (Get-FirstLine $exe @('--version'))
+            try { $tooOld = ([version]$version -lt $BlenderMinVersion) } catch { $tooOld = $false }
+            if ($tooOld) {
+                return (New-State 'incomplete' $version $exe "Blender $version is too old; Tuhin Studio needs $BlenderMinVersion or newer. Installing upgrades it.")
+            }
+            return (New-State 'ok' $version $exe)
         }
         'engine' {
             $exe = Find-Exe 'tuhin'
@@ -164,6 +184,28 @@ function Invoke-Winget([string]$PackageId) {
     & winget install --id $PackageId --exact --silent --accept-source-agreements --accept-package-agreements --disable-interactivity 2>&1 |
         ForEach-Object { [Console]::Error.WriteLine("  $_") }
     return $LASTEXITCODE
+}
+
+function Get-MissingTexFiles {
+    $kpsewhich = Find-Exe 'kpsewhich'
+    if (-not $kpsewhich) { return $TexProbeFiles }
+    $missing = @()
+    foreach ($f in $TexProbeFiles) {
+        $found = (& $kpsewhich $f 2>$null | Select-Object -First 1)
+        if (-not $found) { $missing += $f }
+    }
+    return $missing
+}
+
+function Install-MiktexPackages {
+    $miktex = Find-Exe 'miktex'
+    if (-not $miktex) { Log 'miktex command not found; packages will be installed on first use instead.'; return }
+    Log 'Checking for MiKTeX updates...'
+    & $miktex packages check-update 2>&1 | ForEach-Object { [Console]::Error.WriteLine("  $_") }
+    Log 'Installing updates (this can take a few minutes)...'
+    & $miktex packages update 2>&1 | ForEach-Object { [Console]::Error.WriteLine("  $_") }
+    Log "Installing Manim's LaTeX packages ($($TexPackages.Count), about 100-200 MB)..."
+    & $miktex packages require @TexPackages 2>&1 | ForEach-Object { [Console]::Error.WriteLine("  $_") }
 }
 
 function Set-MiktexAutoInstall {
@@ -204,6 +246,16 @@ function Install-Component([string]$Id) {
             if (-not (Find-Exe 'latex')) { [void](Invoke-Winget $WingetId['latex']) }
             Refresh-Path
             Set-MiktexAutoInstall
+            Install-MiktexPackages
+        }
+        'blender' {
+            if (Find-Blender) {
+                Log 'Upgrading Blender with winget...'
+                & winget upgrade --id $WingetId['blender'] --exact --silent --accept-source-agreements --accept-package-agreements --disable-interactivity 2>&1 |
+                    ForEach-Object { [Console]::Error.WriteLine("  $_") }
+            } else {
+                [void](Invoke-Winget $WingetId['blender'])
+            }
         }
         'engine' { }
         default {

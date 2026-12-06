@@ -29,6 +29,7 @@ ORDER="pkgmgr git sysdeps uv ffmpeg latex blender engine"
 TEX_PKGS="amsmath babel-english cbfonts-fd cm-super count1to ctex doublestroke dvisvgm everysel fontspec frcursive fundus-calligra gnu-freefont jknapltx latex-bin mathastext microtype multitoc physics preview prelim2e ragged2e relsize rsfs setspace standalone tipa wasy wasysym xcolor xetex xkeyval"
 TEX_PROBE_FILES="standalone.cls preview.sty dsfont.sty physics.sty relsize.sty"
 BLENDER_APP="/Applications/Blender.app/Contents/MacOS/Blender"
+BLENDER_MIN="4.2"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ASKPASS=""
 ATTEMPTED=""
@@ -37,6 +38,12 @@ log() { echo "[sk-setup] $*" >&2; }
 json_escape() { printf '%s' "$1" | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g' -e 's/	/ /g' | tr -d '\r\n'; }
 first_version() { "$@" 2>&1 | head -n 1 | grep -Eo '[0-9]+(\.[0-9]+)+' | head -n 1; }
 have() { command -v "$1" >/dev/null 2>&1; }
+# version_lt A B: true when version A is lower than B (compares major.minor.patch)
+version_lt() {
+  awk -v a="$1" -v b="$2" 'BEGIN { split(a, x, "."); split(b, y, ".");
+    for (i = 1; i <= 3; i++) { if ((x[i] + 0) < (y[i] + 0)) exit 0; if ((x[i] + 0) > (y[i] + 0)) exit 1 }
+    exit 1 }'
+}
 
 refresh_path() {
   for p in /opt/homebrew/bin /usr/local/bin /Library/TeX/texbin "$HOME/.local/bin"; do
@@ -96,9 +103,15 @@ check() {
         else set_state latex ok "$ver" "$exe" ""; fi
       fi ;;
     blender)
-      if [ -x "$BLENDER_APP" ]; then set_state blender ok "$(first_version "$BLENDER_APP" --version)" "$BLENDER_APP" ""
-      elif have blender; then set_state blender ok "$(first_version blender --version)" "$(command -v blender)" ""
-      else set_state blender missing "" "" "Optional. Only needed for realistic 3D shots."; fi ;;
+      exe=""
+      if [ -x "$BLENDER_APP" ]; then exe="$BLENDER_APP"; elif have blender; then exe="$(command -v blender)"; fi
+      if [ -z "$exe" ]; then set_state blender missing "" "" "Optional. Only needed for realistic 3D shots."
+      else
+        ver="$(first_version "$exe" --version)"
+        if version_lt "$ver" "$BLENDER_MIN"; then
+          set_state blender incomplete "$ver" "$exe" "Blender $ver is too old; Tuhin Studio needs $BLENDER_MIN or newer. Installing upgrades it."
+        else set_state blender ok "$ver" "$exe" ""; fi
+      fi ;;
     engine)
       if have tuhin; then set_state engine ok "$(first_version tuhin --version)" "$(command -v tuhin)" ""
       else set_state engine missing "" "" "Installed by sk-setup Step 5, not by this script."; fi ;;
