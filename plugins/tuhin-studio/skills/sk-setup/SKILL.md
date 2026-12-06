@@ -21,7 +21,7 @@ Read `$ARGUMENTS`:
 |---|---|
 | *(empty)* | Full setup: Steps 1–8 |
 | `check` | Steps 1–3 only. Report, install nothing |
-| `update` | Steps 1–3, install anything missing (with approval), upgrade the engine (Step 5 update command), then Step 7 |
+| `update` | Steps 1–3, install anything missing (with approval), upgrade the engine (Step 5 update command), then Step 6 |
 
 ## Rules (apply to every step)
 
@@ -48,7 +48,7 @@ Read `$ARGUMENTS`:
 7. **Explain failures in plain words**, retry the failed component once, and
    if it fails again give the manual fix and the official download page.
    Never guess at download URLs from other sites.
-8. **Store secrets only in the user config folder** (Step 6), never in the
+8. **Store secrets only in the user config folder** (Step 7), never in the
    workspace, which may be put under git.
 
 ## Step 1 — Detect the system
@@ -186,41 +186,70 @@ This also installs Manim, faster-whisper and the helper libraries.
 Confirm with `tuhin --version`. If the uv tool folder is not on PATH,
 run `uv tool update-shell` and ask the user to restart Claude Code.
 
+Windows only: Claude's shell may have been started before setup changed
+PATH and the uv folder settings, so run every Step 5, 6 and 7 command
+(`uv`, `tuhin`) in PowerShell after reloading them:
+
+```
+$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User') + ";$env:USERPROFILE\.local\bin"
+foreach ($v in 'UV_PYTHON_INSTALL_DIR','UV_TOOL_DIR') { $x = [Environment]::GetEnvironmentVariable($v,'User'); if ($x) { Set-Item "Env:$v" $x } }
+```
+
+If uv fails with "Missing expected target directory for Python minor
+version link", the uv folders were not set: run the setup script in
+`install` mode again (it sets them when the app redirects AppData),
+then retry.
+
 Windows only: if the install fails with a message that Microsoft Visual C++
 build tools are required, tell the user to install "Microsoft C++ Build
 Tools" with the "Desktop development with C++" workload, then retry.
 
-## Step 6 — User config and workspace
+## Step 6 — Verify and choose the final quality
+
+Run `tuhin doctor --json`. It:
+- checks every component from the engine's side: Manim renders a LaTeX
+  equation, FFmpeg encodes, Whisper loads its model (downloading it on first
+  run), fonts are available;
+- renders a 5-second test animation, then again in 4K, and measures this
+  computer's render speed;
+- recommends a final quality for this computer (`recommended.final`:
+  `1080p`, `1440p` or `4k`; a slower computer gets a lower one);
+- saves the user's render settings to `config.yaml`. **Settings the user
+  already chose are kept**; only missing ones are filled from the
+  recommendation. Running setup again never resets them.
+
+Show the result in plain words, for example:
+"4K takes about X minutes per minute of video on this computer (simple
+scenes). Recommended final quality: 1440p 30 fps."
+
+Then ask: **"Final video quality: 1080p, 1440p or 4K? Recommended for this
+computer: <recommended>. Your current setting: <render.final>."**
+Skip the question when re-running setup and the user's current setting is
+already what they want; never change it without asking.
+Save the answer with `tuhin doctor --quick --skip-whisper --final <1080p|1440p|4k>`
+(no new renders; it only saves the choice).
+
+Tell the user they can change it any time by asking Claude.
+
+## Step 7 — User config and workspace
 
 1. User config folder: `~/.tuhin-studio/` (Windows:
    `%USERPROFILE%\.tuhin-studio\`). It holds `config.yaml` (workspace path,
-   hardware profile) and `.env` (API keys). Create it if missing; never
-   overwrite existing values without asking.
-2. Ask where to create the workspace. Suggest `~/TuhinStudio`.
+   hardware profile, render settings) and `.env` (API keys). Never overwrite
+   existing values without asking.
+2. Ask where to create the workspace. Suggest `~/TuhinStudio`; any folder or
+   drive the user prefers is fine.
    - Warn if the path is inside OneDrive, iCloud Drive, Dropbox or Google
      Drive: syncing render caches slows renders and can corrupt files.
    - Paths with spaces are allowed.
    - If the folder already contains a workspace (`sk.project.yaml`), use it
      and do not overwrite it.
-3. Create it with `tuhin init "<path>"`.
+3. Create it with `tuhin init "<path>"`. A new workspace copies the render
+   settings chosen in Step 6 into its `sk.project.yaml`.
 4. Ask for a free Pixabay API key (optional; a Pexels key is also optional).
    Explain that stock media is only fetched with a key, and that it can be
    added later by running `/sk-setup` again. Save keys to
    `~/.tuhin-studio/.env`.
-
-## Step 7 — Verify and set quality defaults
-
-Run `tuhin doctor`. It:
-- checks every component from the engine's side: Manim renders a LaTeX
-  equation, FFmpeg encodes, Whisper loads its model (downloading it on first
-  run), theme fonts are registered;
-- renders a 5-second test animation and measures render speed;
-- writes a hardware profile to `config.yaml`: preview quality, default final
-  resolution and fps, and Blender renderer (Eevee or Cycles).
-
-Show the doctor's summary in plain words, for example:
-"4K final renders on this PC take about X minutes per minute of video.
-Defaults: previews 480p, finals 4K 30 fps, queued to run overnight."
 
 ## Step 8 — Done
 

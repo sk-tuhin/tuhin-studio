@@ -213,6 +213,45 @@ function Install-Component([string]$Id) {
     Refresh-Path
 }
 
+function Test-AppDataRedirected {
+    # True when writes to AppData\Roaming are redirected into a packaged
+    # (MSIX) app's private storage, as happens in the Claude desktop app.
+    # That breaks uv's Python links and hides tools from other programs.
+    # Tested by writing a probe file and looking for it in the package caches.
+    $name = "sk_probe_$([guid]::NewGuid().ToString('N')).txt"
+    $probe = Join-Path $env:APPDATA $name
+    try {
+        Set-Content -LiteralPath $probe -Value 'probe' -ErrorAction Stop
+        $copies = @(Get-ChildItem -Path (Join-Path $env:LOCALAPPDATA "Packages\*\LocalCache\Roaming\$name") -ErrorAction SilentlyContinue)
+        return ($copies.Count -gt 0)
+    } catch {
+        return $false
+    } finally {
+        Remove-Item -LiteralPath $probe -Force -ErrorAction SilentlyContinue
+    }
+}
+
+function Set-UvFolders {
+    # Point uv's Python and tool folders outside AppData when AppData is
+    # redirected. Saved as user environment variables so later updates
+    # (uv tool upgrade) use the same folders. Existing values are kept.
+    if (-not (Test-AppDataRedirected)) { return }
+    $targets = @{
+        UV_PYTHON_INSTALL_DIR = (Join-Path $env:USERPROFILE '.uv\python')
+        UV_TOOL_DIR           = (Join-Path $env:USERPROFILE '.uv\tools')
+    }
+    foreach ($name in $targets.Keys) {
+        $saved = [Environment]::GetEnvironmentVariable($name, 'User')
+        if (-not $saved) {
+            $saved = $targets[$name]
+            New-Item -ItemType Directory -Force -Path $saved | Out-Null
+            [Environment]::SetEnvironmentVariable($name, $saved, 'User')
+            Log "Set $name=$saved (this app redirects AppData, which breaks uv)."
+        }
+        Set-Item -Path "Env:$name" -Value $saved
+    }
+}
+
 function Get-SystemInfo {
     $info = [ordered]@{
         os = 'windows'; os_version = ''; supported = $false; arch = "$env:PROCESSOR_ARCHITECTURE"
@@ -245,6 +284,7 @@ try {
         } else {
             $targets = @($Order | Where-Object { $Required[$_] -and $_ -ne 'engine' })
         }
+        Set-UvFolders
         $wingetOk = ($states['pkgmgr'].status -eq 'ok')
         foreach ($id in $Order) {
             if ($targets -notcontains $id) { continue }
