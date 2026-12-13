@@ -1,7 +1,7 @@
 {
   "name": "tuhin-studio",
   "version": "0.1.0",
-  "description": "Make explainer videos with Python animation (Manim, Blender, FFmpeg): voiceover-driven visual plans, act-by-act rendering and final assembly.",
+  "description": "Turn your script and voiceover into a finished, ready-to-publish video: planning, visuals, animation, editing, sound and export.",
   "author": {
     "name": "SK Tuhin Islam"
   },

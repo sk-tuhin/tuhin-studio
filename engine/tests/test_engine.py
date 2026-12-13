@@ -24,11 +24,12 @@ def test_version(capsys):
 
 
 def test_init_creates_workspace(tmp_path):
-    ws = tmp_path / "My Channel"
+    ws = tmp_path / "My Workspace"
     result = init_workspace(ws)
     assert not result.existing
     project = yaml.safe_load((ws / PROJECT_FILE).read_text(encoding="utf-8"))
-    assert project["name"] == "My Channel"
+    assert project["name"] == "My Workspace"
+    assert project["theme"]["font"] == "Inter"
     # No doctor run yet: a safe 1080p default, never a hard-coded 4K.
     assert project["output"]["final"] == {"width": 1920, "height": 1080, "fps": 30}
     registry = json.loads((ws / "resources" / "registry.json").read_text(encoding="utf-8"))

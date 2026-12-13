@@ -233,16 +233,31 @@ Run `tuhin doctor --json`. It:
   already chose are kept**; only missing ones are filled from the
   recommendation. Running setup again never resets them.
 
-Show the result in plain words, for example:
-"4K takes about X minutes per minute of video on this computer (simple
-scenes). Recommended final quality: 1440p 30 fps."
+Previews are always rendered at the lowest quality (480p 15 fps) for fast
+feedback; only the final render, made after the user approves a video, uses
+the final quality. The goal is a 4K final whenever the computer can handle
+it.
 
-Then ask: **"Final video quality: 1080p, 1440p or 4K? Recommended for this
-computer: <recommended>. Your current setting: <render.final>."**
-Skip the question when re-running setup and the user's current setting is
-already what they want; never change it without asking.
-Save the answer with `tuhin doctor --quick --skip-whisper --final <1080p|1440p|4k>`
-(no new renders; it only saves the choice).
+Show the speed in plain words: "4K takes about <minutes_per_video_minute_4k>
+minutes per minute of video on this computer (simple scenes; detailed scenes
+take longer)."
+
+Then, by `recommended.final`:
+
+- **`4k`**: do not ask. The final is 4K (doctor already saved it on a first
+  run). Tell the user: "Final videos: 4K 30 fps. Previews: 480p."
+- **`1440p` or `1080p`** (a slower computer): warn, then ask. Example:
+  "This computer is slow for 4K: about X minutes of rendering per minute of
+  video, so a 10-minute video takes about Y hours. Recommended final
+  quality: <recommended>." Then ask: **"Final video quality: <recommended>
+  (recommended), 4K anyway, or another?"** Save the answer with
+  `tuhin doctor --quick --skip-whisper --final <1080p|1440p|4k>` (no new
+  renders; it only saves the choice).
+
+When re-running setup, the user's saved choice (`render.final`) is kept and
+never changed without asking. If it is lower than the recommendation (the
+computer is now fast enough for more), mention it once and ask whether to
+switch; otherwise say nothing about quality.
 
 Tell the user they can change it any time by asking Claude.
 

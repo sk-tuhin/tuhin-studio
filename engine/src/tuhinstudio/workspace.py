@@ -1,6 +1,6 @@
-"""`tuhin init`: create a channel workspace.
+"""`tuhin init`: create a workspace.
 
-A workspace holds one channel's brand profile, shared resources and videos.
+A workspace holds one style profile, shared resources and videos.
 Existing files are never overwritten: running init on an existing workspace
 only adds what is missing.
 
@@ -78,10 +78,10 @@ engine_version: "{__version__}"
 theme:
   background: "#0F1117"
   palette: ["#F5F5F5", "#4FC3F7", "#FFB74D", "#81C784", "#E57373"]
-  font: ""            # empty = system default; set a font name installed on this computer
+  font: "Inter"       # main font; any built-in font from `tuhin fonts list`
   math_font_size: 48
 
-# Copied from your settings when this workspace was created; change here for this channel only.
+# Copied from your settings when this workspace was created; change here for this workspace only.
 output:
   preview: {_size(preview)}
   final: {_size(final)}

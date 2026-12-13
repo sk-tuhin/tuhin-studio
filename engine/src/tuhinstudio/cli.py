@@ -90,9 +90,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--version", action="version", version=f"tuhin-studio {__version__}")
     sub = parser.add_subparsers(dest="command", metavar="<command>")
 
-    p_init = sub.add_parser("init", help="create a channel workspace (never overwrites existing files)")
+    p_init = sub.add_parser("init", help="create a workspace (never overwrites existing files)")
     p_init.add_argument("path", help="workspace folder; quote it if it contains spaces")
-    p_init.add_argument("--name", help="channel name (default: folder name)")
+    p_init.add_argument("--name", help="workspace name (default: folder name)")
     p_init.add_argument("--make-default", action="store_true", help="make this the default workspace")
     p_init.add_argument("--json", action="store_true", help="print a JSON result")
     p_init.set_defaults(func=_cmd_init)

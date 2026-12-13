@@ -1,6 +1,6 @@
 {
   "name": "sk-tuhin",
-  "description": "Tuhin Studio plugins by SK Tuhin Islam: make explainer videos with Python animation.",
+  "description": "Tuhin Studio plugins by SK Tuhin Islam: turn your script and voiceover into a finished video.",
   "owner": {
     "name": "SK Tuhin Islam"
   },
@@ -8,7 +8,7 @@
     {
       "name": "tuhin-studio",
       "source": "./plugins/tuhin-studio",
-      "description": "Make explainer videos with Python animation (Manim, Blender, FFmpeg).",
+      "description": "Turn your script and voiceover into a finished, ready-to-publish video: planning, visuals, animation, editing, sound and export.",
       "version": "0.1.0"
     }
   ]

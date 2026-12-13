@@ -1,7 +1,7 @@
 [project]
 name = "tuhin-studio"
 version = "0.1.0"
-description = "Tuhin Studio engine: make explainer videos with Python animation (Manim, FFmpeg, Whisper)."
+description = "Tuhin Studio engine: turn your script and voiceover into a finished video."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]

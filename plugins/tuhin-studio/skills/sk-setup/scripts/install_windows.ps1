@@ -64,8 +64,11 @@ function Refresh-Path {
         (Join-Path $env:ProgramFiles 'MiKTeX\miktex\bin\x64')
     )
     $clean = @()
-    foreach ($p in $parts) {
-        if ($p -and ($clean -notcontains $p) -and (Test-Path -LiteralPath $p)) { $clean += $p }
+    foreach ($raw in $parts) {
+        # Windows accepts quoted PATH entries ("C:\x\"); Test-Path does not.
+        $p = if ($raw) { $raw.Trim().Trim('"') } else { '' }
+        if (-not $p -or ($clean -contains $p)) { continue }
+        try { if (Test-Path -LiteralPath $p -ErrorAction Stop) { $clean += $p } } catch { }
     }
     $env:Path = ($clean -join ';')
 }

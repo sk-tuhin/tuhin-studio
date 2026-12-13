@@ -26,7 +26,7 @@ Blender is optional.
 | Command | What it does |
 |---|---|
 | `tuhin --version` | Print the engine version |
-| `tuhin init "<path>"` | Create a channel workspace; never overwrites existing files |
+| `tuhin init "<path>"` | Create a workspace; never overwrites existing files |
 | `tuhin doctor` | Check every component, render a test animation, measure speed and save quality defaults |
 
 Add `--json` to `init` or `doctor` for machine-readable output.
@@ -35,7 +35,7 @@ Add `--json` to `init` or `doctor` for machine-readable output.
 
 - `~/.tuhin-studio/config.yaml`: default workspace, hardware profile, render defaults
 - `~/.tuhin-studio/.env`: API keys (never stored in a workspace)
-- `<workspace>/sk.project.yaml`: channel profile and style lock
+- `<workspace>/sk.project.yaml`: workspace profile and style lock
 
 ## Develop
 

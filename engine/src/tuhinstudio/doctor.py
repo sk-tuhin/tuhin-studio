@@ -150,9 +150,14 @@ def check_fonts() -> Check:
 def check_whisper(model: str) -> Check:
     try:
         import logging
+        import warnings
 
+        # The model is public, so no Hugging Face login is needed; hide the
+        # "unauthenticated requests" advice so users only see what matters.
+        os.environ.setdefault("HF_HUB_VERBOSITY", "error")
+        warnings.filterwarnings("ignore", message=".*unauthenticated requests.*")
         for noisy in ("httpx", "httpx2", "huggingface_hub"):
-            logging.getLogger(noisy).setLevel(logging.WARNING)
+            logging.getLogger(noisy).setLevel(logging.ERROR)
         from faster_whisper import WhisperModel
 
         WhisperModel(model, device="cpu", compute_type="int8")
@@ -273,8 +278,10 @@ def run_doctor(quick: bool = False, skip_whisper: bool = False, final: str | Non
         checks.append(blender_check)
 
         ok, secs, video, err = render_test(work, PREVIEW, timeout=900)
+        # The first render also fills one-time caches (LaTeX, fonts), so its
+        # time is not a speed measurement; only the 4K render is.
         checks.append(Check("render_preview", "Test animation (preview quality)", ok,
-                            f"{secs:.0f} s" if ok else err))
+                            f"{secs:.0f} s, including one-time warm-up" if ok else err))
         if ok and video:
             shutil.copy2(video, out_dir / "test_preview.mp4")
             report["test_video"] = str(out_dir / "test_preview.mp4")
