@@ -23,7 +23,6 @@ from .config import config_dir, load_config, update_config
 TEST_SECONDS = 5
 FINAL = quality.FINALS["4k"]  # the speed test always measures 4K
 PREVIEW = quality.PREVIEW
-WHISPER_MODEL = "small"
 
 _TEST_SCENE = '''\
 from manim import *
@@ -147,23 +146,141 @@ def check_fonts() -> Check:
     return Check("fonts", label, True, f"{len(expected)} core fonts ready ({', '.join(expected)})")
 
 
-def check_whisper(model: str) -> Check:
+# Speech recognition test. A short sentence is spoken by the system's own
+# voice (no recording ships with the engine), transcribed exactly the way
+# `tuhin align` does it, and compared with the text. The time it takes picks
+# the model: large-v3-turbo (best) unless this computer is too slow for it.
+WHISPER_BEST = "large-v3-turbo"
+WHISPER_FALLBACK = "small"
+TURBO_VS_SMALL = 2.5  # turbo takes about 2.5x as long as small (measured 2026-12-13)
+MAX_MINUTES_PER_10 = 30.0  # turbo only if 10 min of voiceover takes at most this
+TURBO_MIN_RAM_GB = 6
+MIN_WORDS_HEARD = 0.8
+
+TEST_SPEECH = (
+    "Tuhin Studio is checking speech recognition on this computer. "
+    "The quick brown fox jumps over the lazy dog. "
+    "Seven planets circle a quiet yellow star, and the morning light arrives eight minutes after it leaves the sun. "
+    "A good video needs a clear voice, simple pictures, and careful timing. "
+    "Thank you for waiting."
+)
+
+
+def _speak(text: str, out: Path) -> bool:
+    """Write `text` as speech with the system's own voice. False if there is none."""
+    if sys.platform == "win32":
+        quoted = lambda s: "'" + s.replace("'", "''") + "'"
+        script = (
+            "Add-Type -AssemblyName System.Speech;"
+            "$s = New-Object System.Speech.Synthesis.SpeechSynthesizer;"
+            f"$s.SetOutputToWaveFile({quoted(str(out))});"
+            f"$s.Speak({quoted(text)}); $s.Dispose()"
+        )
+        cmd = ["powershell", "-NoProfile", "-NonInteractive", "-Command", script]
+    elif sys.platform == "darwin":
+        out = out.with_suffix(".aiff")
+        cmd = ["say", "-o", str(out), text]
+    else:
+        exe = system.which("espeak-ng") or system.which("espeak")
+        if not exe:
+            return False
+        cmd = [exe, "-w", str(out), text]
+    code, _ = _run(cmd, timeout=120)
+    return code == 0 and out.exists() and out.stat().st_size > 1000
+
+
+def make_test_audio(work: Path) -> tuple[Any, str | None]:
+    """16 kHz samples of the test sentence, and the sentence (None: no system voice,
+    so the samples are a stand-in sound that only proves Whisper runs)."""
+    import numpy as np
+
+    from . import audio
+
+    wav = work / "speech_test.wav"
+    if _speak(TEST_SPEECH, wav):
+        path = wav if wav.exists() else wav.with_suffix(".aiff")
+        try:
+            return audio.decode(path), TEST_SPEECH
+        except audio.AudioError:
+            pass
+    rng = np.random.default_rng(0)
+    return (rng.standard_normal(audio.WHISPER_RATE * 25).astype(np.float32) * 0.05), None
+
+
+def _words(text: str) -> list[str]:
+    import re
+
+    return re.findall(r"[a-z0-9]+", text.lower())
+
+
+def whisper_trial(model_name: str, samples: Any, expected: str | None) -> dict[str, Any]:
+    """Load one model and transcribe the test sound like `tuhin align` does."""
+    from . import align
+
+    result: dict[str, Any] = {"model": model_name, "ok": False}
     try:
-        import logging
-        import warnings
-
-        # The model is public, so no Hugging Face login is needed; hide the
-        # "unauthenticated requests" advice so users only see what matters.
-        os.environ.setdefault("HF_HUB_VERBOSITY", "error")
-        warnings.filterwarnings("ignore", message=".*unauthenticated requests.*")
-        for noisy in ("httpx", "httpx2", "huggingface_hub"):
-            logging.getLogger(noisy).setLevel(logging.ERROR)
-        from faster_whisper import WhisperModel
-
-        WhisperModel(model, device="cpu", compute_type="int8")
+        model = align.load_model(model_name)  # downloads it on first use
+        start = time.perf_counter()
+        if expected is None:
+            # Stand-in sound: the silence filter would skip it, so run the model on it directly.
+            segments, _ = model.transcribe(samples, language="en", vad_filter=False, beam_size=5)
+            heard = " ".join(s.text for s in segments)
+        else:
+            heard = " ".join(w["text"] for w in align.transcribe(model, samples, "en", None)["words"])
+        seconds = time.perf_counter() - start
     except Exception as exc:  # noqa: BLE001
-        return Check("whisper", "Whisper speech timing", False, f"model '{model}' did not load: {exc}")
-    return Check("whisper", "Whisper speech timing", True, f"model '{model}' ready (CPU, int8)")
+        result["error"] = f"{type(exc).__name__}: {exc}"
+        return result
+    audio_seconds = len(samples) / 16000
+    result.update({
+        "seconds": round(seconds, 1),
+        "minutes_per_10": round(seconds / audio_seconds * 10, 1),
+        "heard": heard.strip(),
+    })
+    if expected is None:
+        result["ok"] = True
+        result["approximate"] = True
+    else:
+        want, got = _words(expected), set(_words(heard))
+        result["words_heard"] = round(sum(w in got for w in want) / len(want), 2)
+        result["ok"] = result["words_heard"] >= MIN_WORDS_HEARD
+        if not result["ok"]:
+            result["error"] = f"heard only {result['words_heard']:.0%} of the test sentence: {heard.strip()[:120]!r}"
+    return result
+
+
+def check_whisper(work: Path, ram_gb: int) -> tuple[Check, str | None, dict[str, Any]]:
+    """Test speech recognition and choose the model. Returns the check, the
+    model to use (None if Whisper does not work) and the measurements."""
+    label = "Speech recognition (voiceover to script)"
+    samples, expected = make_test_audio(work)
+    small = whisper_trial(WHISPER_FALLBACK, samples, expected)
+    info: dict[str, Any] = {"test": "system voice" if expected else "stand-in sound", WHISPER_FALLBACK: small}
+    if not small["ok"]:
+        return Check("whisper", label, False, f"Whisper does not work: {small.get('error')}"), None, info
+
+    estimate = small["minutes_per_10"] * TURBO_VS_SMALL
+    chosen, why = WHISPER_FALLBACK, ""
+    if ram_gb and ram_gb < TURBO_MIN_RAM_GB:
+        why = f"{ram_gb} GB memory is too little for the best model"
+    elif estimate > MAX_MINUTES_PER_10:
+        why = f"the best model would take about {estimate:.0f} min per 10 min of voiceover"
+    else:
+        turbo = whisper_trial(WHISPER_BEST, samples, expected)
+        info[WHISPER_BEST] = turbo
+        if not turbo["ok"]:
+            why = f"the best model failed its test ({turbo.get('error')})"
+        elif turbo["minutes_per_10"] > MAX_MINUTES_PER_10:
+            why = f"the best model takes about {turbo['minutes_per_10']:.0f} min per 10 min of voiceover"
+        else:
+            chosen = WHISPER_BEST
+    used = info.get(chosen, small)
+    speed = f"about {max(1, round(used['minutes_per_10']))} min per 10 min of voiceover"
+    heard = "test sentence heard correctly" if expected else "runs (no system voice to test words; speed is approximate)"
+    detail = f"{chosen}: {heard}; {speed}"
+    if why:
+        detail += f". Using the lighter model because {why}"
+    return Check("whisper", label, True, detail), chosen, info
 
 
 BLENDER_MIN = (4, 2)
@@ -253,10 +370,15 @@ def render_test(work: Path, size: dict[str, int], timeout: int) -> tuple[bool, f
     return False, seconds, None, _tail(err) or "render failed"
 
 
-def run_doctor(quick: bool = False, skip_whisper: bool = False, final: str | None = None) -> dict[str, Any]:
+def run_doctor(quick: bool = False, skip_whisper: bool = False, final: str | None = None,
+               whisper: str | None = None) -> dict[str, Any]:
     """Check, measure, recommend. `final` ('1080p', '1440p', '4k') saves the
-    user's own choice of final quality; without it, a saved choice is kept."""
+    user's own choice of final quality; without it, a saved choice is kept.
+    `whisper` saves the user's own choice of speech model (kept from then on)."""
     system.refresh_path()
+    ram = system.ram_gb()
+    whisper_choice: str | None = None
+    whisper_info: dict[str, Any] = {}
     out_dir = config_dir() / "doctor"
     out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -270,10 +392,7 @@ def run_doctor(quick: bool = False, skip_whisper: bool = False, final: str | Non
         checks.append(check_ffmpeg(work))
         checks.append(check_latex(work))
         checks.append(check_fonts())
-        if skip_whisper:
-            checks.append(Check("whisper", "Whisper speech timing", True, "skipped"))
-        else:
-            checks.append(check_whisper(WHISPER_MODEL))
+        whisper_at = len(checks)  # shown here in the report, but run after the speed test (see below)
         blender_check, eevee_ok = check_blender(work)
         checks.append(blender_check)
 
@@ -300,9 +419,21 @@ def run_doctor(quick: bool = False, skip_whisper: bool = False, final: str | Non
                     "minutes_per_video_minute_4k": round(sec_per_frame * FINAL["fps"], 1),
                 }
 
+        # The speech test works the processor hard; run before the 4K speed test it
+        # heated the processor and made the render measure ~40% slower (seen 2026-12-14).
+        if skip_whisper:
+            checks.insert(whisper_at, Check("whisper", "Speech recognition (voiceover to script)", True, "skipped"))
+        else:
+            whisper_check, whisper_choice, whisper_info = check_whisper(work, ram)
+            checks.insert(whisper_at, whisper_check)
+
     saved = load_config()
-    ram = system.ram_gb()
     gpus = system.gpu_names()
+    if whisper_info:
+        speed["whisper_minutes_per_10"] = {
+            m: whisper_info[m]["minutes_per_10"] for m in (WHISPER_FALLBACK, WHISPER_BEST)
+            if m in whisper_info and "minutes_per_10" in whisper_info[m]
+        }
     hardware = {
         "os": sys.platform,
         "cpu": system.cpu_name(),
@@ -320,9 +451,11 @@ def run_doctor(quick: bool = False, skip_whisper: bool = False, final: str | Non
     renderer = "cycles" if eevee_ok is False else system.blender_renderer_for(gpus, ram)
     rec_name = quality.recommend_final(mpm)
     recommended = {"final": rec_name, "blender_renderer": renderer}
+    if whisper_choice:
+        recommended["whisper_model"] = whisper_choice
 
     # The user's choices are kept; only missing ones come from the recommendation.
-    render = quality.choose_render(saved.get("render"), rec_name, renderer, WHISPER_MODEL, final)
+    render = quality.choose_render(saved.get("render"), rec_name, renderer, whisper_choice, final, whisper)
     if eevee_ok is False:
         render["blender_renderer"] = "cycles"
     final_minutes = quality.estimate_minutes(mpm, render["final"])
@@ -368,7 +501,8 @@ def format_report(report: dict[str, Any]) -> str:
     lines.append(
         f"Your settings: previews {quality.label(r['preview'])} {r['preview']['fps']} fps, "
         f"finals {quality.label(r['final'])} {r['final']['fps']} fps{est_text}, "
-        f"Blender {r['blender_renderer'].capitalize()}, finals run {report['final_queue']}."
+        f"Blender {r['blender_renderer'].capitalize()}, finals run {report['final_queue']}"
+        + (f", speech model {r['whisper_model']}." if r.get("whisper_model") else ".")
     )
     if quality.label(r["final"]) != quality.label(rec_size):
         lines.append("Your final quality differs from the recommendation; it is kept because it is your choice.")

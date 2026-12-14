@@ -223,8 +223,12 @@ Tools" with the "Desktop development with C++" workload, then retry.
 
 Run `tuhin doctor --json`. It:
 - checks every component from the engine's side: Manim renders a LaTeX
-  equation, FFmpeg encodes, Whisper loads its model (downloading it on first
-  run), fonts are available;
+  equation, FFmpeg encodes, fonts are available;
+- tests speech recognition for real: a test sentence is spoken by the
+  system's own voice and transcribed the way videos are, then the speech
+  model is chosen from this computer's speed (the best model, or a lighter
+  one on slow computers) and saved. The first run downloads the models
+  (about 2 GB), so it can take several minutes; say so before running it;
 - renders a 5-second test animation, then again in 4K, and measures this
   computer's render speed;
 - recommends a final quality for this computer (`recommended.final`:
@@ -260,6 +264,11 @@ computer is now fast enough for more), mention it once and ask whether to
 switch; otherwise say nothing about quality.
 
 Tell the user they can change it any time by asking Claude.
+
+The speech model needs no question: doctor picks it. If the check says the
+lighter model was chosen, tell the user in one plain sentence why (from the
+check's detail). Only if the user asks for a different one, save it with
+`tuhin doctor --quick --skip-whisper --whisper <large-v3-turbo|small>`.
 
 ## Step 7 — User config and workspace
 

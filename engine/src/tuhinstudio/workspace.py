@@ -19,6 +19,11 @@ from . import __version__, quality
 from .config import load_config
 
 PROJECT_FILE = "sk.project.yaml"
+VOCABULARY_FILE = "vocabulary.txt"
+VOCABULARY_HEADER = """\
+# Names and terms Whisper should spell right (one per line).
+# Corrected words are added here automatically.
+"""
 WORKSPACE_SCHEMA_VERSION = 1
 
 FOLDERS = [
@@ -143,6 +148,7 @@ def init_workspace(path: Path, name: str | None = None) -> InitResult:
         )
         + "\n",
         ".gitignore": lambda: _GITIGNORE,
+        VOCABULARY_FILE: lambda: VOCABULARY_HEADER,
     }
     for rel, content in files.items():
         target = path / rel

@@ -9,7 +9,7 @@
       "name": "tuhin-studio",
       "source": "./plugins/tuhin-studio",
       "description": "Turn your script and voiceover into a finished, ready-to-publish video: planning, visuals, animation, editing, sound and export.",
-      "version": "0.1.0"
+      "version": "0.2.0"
     }
   ]
 }

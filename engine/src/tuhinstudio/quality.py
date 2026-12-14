@@ -64,17 +64,27 @@ def choose_render(
     existing: dict[str, Any] | None,
     recommended_final: str,
     blender_renderer: str,
-    whisper_model: str,
+    whisper_model: str | None,
     final_override: str | None = None,
+    whisper_override: str | None = None,
 ) -> dict[str, Any]:
     """The user's render settings: saved choices are kept, only missing ones
-    are filled from the recommendation, and an explicit override wins."""
+    are filled from the recommendation, and an explicit override wins.
+
+    The speech model is different: it is chosen by the speech test on every
+    run (`whisper_model`; None when the test was skipped), unless the user
+    picked one themselves (`whisper_override`, then kept for good)."""
     choices = dict(existing or {})
     choices.pop("final_queue", None)  # derived from speed, not a user choice (engine 0.1.0 saved it)
     choices.setdefault("preview", dict(PREVIEW))
     choices.setdefault("final", dict(FINALS[recommended_final]))
     choices.setdefault("blender_renderer", blender_renderer)
-    choices.setdefault("whisper_model", whisper_model)
     if final_override:
         choices["final"] = dict(FINALS[final_override.lower()])
+    if whisper_override:
+        choices["whisper_model"] = whisper_override
+        choices["whisper_model_chosen_by"] = "user"
+    elif whisper_model and choices.get("whisper_model_chosen_by") != "user":
+        choices["whisper_model"] = whisper_model
+        choices["whisper_model_chosen_by"] = "speed test"
     return choices

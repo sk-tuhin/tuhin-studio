@@ -61,7 +61,7 @@ def _cmd_init(args: argparse.Namespace) -> int:
 def _cmd_doctor(args: argparse.Namespace) -> int:
     from .doctor import format_report, run_doctor
 
-    report = run_doctor(quick=args.quick, skip_whisper=args.skip_whisper, final=args.final)
+    report = run_doctor(quick=args.quick, skip_whisper=args.skip_whisper, final=args.final, whisper=args.whisper)
     print(json.dumps(report) if args.json else format_report(report))
     return 0 if report["ok"] else 1
 
@@ -82,6 +82,224 @@ def _cmd_fonts(args: argparse.Namespace) -> int:
     return 0
 
 
+def _print_problems(problems: list[dict]) -> None:
+    for p in problems:
+        print(("Needs a decision: " if p["blocking"] else "Note: ") + p["message"])
+        for f in p["files"]:
+            print(f"    {f}")
+
+
+def _cmd_new(args: argparse.Namespace) -> int:
+    """Exit codes: 0 done, 2 the user must decide something (order, title), 1 error."""
+    from . import acts, video
+    from .audio import AudioError, fmt_time
+
+    source = Path(args.voiceover).expanduser()
+    if args.check:
+        scan = acts.scan(source, args.order)
+        data = scan.to_json()
+        data["suggested_title"] = video.suggest_title(source) if source.exists() else None
+        try:
+            ws = video.find_workspace(args.workspace)
+            found = video.find_video(ws, source)
+            data["existing_video"] = str(found) if found else None
+        except video.VideoError:
+            data["existing_video"] = None
+        if args.json:
+            print(json.dumps(data))
+        else:
+            if scan.acts:
+                print(f"Act order ({scan.rule}):")
+                for i, a in enumerate(scan.acts, 1):
+                    print(f"  {i}. {a.id:<12} {a.source.name}")
+            _print_problems(data["problems"])
+            if scan.ignored:
+                print("Ignored (not audio): " + ", ".join(scan.ignored))
+            if data["existing_video"]:
+                print(f"A video from this voiceover already exists: {data['existing_video']}")
+        return 0 if scan.ok else 2
+
+    try:
+        ws = video.find_workspace(args.workspace)
+        result = video.create_video(args.title, source, ws, args.order)
+    except (video.VideoError, AudioError, OSError) as exc:
+        if args.json:
+            print(json.dumps({"error": str(exc)}))
+        else:
+            print(str(exc), file=sys.stderr)
+        return 1
+
+    data = result.to_json()
+    if result.scan.ok:
+        from .align import estimate_minutes
+        try:
+            data["align_minutes"] = estimate_minutes(result.folder)
+        except (OSError, ValueError):
+            data["align_minutes"] = None
+    if not result.scan.ok:
+        if args.json:
+            print(json.dumps(data))
+        else:
+            _print_problems(data["problems"])
+            print("Nothing was created. Give the order with --order file1 file2 …")
+        return 2
+    if args.title and result.existing and args.title.strip() != result.title:
+        result.notes.append(f"This voiceover already has a video titled \"{result.title}\"; the title was kept.")
+        data["notes"] = result.notes
+    if args.json:
+        print(json.dumps(data))
+        return 0
+
+    verb = "Updated" if result.existing else "Created"
+    print(f"{verb}: {result.folder}")
+    print(f"{result.title}: {len(result.acts)} act{'s' if len(result.acts) != 1 else ''}, "
+          f"{fmt_time(data['total_duration'])} total")
+    for a in result.acts:
+        notes = a["quality"]["notes"]
+        mark = "new audio" if (result.existing and a["id"] in result.changed) else ""
+        state = "; ".join(notes) if notes else "ok"
+        print(f"  {a['id']:<12} {fmt_time(a['duration']):>6}  {state}" + (f"  ({mark})" if mark else ""))
+    for n in result.notes:
+        print(n)
+    _print_problems([p for p in data["problems"] if not p["blocking"]])
+    if data.get("align_minutes"):
+        print(f"Making the script (`tuhin align`) takes about {data['align_minutes']:.0f} minutes on this computer.")
+    return 0
+
+
+def _cmd_align(args: argparse.Namespace) -> int:
+    from . import align, video
+    from .audio import AudioError, fmt_time
+
+    try:
+        ws = None
+        try:
+            ws = video.find_workspace(args.workspace)
+        except video.VideoError:
+            if not args.video:
+                raise
+        folder = video.resolve_video(args.video, ws)
+        if ws is None and (folder.parent.parent / "sk.project.yaml").is_file():
+            ws = folder.parent.parent
+        result = align.align_video(folder, ws, args.model, args.force, align.stderr_progress)
+    except (video.VideoError, align.AlignError, AudioError, OSError) as exc:
+        if args.json:
+            print(json.dumps({"error": str(exc)}))
+        else:
+            print(str(exc), file=sys.stderr)
+        return 1
+
+    if args.json:
+        print(json.dumps(result.to_json()))
+        return 0
+    total = sum(a.duration for a in result.acts)
+    print(f"{result.title}: {len(result.acts)} acts, {fmt_time(total)} total "
+          f"(language: {result.language}, model: {result.model})")
+    for a in result.acts:
+        how = f"transcribed in {a.seconds:.0f} s" if a.whisper_ran else "saved transcript re-used"
+        extra = []
+        if a.low_confidence:
+            extra.append(f"{len(a.low_confidence)} unsure word{'s' if len(a.low_confidence) != 1 else ''}")
+        if a.repairs:
+            extra.append(f"{len(a.repairs)} unclear spot{'s' if len(a.repairs) != 1 else ''} re-checked and fixed")
+        if a.corrections:
+            extra.append(f"{len(a.corrections)} corrected")
+        if a.corrections_stale:
+            extra.append("corrections NOT applied: made for older audio")
+        if a.corrections_unmatched:
+            extra.append(f"{len(a.corrections_unmatched)} correction(s) NOT applied: words not found")
+        print(f"  {a.id:<12} {fmt_time(a.duration):>6}  {a.words} words, {a.sentences} sentences, "
+              f"{a.pauses} pauses; {how}" + (f"; {', '.join(extra)}" if extra else ""))
+    if result.vocabulary_added:
+        print("Added to the workspace word list: " + ", ".join(result.vocabulary_added))
+    print(f"Script: {result.video / 'script.md'}")
+    return 0
+
+
+def _cmd_status(args: argparse.Namespace) -> int:
+    from . import status, video
+
+    try:
+        ws = None
+        try:
+            ws = video.find_workspace(args.workspace)
+        except video.VideoError:
+            if not args.video:
+                raise
+        if not args.video and ws is not None and len(video.list_videos(ws)) > 1:
+            # Several videos: one line each.
+            items = [status.video_status(v) for v in video.list_videos(ws)]
+            if args.json:
+                print(json.dumps({"videos": [s.to_json() for s in items]}))
+            else:
+                for s in items:
+                    print(f"{s.video.name:<40} next: {s.next_step}. {s.next_why}")
+            return 0
+        folder = video.resolve_video(args.video, ws)
+        result = status.video_status(folder)
+    except (video.VideoError, OSError) as exc:
+        if args.json:
+            print(json.dumps({"error": str(exc)}))
+        else:
+            print(str(exc), file=sys.stderr)
+        return 1
+    print(json.dumps(result.to_json()) if args.json else status.format_status(result))
+    return 0
+
+
+def _cmd_review(args: argparse.Namespace) -> int:
+    from . import align, video
+
+    try:
+        ws = None
+        try:
+            ws = video.find_workspace(args.workspace)
+        except video.VideoError:
+            if not args.video:
+                raise
+        folder = video.resolve_video(args.video, ws)
+        sheet = align.review_sheet(folder, args.act)
+    except (video.VideoError, align.AlignError, OSError, ValueError) as exc:
+        if args.json:
+            print(json.dumps({"error": str(exc)}))
+        else:
+            print(str(exc), file=sys.stderr)
+        return 1
+    print(json.dumps(sheet) if args.json else align.format_review_sheet(sheet))
+    return 0
+
+
+def _cmd_form(args: argparse.Namespace) -> int:
+    from . import video
+    from .form import show_form
+
+    try:
+        ws = video.find_workspace(args.workspace)
+    except video.VideoError:
+        ws = None
+    result = show_form(ws, args.folder or "", args.title or "")
+    if args.json:
+        print(json.dumps(result.to_json()))
+    elif result.status == "ok":
+        print(f"{result.title}\n{result.folder}")
+    else:
+        print(result.detail or result.status, file=sys.stderr)
+    return 0 if result.status == "ok" else 1
+
+
+def _cmd_browse(args: argparse.Namespace) -> int:
+    from .browse import browse
+
+    result = browse("file" if args.file else "folder", args.prompt)
+    if args.json:
+        print(json.dumps(result.to_json()))
+    elif result.status == "ok":
+        print(result.path)
+    else:
+        print(result.detail or result.status, file=sys.stderr)
+    return 0 if result.status == "ok" else 1
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="tuhin",
@@ -99,7 +317,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_doc = sub.add_parser("doctor", help="check the setup, render a test and set quality defaults")
     p_doc.add_argument("--quick", action="store_true", help="skip the 4K speed test")
-    p_doc.add_argument("--skip-whisper", action="store_true", help="skip loading the Whisper model")
+    p_doc.add_argument("--skip-whisper", action="store_true", help="skip the speech recognition test")
+    p_doc.add_argument("--whisper", choices=["large-v3-turbo", "small"],
+                       help="save your own choice of speech model (kept on later runs)")
     p_doc.add_argument(
         "--final", type=str.lower, choices=["1080p", "1440p", "4k"],
         help="save your choice of final video quality (kept on later runs)",
@@ -111,6 +331,53 @@ def build_parser() -> argparse.ArgumentParser:
     p_fonts.add_argument("action", choices=["list"], help="list: show every available font")
     p_fonts.add_argument("--json", action="store_true", help="print JSON (used by the visual planner)")
     p_fonts.set_defaults(func=_cmd_fonts)
+
+    p_new = sub.add_parser("new", help="create a video from voiceover files (one file per act)")
+    p_new.add_argument("title", nargs="?", help="video title; quote it if it contains spaces")
+    p_new.add_argument("--voiceover", required=True, help="folder with one audio file per act, or a single file")
+    p_new.add_argument("--order", nargs="+", metavar="FILE",
+                       help="file names in the order to use (overrides the numbers; may leave files out)")
+    p_new.add_argument("--workspace", help="workspace folder (default: the one from setup)")
+    p_new.add_argument("--check", action="store_true",
+                       help="only show the act order and any problems; create nothing")
+    p_new.add_argument("--json", action="store_true", help="print a JSON result")
+    p_new.set_defaults(func=_cmd_new)
+
+    p_align = sub.add_parser("align", help="make the script and word timing from a video's voiceover")
+    p_align.add_argument("video", nargs="?", help="video folder, its name or number (default: the only video)")
+    p_align.add_argument("--model", help="Whisper model (default: from settings)")
+    p_align.add_argument("--force", action="store_true", help="transcribe again even if a saved result exists")
+    p_align.add_argument("--workspace", help="workspace folder (default: the one from setup)")
+    p_align.add_argument("--json", action="store_true", help="print a JSON result (progress goes to stderr)")
+    p_align.set_defaults(func=_cmd_align)
+
+    p_status = sub.add_parser("status", help="what is done for a video, what is missing, and what comes next")
+    p_status.add_argument("video", nargs="?", help="video folder, its name or number (default: all videos)")
+    p_status.add_argument("--workspace", help="workspace folder (default: the one from setup)")
+    p_status.add_argument("--json", action="store_true", help="print a JSON result")
+    p_status.set_defaults(func=_cmd_status)
+
+    p_review = sub.add_parser("review", help="the transcript with word numbers, for fixing misheard words")
+    p_review.add_argument("video", nargs="?", help="video folder, its name or number (default: the only video)")
+    p_review.add_argument("--act", help="only this act")
+    p_review.add_argument("--workspace", help="workspace folder (default: the one from setup)")
+    p_review.add_argument("--json", action="store_true", help="print a JSON result")
+    p_review.set_defaults(func=_cmd_review)
+
+    p_form = sub.add_parser("form", help="one window to choose the voiceover folder and type the video title")
+    p_form.add_argument("--folder", help="folder to show at the start")
+    p_form.add_argument("--title", help="title to show at the start")
+    p_form.add_argument("--workspace", help="workspace folder (default: the one from setup)")
+    p_form.add_argument("--json", action="store_true", help="print a JSON result")
+    p_form.set_defaults(func=_cmd_form)
+
+    p_browse = sub.add_parser("browse", help="open the system's folder or file picker and print the choice")
+    kind = p_browse.add_mutually_exclusive_group()
+    kind.add_argument("--folder", action="store_true", help="choose a folder (default)")
+    kind.add_argument("--file", action="store_true", help="choose an audio file")
+    p_browse.add_argument("--prompt", help="text shown in the picker")
+    p_browse.add_argument("--json", action="store_true", help="print a JSON result")
+    p_browse.set_defaults(func=_cmd_browse)
     return parser
 
 
