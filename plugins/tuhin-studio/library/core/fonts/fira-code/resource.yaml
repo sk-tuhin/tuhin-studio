@@ -1,0 +1,35 @@
+# Fira Code: part of the Tuhin Studio core pack. Font files from Google Fonts, unmodified.
+schema_version: 1
+id: fira-code
+type: font
+name: Fira Code
+description: Monospace for code with programming ligatures (=> and != drawn as single signs).
+family: Fira Code
+category: monospace
+files:
+- file: FiraCode-Regular.ttf
+  weight: 400
+  style: normal
+- file: FiraCode-Medium.ttf
+  weight: 500
+  style: normal
+- file: FiraCode-Bold.ttf
+  weight: 700
+  style: normal
+mood:
+- technical
+- developer
+- precise
+best_for:
+- code snippets
+- programming topics
+avoid_for:
+- plain prose
+features:
+- equal-width-digits
+languages:
+- english
+license:
+  id: OFL-1.1
+  file: OFL.txt
+  source: https://fonts.google.com/specimen/Fira+Code

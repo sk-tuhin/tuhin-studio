@@ -1,0 +1,39 @@
+# Montserrat: part of the Tuhin Studio core pack. Font files from Google Fonts, unmodified.
+schema_version: 1
+id: montserrat
+type: font
+name: Montserrat
+description: Wide geometric sans with strong bold and black weights; confident and modern.
+family: Montserrat
+category: sans-serif
+files:
+- file: Montserrat-Regular.ttf
+  weight: 400
+  style: normal
+- file: Montserrat-SemiBold.ttf
+  weight: 600
+  style: normal
+- file: Montserrat-Bold.ttf
+  weight: 700
+  style: normal
+- file: Montserrat-Black.ttf
+  weight: 900
+  style: normal
+mood:
+- confident
+- modern
+- bold
+best_for:
+- titles
+- headings
+- thumbnails
+- big statements
+avoid_for:
+- long paragraphs at small sizes
+features: []
+languages:
+- english
+license:
+  id: OFL-1.1
+  file: OFL.txt
+  source: https://fonts.google.com/specimen/Montserrat

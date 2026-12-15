@@ -1,0 +1,29 @@
+# Anton: part of the Tuhin Studio core pack. Font files from Google Fonts, unmodified.
+schema_version: 1
+id: anton
+type: font
+name: Anton
+description: Very heavy condensed display face; maximum impact, one weight.
+family: Anton
+category: display
+files:
+- file: Anton-Regular.ttf
+  weight: 400
+  style: normal
+mood:
+- loud
+- dramatic
+- impact
+best_for:
+- thumbnail text
+- one-word punches
+- dramatic titles
+avoid_for:
+- anything longer than a few words
+features: []
+languages:
+- english
+license:
+  id: OFL-1.1
+  file: OFL.txt
+  source: https://fonts.google.com/specimen/Anton

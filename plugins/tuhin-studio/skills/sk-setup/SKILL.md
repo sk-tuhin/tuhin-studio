@@ -198,7 +198,10 @@ installed from `TUHIN_ENGINE_SOURCE`, reinstall with
 `uv tool install --force --python 3.12 "<TUHIN_ENGINE_SOURCE>"`.
 
 This also installs Manim, faster-whisper and the helper libraries.
-Confirm with `tuhin --version`. If the uv tool folder is not on PATH,
+Confirm with `tuhin --version`. Then tell the engine where the plugin's
+resource library (fonts and more) is; run this in `update` mode too, since
+the plugin's folder changes when it updates:
+`tuhin library use "${CLAUDE_SKILL_DIR}/../../library"`. If the uv tool folder is not on PATH,
 run `uv tool update-shell` and ask the user to restart Claude Code.
 
 Windows only: Claude's shell may have been started before setup changed

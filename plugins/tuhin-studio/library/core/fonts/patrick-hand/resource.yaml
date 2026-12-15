@@ -1,0 +1,30 @@
+# Patrick Hand: part of the Tuhin Studio core pack. Font files from Google Fonts, unmodified.
+schema_version: 1
+id: patrick-hand
+type: font
+name: Patrick Hand
+description: Neat, friendly handwriting that stays very readable.
+family: Patrick Hand
+category: handwriting
+files:
+- file: PatrickHand-Regular.ttf
+  weight: 400
+  style: normal
+mood:
+- friendly
+- casual
+- comic
+best_for:
+- notes
+- comic style
+- kids topics
+- casual labels
+avoid_for:
+- formal or serious topics
+features: []
+languages:
+- english
+license:
+  id: OFL-1.1
+  file: OFL.txt
+  source: https://fonts.google.com/specimen/Patrick+Hand

@@ -29,7 +29,7 @@ def test_init_creates_workspace(tmp_path):
     assert not result.existing
     project = yaml.safe_load((ws / PROJECT_FILE).read_text(encoding="utf-8"))
     assert project["name"] == "My Workspace"
-    assert project["theme"]["font"] == "Inter"
+    assert project["theme"]["text"]["title"] == {"font": "montserrat", "weight": 700, "size": 96}
     # No doctor run yet: a safe 1080p default, never a hard-coded 4K.
     assert project["output"]["final"] == {"width": 1920, "height": 1080, "fps": 30}
     registry = json.loads((ws / "resources" / "registry.json").read_text(encoding="utf-8"))
@@ -116,25 +116,6 @@ def test_update_config_replace_removes_keys():
     config.update_config({"render": {"final": {"fps": 30}, "final_queue": "overnight"}})
     config.update_config({"render": {"final": {"fps": 30}}}, replace=("render",))
     assert "final_queue" not in config.load_config()["render"]
-
-
-def test_font_catalog_matches_files():
-    from tuhinstudio import fontlib
-
-    fonts = fontlib.load_catalog()
-    assert [f["family"] for f in fonts] == ["Inter", "JetBrains Mono", "Source Serif 4", "Caveat"]
-    assert fontlib.missing_files() == []
-    for f in fonts:
-        assert (fontlib.FONTS_DIR / f["license_file"]).is_file()
-        assert f["license"] == "OFL-1.1"
-        for key in ("style", "mood", "best_for", "languages", "weights"):
-            assert f[key], f"{f['id']} has no {key}"
-
-
-def test_fonts_list_json(capsys):
-    assert cli.main(["fonts", "list", "--json"]) == 0
-    data = json.loads(capsys.readouterr().out)
-    assert {f["id"] for f in data["fonts"]} == {"inter", "jetbrains-mono", "source-serif-4", "caveat"}
 
 
 def test_pyproject_lists_direct_libraries_with_upper_bounds():

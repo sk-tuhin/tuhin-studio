@@ -1,0 +1,35 @@
+# DM Sans: part of the Tuhin Studio core pack. Font files from Google Fonts, unmodified.
+schema_version: 1
+id: dm-sans
+type: font
+name: DM Sans
+description: Low-contrast geometric sans, compact and crisp; modern product feel.
+family: DM Sans
+category: sans-serif
+files:
+- file: DMSans-Regular.ttf
+  weight: 400
+  style: normal
+- file: DMSans-Medium.ttf
+  weight: 500
+  style: normal
+- file: DMSans-Bold.ttf
+  weight: 700
+  style: normal
+mood:
+- crisp
+- modern
+- minimal
+best_for:
+- labels
+- screen and app mockups
+- product and tech topics
+avoid_for:
+- counters (digits are not equal width)
+features: []
+languages:
+- english
+license:
+  id: OFL-1.1
+  file: OFL.txt
+  source: https://fonts.google.com/specimen/DM+Sans

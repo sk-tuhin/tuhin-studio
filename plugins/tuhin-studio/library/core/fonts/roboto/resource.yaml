@@ -1,0 +1,42 @@
+# Roboto: part of the Tuhin Studio core pack. Font files from Google Fonts, unmodified.
+schema_version: 1
+id: roboto
+type: font
+name: Roboto
+description: Familiar, slightly mechanical sans; plain and readable, with equal-width digits.
+family: Roboto
+category: sans-serif
+files:
+- file: Roboto-Regular.ttf
+  weight: 400
+  style: normal
+- file: Roboto-Medium.ttf
+  weight: 500
+  style: normal
+- file: Roboto-Bold.ttf
+  weight: 700
+  style: normal
+- file: Roboto-Black.ttf
+  weight: 900
+  style: normal
+- file: Roboto-Italic.ttf
+  weight: 400
+  style: italic
+mood:
+- neutral
+- technical
+- familiar
+best_for:
+- body text
+- data labels
+- counters and numbers
+avoid_for:
+- elegant or emotional moments
+features:
+- equal-width-digits
+languages:
+- english
+license:
+  id: OFL-1.1
+  file: OFL.txt
+  source: https://fonts.google.com/specimen/Roboto

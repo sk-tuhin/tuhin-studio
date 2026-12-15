@@ -1,0 +1,7 @@
+# The free core pack: shipped with the plugin, free to use in any video.
+schema_version: 1
+id: core
+name: Tuhin Studio core pack
+version: 0.1.0
+license: Each resource carries its own open license (see its resource.yaml).
+description: Well-known open fonts chosen for video; music, sound effects and icons follow.

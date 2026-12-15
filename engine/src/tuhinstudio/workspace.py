@@ -83,7 +83,16 @@ engine_version: "{__version__}"
 theme:
   background: "#0F1117"
   palette: ["#F5F5F5", "#4FC3F7", "#FFB74D", "#81C784", "#E57373"]
-  font: "Inter"       # main font; any built-in font from `tuhin fonts list`
+  # Text on screen, by role. font: an id from `tuhin library list --type font`;
+  # weight: 400 regular … 900 black; size: pixels at 1080p (scaled for other sizes).
+  text:
+    title:   {{font: montserrat, weight: 700, size: 96}}
+    heading: {{font: montserrat, weight: 600, size: 64}}
+    body:    {{font: inter, weight: 400, size: 44}}
+    label:   {{font: inter, weight: 500, size: 36}}
+    caption: {{font: inter, weight: 600, size: 40}}
+    number:  {{font: jetbrains-mono, weight: 500, size: 44}}
+    code:    {{font: jetbrains-mono, weight: 400, size: 40}}
   math_font_size: 48
 
 # Copied from your settings when this workspace was created; change here for this workspace only.

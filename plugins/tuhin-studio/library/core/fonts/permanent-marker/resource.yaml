@@ -1,0 +1,30 @@
+# Permanent Marker: part of the Tuhin Studio core pack. Font files from Google Fonts, unmodified.
+schema_version: 1
+id: permanent-marker
+type: font
+name: Permanent Marker
+description: Thick marker lettering; loud and hand-made.
+family: Permanent Marker
+category: handwriting
+files:
+- file: PermanentMarker-Regular.ttf
+  weight: 400
+  style: normal
+mood:
+- loud
+- hand-made
+- energetic
+best_for:
+- emphasis notes
+- highlights
+- thumbnail accents
+avoid_for:
+- body text
+- serious topics
+features: []
+languages:
+- english
+license:
+  id: Apache-2.0
+  file: LICENSE.txt
+  source: https://fonts.google.com/specimen/Permanent+Marker

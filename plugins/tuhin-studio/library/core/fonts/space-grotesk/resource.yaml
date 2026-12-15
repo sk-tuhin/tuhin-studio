@@ -1,0 +1,36 @@
+# Space Grotesk: part of the Tuhin Studio core pack. Font files from Google Fonts, unmodified.
+schema_version: 1
+id: space-grotesk
+type: font
+name: Space Grotesk
+description: Geometric sans with a technical, slightly quirky edge; distinctive letters.
+family: Space Grotesk
+category: sans-serif
+files:
+- file: SpaceGrotesk-Regular.ttf
+  weight: 400
+  style: normal
+- file: SpaceGrotesk-Medium.ttf
+  weight: 500
+  style: normal
+- file: SpaceGrotesk-Bold.ttf
+  weight: 700
+  style: normal
+mood:
+- technical
+- futuristic
+- distinctive
+best_for:
+- tech and science titles
+- futuristic topics
+- headings
+avoid_for:
+- long body text
+- historical topics
+features: []
+languages:
+- english
+license:
+  id: OFL-1.1
+  file: OFL.txt
+  source: https://fonts.google.com/specimen/Space+Grotesk

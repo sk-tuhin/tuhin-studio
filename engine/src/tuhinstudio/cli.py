@@ -66,22 +66,6 @@ def _cmd_doctor(args: argparse.Namespace) -> int:
     return 0 if report["ok"] else 1
 
 
-def _cmd_fonts(args: argparse.Namespace) -> int:
-    from .fontlib import load_catalog
-
-    fonts = load_catalog()
-    if args.json:
-        print(json.dumps({"fonts": fonts}))
-        return 0
-    for f in fonts:
-        print(f"{f['family']}  ({f['style']}, {f['source_kind']})")
-        print(f"    mood: {', '.join(f['mood'])}")
-        print(f"    best for: {', '.join(f['best_for'])}")
-        if f.get("avoid_for"):
-            print(f"    avoid for: {', '.join(f['avoid_for'])}")
-    return 0
-
-
 def _print_problems(problems: list[dict]) -> None:
     for p in problems:
         print(("Needs a decision: " if p["blocking"] else "Note: ") + p["message"])
@@ -287,6 +271,78 @@ def _cmd_form(args: argparse.Namespace) -> int:
     return 0 if result.status == "ok" else 1
 
 
+def _cmd_library(args: argparse.Namespace) -> int:
+    from . import library, video
+    from .config import config_dir
+
+    if args.action == "use":
+        if not args.path:
+            print("Give the library folder: tuhin library use <folder>", file=sys.stderr)
+            return 1
+        try:
+            path = library.use_library(args.path)
+        except library.LibraryError as exc:
+            print(json.dumps({"error": str(exc)}) if args.json else str(exc), file=None if args.json else sys.stderr)
+            return 1
+        print(json.dumps({"library": str(path)}) if args.json else f"Library: {path}")
+        return 0
+
+    try:
+        ws = video.find_workspace(args.workspace)
+    except video.VideoError:
+        ws = None
+    root = library.library_root()
+    type_ = args.type
+
+    if args.action == "list":
+        items = library.load(type_, ws, root)
+        if args.json:
+            print(json.dumps({"library": str(root) if root else None, "workspace": str(ws) if ws else None,
+                              "resources": [r.to_json() for r in items]}))
+            return 0
+        if not items:
+            print("No resources found." + ("" if root else " The plugin's library was not found; run /sk-setup."))
+            return 0
+        for r in items:
+            extra = ""
+            if r.type == "font":
+                weights = sorted({f.get("weight") for f in r.data.get("files") or [] if isinstance(f, dict)})
+                extra = f"  ({r.data.get('category')}; weights {', '.join(str(w) for w in weights)})"
+            print(f"{r.type:<5} {r.id:<22} {r.name}{extra}  [{r.source}]")
+            print(f"      {r.description}")
+        return 0
+
+    if args.action == "check":
+        items, problems = library.check(ws, root)
+        errors = [p for p in problems if p.error]
+        if args.json:
+            print(json.dumps({"library": str(root) if root else None, "resources": len(items),
+                              "ok": not errors, "problems": [p.to_json() for p in problems]}))
+        else:
+            counts = {}
+            for r in items:
+                counts[r.type] = counts.get(r.type, 0) + 1
+            print(f"Library: {root or 'not found'}")
+            print("Resources: " + (", ".join(f"{n} {t}" for t, n in counts.items()) or "none"))
+            for p in problems:
+                print(("Problem: " if p.error else "Note: ") + f"{p.where}: {p.message}")
+            print("All resources are complete." if not errors else f"{len(errors)} problem(s) to fix.")
+        return 0 if not errors else 1
+
+    # preview
+    if type_ not in (None, "font"):
+        print("Previews exist for fonts so far.", file=sys.stderr)
+        return 1
+    fonts = library.load("font", ws, root)
+    if not fonts:
+        print("No fonts found.", file=sys.stderr)
+        return 1
+    out = Path(args.out) if args.out else config_dir() / "previews" / "fonts.png"
+    library.font_preview(fonts, out)
+    print(json.dumps({"preview": str(out), "fonts": len(fonts)}) if args.json else f"Font sample sheet: {out}")
+    return 0
+
+
 def _cmd_browse(args: argparse.Namespace) -> int:
     from .browse import browse
 
@@ -327,10 +383,6 @@ def build_parser() -> argparse.ArgumentParser:
     p_doc.add_argument("--json", action="store_true", help="print a JSON report")
     p_doc.set_defaults(func=_cmd_doctor)
 
-    p_fonts = sub.add_parser("fonts", help="list the fonts videos can use, with their descriptions")
-    p_fonts.add_argument("action", choices=["list"], help="list: show every available font")
-    p_fonts.add_argument("--json", action="store_true", help="print JSON (used by the visual planner)")
-    p_fonts.set_defaults(func=_cmd_fonts)
 
     p_new = sub.add_parser("new", help="create a video from voiceover files (one file per act)")
     p_new.add_argument("title", nargs="?", help="video title; quote it if it contains spaces")
@@ -370,6 +422,17 @@ def build_parser() -> argparse.ArgumentParser:
     p_form.add_argument("--workspace", help="workspace folder (default: the one from setup)")
     p_form.add_argument("--json", action="store_true", help="print a JSON result")
     p_form.set_defaults(func=_cmd_form)
+
+    p_lib = sub.add_parser("library", help="fonts, music, sound effects and icons that videos can use")
+    p_lib.add_argument("action", choices=["list", "check", "preview", "use"],
+                       help="list: show resources; check: prove every resource is complete; "
+                            "preview: a sample sheet image; use: remember where the plugin's library is")
+    p_lib.add_argument("path", nargs="?", help="for `use`: the plugin's library folder")
+    p_lib.add_argument("--type", choices=["font", "music", "sfx", "icon"], help="only this type")
+    p_lib.add_argument("--out", help="for `preview`: where to save the image")
+    p_lib.add_argument("--workspace", help="workspace folder (default: the one from setup)")
+    p_lib.add_argument("--json", action="store_true", help="print JSON (used by the visual planner)")
+    p_lib.set_defaults(func=_cmd_library)
 
     p_browse = sub.add_parser("browse", help="open the system's folder or file picker and print the choice")
     kind = p_browse.add_mutually_exclusive_group()

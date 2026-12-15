@@ -1,0 +1,33 @@
+# Bebas Neue: part of the Tuhin Studio core pack. Font files from Google Fonts, unmodified.
+schema_version: 1
+id: bebas-neue
+type: font
+name: Bebas Neue
+description: Tall, condensed all-caps headline face; bold and cinematic. Capitals only, one weight.
+family: Bebas Neue
+category: display
+files:
+- file: BebasNeue-Regular.ttf
+  weight: 400
+  style: normal
+mood:
+- bold
+- cinematic
+- urgent
+best_for:
+- big titles
+- thumbnails
+- chapter cards
+- big numbers
+avoid_for:
+- sentences
+- body text
+- lowercase text
+features:
+- equal-width-digits
+languages:
+- english
+license:
+  id: OFL-1.1
+  file: OFL.txt
+  source: https://fonts.google.com/specimen/Bebas+Neue

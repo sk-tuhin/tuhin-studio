@@ -1,0 +1,40 @@
+# Playfair Display: part of the Tuhin Studio core pack. Font files from Google Fonts, unmodified.
+schema_version: 1
+id: playfair-display
+type: font
+name: Playfair Display
+description: High-contrast elegant display serif; dramatic and stylish at large sizes.
+family: Playfair Display
+category: serif
+files:
+- file: PlayfairDisplay-Regular.ttf
+  weight: 400
+  style: normal
+- file: PlayfairDisplay-Bold.ttf
+  weight: 700
+  style: normal
+- file: PlayfairDisplay-Black.ttf
+  weight: 900
+  style: normal
+- file: PlayfairDisplay-Italic.ttf
+  weight: 400
+  style: italic
+mood:
+- elegant
+- dramatic
+- stylish
+best_for:
+- elegant titles
+- history and culture
+- luxury moments
+avoid_for:
+- small text
+- labels
+- data
+features: []
+languages:
+- english
+license:
+  id: OFL-1.1
+  file: OFL.txt
+  source: https://fonts.google.com/specimen/Playfair+Display

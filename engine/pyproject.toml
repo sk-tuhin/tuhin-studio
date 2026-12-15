@@ -31,6 +31,7 @@ dependencies = [
     "pillow>=10,<14",             # images, thumbnails, contact sheets (tested: 13.0.0)
     "numpy>=1.26,<3",             # timing and animation math (tested: 2.5.5)
     "pyyaml>=6.0,<7",             # settings and plan files (tested: 6.0.4)
+    "fonttools>=4.50,<5",         # reads font files to check the library (tested: see below)
 ]
 
 [project.urls]
@@ -45,7 +46,7 @@ requires = ["hatchling>=1.26"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/tuhinstudio"]   # includes fonts/ (font files, catalog, licenses)
+packages = ["src/tuhinstudio"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

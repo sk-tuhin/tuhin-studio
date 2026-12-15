@@ -1,0 +1,34 @@
+# Caveat: part of the Tuhin Studio core pack. Font files from Google Fonts, unmodified.
+schema_version: 1
+id: caveat
+type: font
+name: Caveat
+description: Natural handwriting, like quick notes on a whiteboard.
+family: Caveat
+category: handwriting
+files:
+- file: Caveat-Regular.ttf
+  weight: 400
+  style: normal
+- file: Caveat-Bold.ttf
+  weight: 700
+  style: normal
+mood:
+- casual
+- personal
+- sketchy
+best_for:
+- annotations
+- side notes
+- arrows with comments
+- sketch style
+avoid_for:
+- titles that must read instantly
+- long text
+features: []
+languages:
+- english
+license:
+  id: OFL-1.1
+  file: OFL.txt
+  source: https://fonts.google.com/specimen/Caveat

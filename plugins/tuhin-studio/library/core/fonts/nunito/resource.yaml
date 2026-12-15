@@ -1,0 +1,39 @@
+# Nunito: part of the Tuhin Studio core pack. Font files from Google Fonts, unmodified.
+schema_version: 1
+id: nunito
+type: font
+name: Nunito
+description: Sans with rounded ends; soft and playful, equal-width digits.
+family: Nunito
+category: sans-serif
+files:
+- file: Nunito-Regular.ttf
+  weight: 400
+  style: normal
+- file: Nunito-SemiBold.ttf
+  weight: 600
+  style: normal
+- file: Nunito-Bold.ttf
+  weight: 700
+  style: normal
+- file: Nunito-Black.ttf
+  weight: 900
+  style: normal
+mood:
+- soft
+- playful
+- friendly
+best_for:
+- beginner and kids topics
+- friendly explainers
+- labels
+avoid_for:
+- serious, formal or historical topics
+features:
+- equal-width-digits
+languages:
+- english
+license:
+  id: OFL-1.1
+  file: OFL.txt
+  source: https://fonts.google.com/specimen/Nunito

@@ -26,9 +26,7 @@ PREVIEW = quality.PREVIEW
 
 _TEST_SCENE = '''\
 from manim import *
-from tuhinstudio.fontlib import register_fonts
-
-register_fonts()
+from tuhinstudio.fontlib import make_text
 
 
 class SkDoctorCheck(Scene):
@@ -36,7 +34,7 @@ class SkDoctorCheck(Scene):
 
     def construct(self):
         eq = MathTex(r"E = mc^2", font_size=96)
-        label = Text("Tuhin Studio", font="Inter", weight=BOLD, font_size=40).next_to(eq, DOWN, buff=0.6)
+        label = make_text("Tuhin Studio", "inter", 700, font_size=40).next_to(eq, DOWN, buff=0.6)
         self.play(Write(eq), run_time=2)
         self.play(FadeIn(label, shift=UP * 0.3), run_time=1)
         self.play(eq.animate.scale(1.4).set_color(BLUE), run_time=1)
@@ -126,24 +124,25 @@ def check_latex(work: Path) -> Check:
 
 
 def check_fonts() -> Check:
-    from . import fontlib
+    from . import fontlib, library
 
     label = "Fonts for text"
-    lost = fontlib.missing_files()
-    if lost:
-        return Check("fonts", label, False, f"core font files missing: {', '.join(lost)}. Reinstall the engine.")
+    if library.library_root() is None:
+        return Check("fonts", label, False, "the plugin's resource library was not found. Run /sk-setup.")
+    resources, problems = library.check()
+    errors = [p for p in problems if p.error]
+    if errors:
+        return Check("fonts", label, False, f"{len(errors)} library problem(s), e.g. {errors[0].where}: "
+                                             f"{errors[0].message} Run `tuhin library check`.")
+    fonts = [r for r in resources if r.type == "font"]
     try:
-        import manimpango
-
-        families = fontlib.register_fonts()
-        available = set(manimpango.list_fonts())
+        bad = [p.name for r in fonts for p in r.files() if not fontlib.try_load(p)]
+        sample = fontlib.choose("inter", 700)
     except Exception as exc:  # noqa: BLE001 - report any failure in plain words
         return Check("fonts", label, False, f"font system did not load: {exc}")
-    expected = [f["family"] for f in fontlib.load_catalog()]
-    not_visible = [f for f in expected if f not in available or f not in families]
-    if not_visible:
-        return Check("fonts", label, False, f"fonts not usable: {', '.join(not_visible)}")
-    return Check("fonts", label, True, f"{len(expected)} core fonts ready ({', '.join(expected)})")
+    if bad:
+        return Check("fonts", label, False, f"font files the text engine cannot load: {', '.join(bad[:5])}")
+    return Check("fonts", label, True, f"{len(fonts)} fonts ready (e.g. {sample.family} Bold)")
 
 
 # Speech recognition test. A short sentence is spoken by the system's own

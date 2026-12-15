@@ -1,0 +1,36 @@
+# IBM Plex Mono: part of the Tuhin Studio core pack. Font files from Google Fonts, unmodified.
+schema_version: 1
+id: ibm-plex-mono
+type: font
+name: IBM Plex Mono
+description: Monospace with an engineered, corporate character; a little warmer than other code fonts.
+family: IBM Plex Mono
+category: monospace
+files:
+- file: IBMPlexMono-Regular.ttf
+  weight: 400
+  style: normal
+- file: IBMPlexMono-Medium.ttf
+  weight: 500
+  style: normal
+- file: IBMPlexMono-Bold.ttf
+  weight: 700
+  style: normal
+mood:
+- engineered
+- corporate
+- technical
+best_for:
+- data tables
+- technical specs
+- terminal output
+avoid_for:
+- long prose
+features:
+- equal-width-digits
+languages:
+- english
+license:
+  id: OFL-1.1
+  file: OFL.txt
+  source: https://fonts.google.com/specimen/IBM+Plex+Mono

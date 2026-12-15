@@ -1,0 +1,38 @@
+# Merriweather: part of the Tuhin Studio core pack. Font files from Google Fonts, unmodified.
+schema_version: 1
+id: merriweather
+type: font
+name: Merriweather
+description: Sturdy screen serif with large lowercase letters; trustworthy and very readable.
+family: Merriweather
+category: serif
+files:
+- file: Merriweather-Regular.ttf
+  weight: 400
+  style: normal
+- file: Merriweather-Bold.ttf
+  weight: 700
+  style: normal
+- file: Merriweather-Black.ttf
+  weight: 900
+  style: normal
+- file: Merriweather-Italic.ttf
+  weight: 400
+  style: italic
+mood:
+- trustworthy
+- sturdy
+- documentary
+best_for:
+- quotes
+- documentary-style text
+- history
+avoid_for:
+- delicate elegant titles
+features: []
+languages:
+- english
+license:
+  id: OFL-1.1
+  file: OFL.txt
+  source: https://fonts.google.com/specimen/Merriweather

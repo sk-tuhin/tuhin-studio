@@ -1,0 +1,47 @@
+# Inter: part of the Tuhin Studio core pack. Font files from Google Fonts, unmodified.
+schema_version: 1
+id: inter
+type: font
+name: Inter
+description: Neutral, highly legible screen sans with tall lowercase letters. The safe default for on-screen
+  text, labels and captions.
+family: Inter
+category: sans-serif
+files:
+- file: Inter-Regular.ttf
+  weight: 400
+  style: normal
+- file: Inter-Medium.ttf
+  weight: 500
+  style: normal
+- file: Inter-SemiBold.ttf
+  weight: 600
+  style: normal
+- file: Inter-Bold.ttf
+  weight: 700
+  style: normal
+- file: Inter-Black.ttf
+  weight: 900
+  style: normal
+- file: Inter-Italic.ttf
+  weight: 400
+  style: italic
+mood:
+- neutral
+- modern
+- clean
+best_for:
+- body text
+- labels
+- captions
+- screen and app mockups
+- small sizes on phones
+avoid_for:
+- titles that need a strong personality
+features: []
+languages:
+- english
+license:
+  id: OFL-1.1
+  file: OFL.txt
+  source: https://fonts.google.com/specimen/Inter

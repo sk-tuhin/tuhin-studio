@@ -1,0 +1,42 @@
+# Open Sans: part of the Tuhin Studio core pack. Font files from Google Fonts, unmodified.
+schema_version: 1
+id: open-sans
+type: font
+name: Open Sans
+description: Open humanist sans made for reading; calm, very legible, equal-width digits.
+family: Open Sans
+category: sans-serif
+files:
+- file: OpenSans-Regular.ttf
+  weight: 400
+  style: normal
+- file: OpenSans-SemiBold.ttf
+  weight: 600
+  style: normal
+- file: OpenSans-Bold.ttf
+  weight: 700
+  style: normal
+- file: OpenSans-ExtraBold.ttf
+  weight: 800
+  style: normal
+- file: OpenSans-Italic.ttf
+  weight: 400
+  style: italic
+mood:
+- calm
+- neutral
+- trustworthy
+best_for:
+- body text
+- longer on-screen sentences
+- captions
+avoid_for:
+- titles that need a strong personality
+features:
+- equal-width-digits
+languages:
+- english
+license:
+  id: OFL-1.1
+  file: OFL.txt
+  source: https://fonts.google.com/specimen/Open+Sans

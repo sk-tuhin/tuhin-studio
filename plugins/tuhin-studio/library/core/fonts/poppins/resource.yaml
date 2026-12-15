@@ -1,0 +1,42 @@
+# Poppins: part of the Tuhin Studio core pack. Font files from Google Fonts, unmodified.
+schema_version: 1
+id: poppins
+type: font
+name: Poppins
+description: Round geometric sans, friendly and clean; common in explainer and tech videos.
+family: Poppins
+category: sans-serif
+files:
+- file: Poppins-Regular.ttf
+  weight: 400
+  style: normal
+- file: Poppins-Medium.ttf
+  weight: 500
+  style: normal
+- file: Poppins-SemiBold.ttf
+  weight: 600
+  style: normal
+- file: Poppins-Bold.ttf
+  weight: 700
+  style: normal
+- file: Poppins-Black.ttf
+  weight: 900
+  style: normal
+mood:
+- friendly
+- clean
+- modern
+best_for:
+- titles
+- headings
+- friendly explainers
+- labels
+avoid_for:
+- serious historical or scholarly topics
+features: []
+languages:
+- english
+license:
+  id: OFL-1.1
+  file: OFL.txt
+  source: https://fonts.google.com/specimen/Poppins

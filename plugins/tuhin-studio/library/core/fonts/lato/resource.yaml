@@ -1,0 +1,39 @@
+# Lato: part of the Tuhin Studio core pack. Font files from Google Fonts, unmodified.
+schema_version: 1
+id: lato
+type: font
+name: Lato
+description: Warm, semi-rounded humanist sans; approachable yet professional.
+family: Lato
+category: sans-serif
+files:
+- file: Lato-Regular.ttf
+  weight: 400
+  style: normal
+- file: Lato-Bold.ttf
+  weight: 700
+  style: normal
+- file: Lato-Black.ttf
+  weight: 900
+  style: normal
+- file: Lato-Italic.ttf
+  weight: 400
+  style: italic
+mood:
+- warm
+- approachable
+- professional
+best_for:
+- body text
+- subtitles
+- soft explainers
+avoid_for:
+- code or technical screens
+features:
+- equal-width-digits
+languages:
+- english
+license:
+  id: OFL-1.1
+  file: OFL.txt
+  source: https://fonts.google.com/specimen/Lato
