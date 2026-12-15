@@ -60,16 +60,17 @@ class Resource:
     data: dict[str, Any]
 
     def files(self) -> list[Path]:
-        if self.type == "font":
-            return [self.folder / f["file"] for f in self.data.get("files") or [] if isinstance(f, dict) and f.get("file")]
+        if isinstance(self.data.get("files"), list):  # fonts (one per weight), sounds (one per take)
+            return [self.folder / f["file"] for f in self.data["files"] if isinstance(f, dict) and f.get("file")]
         return [self.folder / self.data["file"]] if self.data.get("file") else []
 
     def to_json(self) -> dict[str, Any]:
         out = {k: v for k, v in self.data.items() if k != "schema_version"}
         out["source"] = self.source
         out["folder"] = str(self.folder)
-        if self.type == "font":
-            out["files"] = [dict(f, path=str(self.folder / f["file"])) for f in self.data.get("files") or []]
+        if isinstance(self.data.get("files"), list):
+            out["files"] = [dict(f, path=str(self.folder / f["file"])) for f in self.data["files"]
+                            if isinstance(f, dict) and f.get("file")]
         elif self.data.get("file"):
             out["path"] = str(self.folder / self.data["file"])
         return out
@@ -310,10 +311,20 @@ def check(workspace: Path | None = None, root: Path | None = None) -> tuple[list
         for key in ("id", "name", "version", "license"):
             if not info.get(key):
                 problems.append(Problem(str(d / PACK_FILE), f"`{key}` is missing."))
+        from .sfxlib import PACK_BUDGET_MB, pack_size_mb
+
+        size = pack_size_mb(d)
+        if size > PACK_BUDGET_MB:
+            problems.append(Problem(str(d), f"the pack is {size:.0f} MB, over the {PACK_BUDGET_MB:.0f} MB budget "
+                                            "(every install downloads it; see library README)."))
     for res in resources:
         problems += _check_license(res)
         if res.type == "font":
             problems += _check_font(res)
+        elif res.type == "sfx":
+            from . import sfxlib
+
+            problems += sfxlib.check_sfx(res, Problem)
         elif not res.files():
             problems.append(Problem(str(res.folder), "`file` is missing."))
         else:

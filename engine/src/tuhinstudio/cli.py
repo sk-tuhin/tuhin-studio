@@ -271,6 +271,11 @@ def _cmd_form(args: argparse.Namespace) -> int:
     return 0 if result.status == "ok" else 1
 
 
+def fmt_clock(seconds: float) -> str:
+    m, sec = divmod(int(seconds), 60)
+    return f"{m}:{sec:02d}"
+
+
 def _cmd_library(args: argparse.Namespace) -> int:
     from . import library, video
     from .config import config_dir
@@ -305,6 +310,9 @@ def _cmd_library(args: argparse.Namespace) -> int:
             return 0
         for r in items:
             extra = ""
+            if r.type == "sfx":
+                n = len(r.files())
+                extra = f"  ({r.data.get('category')}; {n} take{'s' if n != 1 else ''}{'; loop' if r.data.get('loop') else ''})"
             if r.type == "font":
                 weights = sorted({f.get("weight") for f in r.data.get("files") or [] if isinstance(f, dict)})
                 extra = f"  ({r.data.get('category')}; weights {', '.join(str(w) for w in weights)})"
@@ -330,8 +338,36 @@ def _cmd_library(args: argparse.Namespace) -> int:
         return 0 if not errors else 1
 
     # preview
+    if type_ == "sfx":
+        from . import sfxlib
+        from .doctor import _speak
+
+        sounds = library.load("sfx", ws, root)
+        if args.category:
+            sounds = [r for r in sounds if r.data.get("category") == args.category]
+        if not sounds:
+            print("No sound effects found.", file=sys.stderr)
+            return 1
+        folder = Path(args.out) if args.out else config_dir() / "previews" / "sfx"
+        made = []
+        for cat in sfxlib.CATEGORIES:
+            group = [r for r in sounds if r.data.get("category") == cat]
+            if not group:
+                continue
+            path, cues = sfxlib.reel(group, folder / f"{cat}.mp3", speak=None if args.no_voice else _speak)
+            sheet = folder / f"{cat}.md"
+            sheet.write_text(f"# {cat} ({len(group)} sounds)\n\n| Time | Sound | Take | File |\n|---|---|---|---|\n"
+                             + "".join(f"| {fmt_clock(c['time'])} | {c['name']} (`{c['id']}`) | {c['take']} | {c['file']} |\n"
+                                       for c in cues), encoding="utf-8")
+            made.append({"category": cat, "reel": str(path), "cue_sheet": str(sheet), "sounds": len(group)})
+        if args.json:
+            print(json.dumps({"reels": made}))
+        else:
+            for m in made:
+                print(f"{m['category']:<11} {m['sounds']:>3} sounds  {m['reel']}")
+        return 0
     if type_ not in (None, "font"):
-        print("Previews exist for fonts so far.", file=sys.stderr)
+        print("Previews exist for fonts and sound effects so far.", file=sys.stderr)
         return 1
     fonts = library.load("font", ws, root)
     if not fonts:
@@ -429,7 +465,9 @@ def build_parser() -> argparse.ArgumentParser:
                             "preview: a sample sheet image; use: remember where the plugin's library is")
     p_lib.add_argument("path", nargs="?", help="for `use`: the plugin's library folder")
     p_lib.add_argument("--type", choices=["font", "music", "sfx", "icon"], help="only this type")
-    p_lib.add_argument("--out", help="for `preview`: where to save the image")
+    p_lib.add_argument("--out", help="for `preview`: where to save the image (fonts) or the reels (sounds)")
+    p_lib.add_argument("--category", help="for `preview --type sfx`: only this category")
+    p_lib.add_argument("--no-voice", action="store_true", help="for `preview --type sfx`: do not announce each sound")
     p_lib.add_argument("--workspace", help="workspace folder (default: the one from setup)")
     p_lib.add_argument("--json", action="store_true", help="print JSON (used by the visual planner)")
     p_lib.set_defaults(func=_cmd_library)
