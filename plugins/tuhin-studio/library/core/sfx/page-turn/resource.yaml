@@ -1,0 +1,43 @@
+# Page turn: part of the Tuhin Studio core pack. From Kenney's rpg-audio (CC0), converted to the pack standard.
+schema_version: 1
+id: page-turn
+type: sfx
+name: Page turn
+description: A book page turning.
+category: writing
+intensity: soft
+loop: false
+tags:
+- book
+- paper
+best_for:
+- turning pages
+- history
+- reading
+- new chapter
+avoid_for:
+- tech scenes
+files:
+- file: page-turn-1.flac
+  duration: 0.676
+  loudness: -22.4
+  peak: -1.0
+  hit_at: 0.528
+  original: rpg-audio/bookFlip1.ogg
+- file: page-turn-2.flac
+  duration: 0.405
+  loudness: -23.5
+  peak: -1.0
+  hit_at: 0.04
+  original: rpg-audio/bookFlip2.ogg
+- file: page-turn-3.flac
+  duration: 0.23
+  loudness: -24.8
+  peak: -1.0
+  hit_at: 0.035
+  original: rpg-audio/bookFlip3.ogg
+license:
+  id: CC0-1.0
+  file: ../../LICENSE-kenney.txt
+  source: https://kenney.nl/assets/rpg-audio
+  author: Kenney (www.kenney.nl)

@@ -24,15 +24,21 @@ files:
   peak: -1.0
   hit_at: 0.0
 - file: impact-cinematic-2.flac
-  duration: 2.811
-  loudness: -10.6
+  duration: 4.337
+  loudness: -10.7
   peak: -1.0
   hit_at: 0.0
+  variation:
+    speed: 1.07
+    brightness_db: 3.0
 - file: impact-cinematic-3.flac
-  duration: 2.68
+  duration: 4.763
   loudness: -10.5
   peak: -1.0
   hit_at: 0.0
+  variation:
+    speed: 0.93
+    brightness_db: -3.0
 generator:
   recipe: impact
   params:

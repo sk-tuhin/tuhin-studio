@@ -23,25 +23,37 @@ files:
   peak: -1.0
   hit_at: 0.092
 - file: swipe-2.flac
-  duration: 0.208
-  loudness: -16.8
+  duration: 0.194
+  loudness: -17.3
   peak: -1.0
-  hit_at: 0.084
+  hit_at: 0.078
+  variation:
+    speed: 1.07
+    brightness_db: 3.0
 - file: swipe-3.flac
-  duration: 0.208
-  loudness: -15.5
+  duration: 0.184
+  loudness: -15.8
   peak: -1.0
-  hit_at: 0.083
+  hit_at: 0.074
+  variation:
+    speed: 1.13
+    brightness_db: -2.0
 - file: swipe-4.flac
-  duration: 0.225
-  loudness: -16.4
+  duration: 0.244
+  loudness: -15.6
   peak: -1.0
-  hit_at: 0.093
+  hit_at: 0.102
+  variation:
+    speed: 0.93
+    brightness_db: -3.0
 - file: swipe-5.flac
-  duration: 0.219
-  loudness: -16.0
+  duration: 0.261
+  loudness: -15.0
   peak: -1.0
-  hit_at: 0.087
+  hit_at: 0.103
+  variation:
+    speed: 0.84
+    brightness_db: -1.0
 generator:
   recipe: whoosh
   params:

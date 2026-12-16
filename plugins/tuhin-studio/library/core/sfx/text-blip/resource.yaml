@@ -22,25 +22,37 @@ files:
   peak: -1.0
   hit_at: 0.0
 - file: text-blip-2.flac
-  duration: 0.028
-  loudness: -26.6
+  duration: 0.033
+  loudness: -26.8
   peak: -1.0
   hit_at: 0.0
+  variation:
+    speed: 1.07
+    brightness_db: 3.0
 - file: text-blip-3.flac
-  duration: 0.028
+  duration: 0.038
+  loudness: -26.0
+  peak: -1.0
+  hit_at: 0.0
+  variation:
+    speed: 0.93
+    brightness_db: -3.0
+- file: text-blip-4.flac
+  duration: 0.031
+  loudness: -26.3
+  peak: -1.0
+  hit_at: 0.0
+  variation:
+    speed: 1.13
+    brightness_db: -2.0
+- file: text-blip-5.flac
+  duration: 0.04
   loudness: -26.5
   peak: -1.0
   hit_at: 0.0
-- file: text-blip-4.flac
-  duration: 0.028
-  loudness: -26.4
-  peak: -1.0
-  hit_at: 0.0
-- file: text-blip-5.flac
-  duration: 0.028
-  loudness: -26.4
-  peak: -1.0
-  hit_at: 0.0
+  variation:
+    speed: 0.88
+    brightness_db: 2.0
 generator:
   recipe: text_blip
   params:

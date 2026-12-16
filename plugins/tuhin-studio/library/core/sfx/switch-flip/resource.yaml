@@ -1,0 +1,54 @@
+# Switch flip: part of the Tuhin Studio core pack. From Kenney's ui-audio (CC0), converted to the pack standard.
+schema_version: 1
+id: switch-flip
+type: sfx
+name: Switch flip
+description: Small mechanical switch being flipped.
+category: interface
+intensity: soft
+loop: false
+tags:
+- switch
+- mechanical
+best_for:
+- switches
+- settings
+- turning things on
+avoid_for:
+- emphasis
+files:
+- file: switch-flip-1.flac
+  duration: 0.181
+  loudness: -22.3
+  peak: -1.0
+  hit_at: 0.016
+  original: ui-audio/switch1.ogg
+- file: switch-flip-2.flac
+  duration: 0.424
+  loudness: -20.1
+  peak: -1.0
+  hit_at: 0.138
+  original: ui-audio/switch18.ogg
+- file: switch-flip-3.flac
+  duration: 0.227
+  loudness: -23.9
+  peak: -1.0
+  hit_at: 0.058
+  original: ui-audio/switch26.ogg
+- file: switch-flip-4.flac
+  duration: 0.33
+  loudness: -22.3
+  peak: -1.0
+  hit_at: 0.123
+  original: ui-audio/switch35.ogg
+- file: switch-flip-5.flac
+  duration: 0.128
+  loudness: -23.9
+  peak: -1.0
+  hit_at: 0.022
+  original: ui-audio/switch9.ogg
+license:
+  id: CC0-1.0
+  file: ../../LICENSE-kenney.txt
+  source: https://kenney.nl/assets/ui-audio
+  author: Kenney (www.kenney.nl)

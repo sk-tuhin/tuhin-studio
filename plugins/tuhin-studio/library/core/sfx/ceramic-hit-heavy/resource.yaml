@@ -1,0 +1,54 @@
+# Ceramic hit (heavy): part of the Tuhin Studio core pack. From Kenney's impact-sounds (CC0), converted to the pack standard.
+schema_version: 1
+id: ceramic-hit-heavy
+type: sfx
+name: Ceramic hit (heavy)
+description: Heavy hit on ceramic.
+category: real-world
+intensity: medium
+loop: false
+tags:
+- ceramic
+- hit
+best_for:
+- ceramic objects
+- materials
+- things knocking together
+avoid_for:
+- unrelated scenes
+files:
+- file: ceramic-hit-heavy-1.flac
+  duration: 0.489
+  loudness: -24.0
+  peak: -1.0
+  hit_at: 0.003
+  original: impact-sounds/impactPlate_heavy_000.ogg
+- file: ceramic-hit-heavy-2.flac
+  duration: 0.349
+  loudness: -23.1
+  peak: -1.0
+  hit_at: 0.006
+  original: impact-sounds/impactPlate_heavy_001.ogg
+- file: ceramic-hit-heavy-3.flac
+  duration: 0.494
+  loudness: -23.1
+  peak: -1.0
+  hit_at: 0.016
+  original: impact-sounds/impactPlate_heavy_002.ogg
+- file: ceramic-hit-heavy-4.flac
+  duration: 0.344
+  loudness: -22.6
+  peak: -1.0
+  hit_at: 0.005
+  original: impact-sounds/impactPlate_heavy_003.ogg
+- file: ceramic-hit-heavy-5.flac
+  duration: 0.559
+  loudness: -23.9
+  peak: -1.0
+  hit_at: 0.018
+  original: impact-sounds/impactPlate_heavy_004.ogg
+license:
+  id: CC0-1.0
+  file: ../../LICENSE-kenney.txt
+  source: https://kenney.nl/assets/impact-sounds
+  author: Kenney (www.kenney.nl)

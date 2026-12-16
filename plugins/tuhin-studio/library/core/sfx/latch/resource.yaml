@@ -1,0 +1,45 @@
+# Latch: part of the Tuhin Studio core pack. From Kenney's rpg-audio (CC0), converted to the pack standard.
+schema_version: 1
+id: latch
+type: sfx
+name: Latch
+description: A metal latch or lock clicking.
+category: real-world
+intensity: soft
+loop: false
+tags:
+- lock
+- metal
+best_for:
+- locks
+- security
+- closing a case
+avoid_for:
+- soft scenes
+files:
+- file: latch-1.flac
+  duration: 0.385
+  loudness: -22.1
+  peak: -1.0
+  hit_at: 0.274
+  original: rpg-audio/metalClick.ogg
+- file: latch-2.flac
+  duration: 0.226
+  loudness: -18.8
+  peak: -1.0
+  hit_at: 0.046
+  original: rpg-audio/metalLatch.ogg
+- file: latch-3.flac
+  duration: 0.417
+  loudness: -21.9
+  peak: -1.0
+  hit_at: 0.256
+  original: rpg-audio/metalClick.ogg
+  variation:
+    speed: 1.07
+    brightness_db: 3.0
+license:
+  id: CC0-1.0
+  file: ../../LICENSE-kenney.txt
+  source: https://kenney.nl/assets/rpg-audio
+  author: Kenney (www.kenney.nl)

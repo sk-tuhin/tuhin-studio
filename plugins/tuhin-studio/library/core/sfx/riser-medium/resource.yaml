@@ -23,15 +23,21 @@ files:
   peak: -1.0
   hit_at: 3.651
 - file: riser-medium-2.flac
-  duration: 3.647
+  duration: 3.396
   loudness: -9.8
   peak: -1.0
-  hit_at: 3.638
+  hit_at: 3.386
+  variation:
+    speed: 1.07
+    brightness_db: 3.0
 - file: riser-medium-3.flac
-  duration: 3.756
-  loudness: -9.7
+  duration: 4.055
+  loudness: -10.0
   peak: -1.0
-  hit_at: 3.747
+  hit_at: 4.044
+  variation:
+    speed: 0.93
+    brightness_db: -3.0
 generator:
   recipe: riser
   params:

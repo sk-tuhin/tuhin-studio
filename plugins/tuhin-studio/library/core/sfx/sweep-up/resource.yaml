@@ -23,20 +23,29 @@ files:
   peak: -1.0
   hit_at: 1.415
 - file: sweep-up-2.flac
-  duration: 1.573
-  loudness: -6.3
+  duration: 1.47
+  loudness: -6.8
   peak: -1.0
-  hit_at: 1.448
+  hit_at: 1.353
+  variation:
+    speed: 1.07
+    brightness_db: 3.0
 - file: sweep-up-3.flac
-  duration: 1.535
-  loudness: -8.9
+  duration: 1.651
+  loudness: -9.2
   peak: -1.0
-  hit_at: 1.412
+  hit_at: 1.519
+  variation:
+    speed: 0.93
+    brightness_db: -3.0
 - file: sweep-up-4.flac
-  duration: 1.583
-  loudness: -7.3
+  duration: 1.401
+  loudness: -7.1
   peak: -1.0
-  hit_at: 1.457
+  hit_at: 1.289
+  variation:
+    speed: 1.13
+    brightness_db: -2.0
 generator:
   recipe: sweep
   params:

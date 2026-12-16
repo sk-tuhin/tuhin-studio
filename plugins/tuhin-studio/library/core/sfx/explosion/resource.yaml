@@ -1,0 +1,54 @@
+# Explosion: part of the Tuhin Studio core pack. From Kenney's sci-fi-sounds (CC0), converted to the pack standard.
+schema_version: 1
+id: explosion
+type: sfx
+name: Explosion
+description: Crunchy explosion.
+category: impact
+intensity: hard
+loop: false
+tags:
+- blast
+- boom
+best_for:
+- explosions
+- destruction
+- big events
+avoid_for:
+- calm topics
+files:
+- file: explosion-1.flac
+  duration: 0.777
+  loudness: -14.9
+  peak: -1.0
+  hit_at: 0.003
+  original: sci-fi-sounds/explosionCrunch_000.ogg
+- file: explosion-2.flac
+  duration: 1.357
+  loudness: -13.5
+  peak: -1.0
+  hit_at: 0.008
+  original: sci-fi-sounds/explosionCrunch_001.ogg
+- file: explosion-3.flac
+  duration: 1.241
+  loudness: -13.9
+  peak: -1.0
+  hit_at: 0.272
+  original: sci-fi-sounds/explosionCrunch_002.ogg
+- file: explosion-4.flac
+  duration: 1.553
+  loudness: -15.4
+  peak: -1.0
+  hit_at: 0.011
+  original: sci-fi-sounds/explosionCrunch_003.ogg
+- file: explosion-5.flac
+  duration: 1.98
+  loudness: -17.8
+  peak: -1.0
+  hit_at: 0.049
+  original: sci-fi-sounds/explosionCrunch_004.ogg
+license:
+  id: CC0-1.0
+  file: ../../LICENSE-kenney.txt
+  source: https://kenney.nl/assets/sci-fi-sounds
+  author: Kenney (www.kenney.nl)

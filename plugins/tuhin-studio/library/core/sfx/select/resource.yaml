@@ -1,0 +1,52 @@
+# Select: part of the Tuhin Studio core pack. From Kenney's interface-sounds (CC0), converted to the pack standard.
+schema_version: 1
+id: select
+type: sfx
+name: Select
+description: Short, clear selection sound.
+category: interface
+intensity: soft
+loop: false
+tags:
+- choose
+best_for:
+- choosing an option
+- highlighting a list item
+avoid_for:
+- errors
+files:
+- file: select-1.flac
+  duration: 0.04
+  loudness: -24.6
+  peak: -1.0
+  hit_at: 0.003
+  original: interface-sounds/select_001.ogg
+- file: select-2.flac
+  duration: 0.222
+  loudness: -16.2
+  peak: -1.0
+  hit_at: 0.012
+  original: interface-sounds/select_003.ogg
+- file: select-3.flac
+  duration: 0.22
+  loudness: -17.8
+  peak: -1.0
+  hit_at: 0.011
+  original: interface-sounds/select_005.ogg
+- file: select-4.flac
+  duration: 0.218
+  loudness: -16.4
+  peak: -1.0
+  hit_at: 0.008
+  original: interface-sounds/select_006.ogg
+- file: select-5.flac
+  duration: 0.046
+  loudness: -23.9
+  peak: -1.0
+  hit_at: 0.003
+  original: interface-sounds/select_008.ogg
+license:
+  id: CC0-1.0
+  file: ../../LICENSE-kenney.txt
+  source: https://kenney.nl/assets/interface-sounds
+  author: Kenney (www.kenney.nl)

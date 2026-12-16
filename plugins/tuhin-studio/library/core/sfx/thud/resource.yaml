@@ -23,20 +23,29 @@ files:
   peak: -1.0
   hit_at: 0.0
 - file: thud-2.flac
-  duration: 0.739
-  loudness: -11.2
-  peak: -1.0
-  hit_at: 0.0
-- file: thud-3.flac
-  duration: 0.679
+  duration: 0.985
   loudness: -11.3
   peak: -1.0
   hit_at: 0.0
-- file: thud-4.flac
-  duration: 0.642
-  loudness: -11.4
+  variation:
+    speed: 1.07
+    brightness_db: 3.0
+- file: thud-3.flac
+  duration: 1.15
+  loudness: -11.2
   peak: -1.0
   hit_at: 0.0
+  variation:
+    speed: 0.93
+    brightness_db: -3.0
+- file: thud-4.flac
+  duration: 0.95
+  loudness: -11.6
+  peak: -1.0
+  hit_at: 0.0
+  variation:
+    speed: 1.13
+    brightness_db: -2.0
 generator:
   recipe: impact
   params:

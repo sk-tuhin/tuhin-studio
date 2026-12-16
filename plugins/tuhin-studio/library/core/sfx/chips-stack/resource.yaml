@@ -1,0 +1,53 @@
+# Chips stack: part of the Tuhin Studio core pack. From Kenney's casino-audio (CC0), converted to the pack standard.
+schema_version: 1
+id: chips-stack
+type: sfx
+name: Chips stack
+description: Plastic chips stacking.
+category: real-world
+intensity: soft
+loop: false
+tags:
+- stack
+best_for:
+- counting
+- stacking up
+- betting
+avoid_for:
+- serious topics
+files:
+- file: chips-stack-1.flac
+  duration: 0.18
+  loudness: -23.5
+  peak: -1.0
+  hit_at: 0.009
+  original: casino-audio/chips-stack-1.ogg
+- file: chips-stack-2.flac
+  duration: 0.152
+  loudness: -27.0
+  peak: -1.0
+  hit_at: 0.01
+  original: casino-audio/chips-stack-2.ogg
+- file: chips-stack-3.flac
+  duration: 0.371
+  loudness: -22.9
+  peak: -1.0
+  hit_at: 0.036
+  original: casino-audio/chips-stack-3.ogg
+- file: chips-stack-4.flac
+  duration: 0.162
+  loudness: -26.8
+  peak: -1.0
+  hit_at: 0.02
+  original: casino-audio/chips-stack-5.ogg
+- file: chips-stack-5.flac
+  duration: 0.19
+  loudness: -24.5
+  peak: -1.0
+  hit_at: 0.068
+  original: casino-audio/chips-stack-6.ogg
+license:
+  id: CC0-1.0
+  file: ../../LICENSE-kenney.txt
+  source: https://kenney.nl/assets/casino-audio
+  author: Kenney (www.kenney.nl)

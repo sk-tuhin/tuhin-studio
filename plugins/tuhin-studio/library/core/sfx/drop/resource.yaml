@@ -1,0 +1,47 @@
+# Drop: part of the Tuhin Studio core pack. From Kenney's interface-sounds (CC0), converted to the pack standard.
+schema_version: 1
+id: drop
+type: sfx
+name: Drop
+description: An item dropped into place.
+category: interface
+intensity: soft
+loop: false
+tags:
+- place
+best_for:
+- drag and drop
+- pieces fitting
+- placing items
+avoid_for:
+- big impacts
+files:
+- file: drop-1.flac
+  duration: 0.112
+  loudness: -24.8
+  peak: -1.0
+  hit_at: 0.003
+  original: interface-sounds/drop_001.ogg
+- file: drop-2.flac
+  duration: 0.188
+  loudness: -23.5
+  peak: -1.0
+  hit_at: 0.003
+  original: interface-sounds/drop_002.ogg
+- file: drop-3.flac
+  duration: 0.188
+  loudness: -23.3
+  peak: -1.0
+  hit_at: 0.003
+  original: interface-sounds/drop_003.ogg
+- file: drop-4.flac
+  duration: 0.284
+  loudness: -22.9
+  peak: -1.0
+  hit_at: 0.003
+  original: interface-sounds/drop_004.ogg
+license:
+  id: CC0-1.0
+  file: ../../LICENSE-kenney.txt
+  source: https://kenney.nl/assets/interface-sounds
+  author: Kenney (www.kenney.nl)

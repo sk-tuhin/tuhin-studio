@@ -23,20 +23,29 @@ files:
   peak: -1.0
   hit_at: 0.0
 - file: hit-light-2.flac
-  duration: 0.659
-  loudness: -11.6
+  duration: 0.883
+  loudness: -12.6
   peak: -1.0
   hit_at: 0.0
+  variation:
+    speed: 1.07
+    brightness_db: 3.0
 - file: hit-light-3.flac
-  duration: 0.607
-  loudness: -11.9
+  duration: 1.049
+  loudness: -11.4
   peak: -1.0
   hit_at: 0.0
+  variation:
+    speed: 0.93
+    brightness_db: -3.0
 - file: hit-light-4.flac
-  duration: 0.639
-  loudness: -12.0
+  duration: 0.845
+  loudness: -12.3
   peak: -1.0
   hit_at: 0.0
+  variation:
+    speed: 1.13
+    brightness_db: -2.0
 generator:
   recipe: impact
   params:

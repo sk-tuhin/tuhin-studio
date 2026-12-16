@@ -23,20 +23,29 @@ files:
   peak: -1.0
   hit_at: 0.553
 - file: whoosh-heavy-2.flac
-  duration: 1.23
-  loudness: -11.3
+  duration: 1.149
+  loudness: -11.8
   peak: -1.0
-  hit_at: 0.58
+  hit_at: 0.542
+  variation:
+    speed: 1.07
+    brightness_db: 3.0
 - file: whoosh-heavy-3.flac
-  duration: 1.265
-  loudness: -12.0
+  duration: 1.361
+  loudness: -11.8
   peak: -1.0
-  hit_at: 0.586
+  hit_at: 0.63
+  variation:
+    speed: 0.93
+    brightness_db: -3.0
 - file: whoosh-heavy-4.flac
-  duration: 1.274
-  loudness: -11.5
+  duration: 1.127
+  loudness: -11.8
   peak: -1.0
-  hit_at: 0.604
+  hit_at: 0.535
+  variation:
+    speed: 1.13
+    brightness_db: -2.0
 generator:
   recipe: whoosh
   params:

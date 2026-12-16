@@ -1,0 +1,48 @@
+# Ceramic hit (light): part of the Tuhin Studio core pack. From Kenney's impact-sounds (CC0), converted to the pack standard.
+schema_version: 1
+id: ceramic-hit-light
+type: sfx
+name: Ceramic hit (light)
+description: Light hit on ceramic.
+category: real-world
+intensity: soft
+loop: false
+tags:
+- ceramic
+- hit
+best_for:
+- ceramic objects
+- materials
+- things knocking together
+avoid_for:
+- unrelated scenes
+files:
+- file: ceramic-hit-light-1.flac
+  duration: 0.485
+  loudness: -24.6
+  peak: -1.0
+  hit_at: 0.009
+  original: impact-sounds/impactPlate_light_000.ogg
+- file: ceramic-hit-light-2.flac
+  duration: 0.588
+  loudness: -24.3
+  peak: -1.0
+  hit_at: 0.003
+  original: impact-sounds/impactPlate_light_001.ogg
+- file: ceramic-hit-light-3.flac
+  duration: 0.429
+  loudness: -24.4
+  peak: -1.0
+  hit_at: 0.007
+  original: impact-sounds/impactPlate_light_002.ogg
+- file: ceramic-hit-light-4.flac
+  duration: 0.528
+  loudness: -23.1
+  peak: -1.0
+  hit_at: 0.008
+  original: impact-sounds/impactPlate_light_003.ogg
+license:
+  id: CC0-1.0
+  file: ../../LICENSE-kenney.txt
+  source: https://kenney.nl/assets/impact-sounds
+  author: Kenney (www.kenney.nl)

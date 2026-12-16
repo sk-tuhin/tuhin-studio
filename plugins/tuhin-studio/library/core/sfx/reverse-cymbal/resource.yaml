@@ -22,15 +22,21 @@ files:
   peak: -1.0
   hit_at: 1.648
 - file: reverse-cymbal-2.flac
-  duration: 1.666
+  duration: 1.966
   loudness: -9.8
   peak: -1.0
-  hit_at: 1.66
+  hit_at: 1.961
+  variation:
+    speed: 1.07
+    brightness_db: 3.0
 - file: reverse-cymbal-3.flac
-  duration: 1.599
-  loudness: -9.0
+  duration: 1.726
+  loudness: -8.2
   peak: -1.0
-  hit_at: 1.593
+  hit_at: 1.72
+  variation:
+    speed: 0.93
+    brightness_db: -3.0
 generator:
   recipe: reverse_cymbal
   params:

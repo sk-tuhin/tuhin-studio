@@ -22,25 +22,37 @@ files:
   peak: -1.0
   hit_at: 0.002
 - file: pop-high-2.flac
-  duration: 0.066
-  loudness: -20.6
+  duration: 0.075
+  loudness: -21.0
   peak: -1.0
   hit_at: 0.002
+  variation:
+    speed: 0.93
+    brightness_db: -3.0
 - file: pop-high-3.flac
-  duration: 0.066
-  loudness: -20.2
+  duration: 0.065
+  loudness: -19.8
   peak: -1.0
   hit_at: 0.002
+  variation:
+    speed: 1.07
+    brightness_db: 3.0
 - file: pop-high-4.flac
-  duration: 0.066
-  loudness: -20.6
+  duration: 0.062
+  loudness: -21.1
   peak: -1.0
   hit_at: 0.002
+  variation:
+    speed: 1.13
+    brightness_db: -2.0
 - file: pop-high-5.flac
-  duration: 0.066
-  loudness: -20.7
+  duration: 0.08
+  loudness: -20.3
   peak: -1.0
   hit_at: 0.002
+  variation:
+    speed: 0.88
+    brightness_db: 2.0
 generator:
   recipe: pop
   params:

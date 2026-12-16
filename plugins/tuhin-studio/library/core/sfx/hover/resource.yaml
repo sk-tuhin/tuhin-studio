@@ -1,0 +1,52 @@
+# Hover: part of the Tuhin Studio core pack. From Kenney's ui-audio (CC0), converted to the pack standard.
+schema_version: 1
+id: hover
+type: sfx
+name: Hover
+description: Very light tick for pointing at something.
+category: interface
+intensity: soft
+loop: false
+tags:
+- subtle
+best_for:
+- hovering over items
+- pointing out details
+avoid_for:
+- emphasis
+files:
+- file: hover-1.flac
+  duration: 0.203
+  loudness: -23.7
+  peak: -1.0
+  hit_at: 0.061
+  original: ui-audio/rollover1.ogg
+- file: hover-2.flac
+  duration: 0.054
+  loudness: -27.8
+  peak: -1.0
+  hit_at: 0.025
+  original: ui-audio/rollover2.ogg
+- file: hover-3.flac
+  duration: 0.066
+  loudness: -19.6
+  peak: -1.0
+  hit_at: 0.037
+  original: ui-audio/rollover3.ogg
+- file: hover-4.flac
+  duration: 0.109
+  loudness: -26.3
+  peak: -1.0
+  hit_at: 0.025
+  original: ui-audio/rollover5.ogg
+- file: hover-5.flac
+  duration: 0.172
+  loudness: -19.5
+  peak: -1.0
+  hit_at: 0.029
+  original: ui-audio/rollover6.ogg
+license:
+  id: CC0-1.0
+  file: ../../LICENSE-kenney.txt
+  source: https://kenney.nl/assets/ui-audio
+  author: Kenney (www.kenney.nl)

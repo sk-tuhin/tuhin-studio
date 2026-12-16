@@ -22,15 +22,21 @@ files:
   peak: -1.0
   hit_at: 0.045
 - file: slide-whistle-down-2.flac
-  duration: 0.9
+  duration: 0.841
   loudness: -4.1
   peak: -1.0
-  hit_at: 0.045
+  hit_at: 0.042
+  variation:
+    speed: 1.07
+    brightness_db: 3.0
 - file: slide-whistle-down-3.flac
-  duration: 0.9
+  duration: 0.968
   loudness: -4.1
   peak: -1.0
-  hit_at: 0.045
+  hit_at: 0.048
+  variation:
+    speed: 0.93
+    brightness_db: -3.0
 generator:
   recipe: slide_whistle
   params:

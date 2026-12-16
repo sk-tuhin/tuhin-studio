@@ -1,0 +1,55 @@
+# Retro power up: part of the Tuhin Studio core pack. From Kenney's digital-audio (CC0), converted to the pack standard.
+schema_version: 1
+id: power-up-retro
+type: sfx
+name: Retro power up
+description: 8-bit power-up jingle.
+category: comedic
+intensity: medium
+loop: false
+tags:
+- retro
+- 8-bit
+- game
+best_for:
+- levelling up
+- game topics
+- achievements
+avoid_for:
+- serious topics
+files:
+- file: power-up-retro-1.flac
+  duration: 0.972
+  loudness: -11.0
+  peak: -1.0
+  hit_at: 0.012
+  original: digital-audio/powerUp1.ogg
+- file: power-up-retro-2.flac
+  duration: 0.65
+  loudness: -11.0
+  peak: -1.0
+  hit_at: 0.014
+  original: digital-audio/powerUp12.ogg
+- file: power-up-retro-3.flac
+  duration: 0.461
+  loudness: -12.3
+  peak: -1.0
+  hit_at: 0.249
+  original: digital-audio/powerUp4.ogg
+- file: power-up-retro-4.flac
+  duration: 0.313
+  loudness: -13.3
+  peak: -1.0
+  hit_at: 0.147
+  original: digital-audio/powerUp6.ogg
+- file: power-up-retro-5.flac
+  duration: 0.433
+  loudness: -12.7
+  peak: -1.0
+  hit_at: 0.081
+  original: digital-audio/powerUp9.ogg
+license:
+  id: CC0-1.0
+  file: ../../LICENSE-kenney.txt
+  source: https://kenney.nl/assets/digital-audio
+  author: Kenney (www.kenney.nl)

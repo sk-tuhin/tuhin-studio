@@ -1,0 +1,47 @@
+# Card place: part of the Tuhin Studio core pack. From Kenney's casino-audio (CC0), converted to the pack standard.
+schema_version: 1
+id: card-place
+type: sfx
+name: Card place
+description: A playing card placed down.
+category: real-world
+intensity: soft
+loop: false
+tags:
+- card
+best_for:
+- cards
+- laying out options
+- games
+avoid_for:
+- serious topics
+files:
+- file: card-place-1.flac
+  duration: 0.689
+  loudness: -21.7
+  peak: -1.0
+  hit_at: 0.175
+  original: casino-audio/card-place-1.ogg
+- file: card-place-2.flac
+  duration: 0.455
+  loudness: -25.5
+  peak: -1.0
+  hit_at: 0.2
+  original: casino-audio/card-place-2.ogg
+- file: card-place-3.flac
+  duration: 0.883
+  loudness: -25.8
+  peak: -1.0
+  hit_at: 0.456
+  original: casino-audio/card-place-3.ogg
+- file: card-place-4.flac
+  duration: 0.601
+  loudness: -22.9
+  peak: -1.0
+  hit_at: 0.338
+  original: casino-audio/card-place-4.ogg
+license:
+  id: CC0-1.0
+  file: ../../LICENSE-kenney.txt
+  source: https://kenney.nl/assets/casino-audio
+  author: Kenney (www.kenney.nl)

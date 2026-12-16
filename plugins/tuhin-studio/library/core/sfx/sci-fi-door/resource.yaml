@@ -1,0 +1,41 @@
+# Sci-fi door: part of the Tuhin Studio core pack. From Kenney's sci-fi-sounds (CC0), converted to the pack standard.
+schema_version: 1
+id: sci-fi-door
+type: sfx
+name: Sci-fi door
+description: Sliding spaceship door.
+category: tech
+intensity: medium
+loop: false
+tags:
+- door
+- sci-fi
+best_for:
+- entering a lab
+- futuristic places
+avoid_for:
+- historical topics
+files:
+- file: sci-fi-door-1.flac
+  duration: 0.527
+  loudness: -13.3
+  peak: -1.0
+  hit_at: 0.003
+  original: sci-fi-sounds/doorOpen_000.ogg
+- file: sci-fi-door-2.flac
+  duration: 0.524
+  loudness: -11.8
+  peak: -1.0
+  hit_at: 0.003
+  original: sci-fi-sounds/doorOpen_001.ogg
+- file: sci-fi-door-3.flac
+  duration: 0.529
+  loudness: -11.8
+  peak: -1.0
+  hit_at: 0.003
+  original: sci-fi-sounds/doorOpen_002.ogg
+license:
+  id: CC0-1.0
+  file: ../../LICENSE-kenney.txt
+  source: https://kenney.nl/assets/sci-fi-sounds
+  author: Kenney (www.kenney.nl)

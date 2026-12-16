@@ -50,7 +50,7 @@ def errors(root):
 
 def test_generated_sounds_pass_the_check(tmp_path):
     pack = make_pack(tmp_path / "lib")
-    add_sound(pack, "whoosh", [sfxgen.make("whoosh", s) for s in (1, 2, 3)])
+    add_sound(pack, "whoosh", [sfxgen.vary(sfxgen.make("whoosh", s), v)[0] for s, v in ((1, 1), (2, 2), (3, 4))])
     add_sound(pack, "drone", [sfxgen.make("drone", 1, dur=4.0)], loop=True, category="tension")
     assert errors(tmp_path / "lib") == []
     res = library.load("sfx", root=tmp_path / "lib")
@@ -116,3 +116,31 @@ def test_every_recipe_makes_sound():
         snd = sfxgen.make(name, 7, **params)
         assert snd.x.ndim == 2 and snd.x.shape[1] == 2 and len(snd.x) > 100, name
         assert np.isfinite(snd.x).all() and np.abs(snd.x).max() > 0.01, name
+
+
+def test_duplicate_takes_are_found(tmp_path):
+    pack = make_pack(tmp_path / "lib")
+    pop = sfxgen.make("pop", 1)
+    add_sound(pack, "copies", [pop, pop, sfxgen.vary(pop, 2)[0]])
+    text = "\n".join(errors(tmp_path / "lib"))
+    assert "copies-2.flac sounds the same as copies-1.flac" in text
+    assert "copies-3.flac sounds the same" not in text  # a varied take is a different performance
+
+
+def test_finish_leaves_the_sound_unchanged(tmp_path):
+    pop = sfxgen.make("pop", 1)
+    before = pop.x.copy()
+    first = sfxgen.finish(pop, tmp_path / "a.flac")
+    assert np.array_equal(pop.x, before)
+    assert sfxgen.finish(pop, tmp_path / "b.flac") == first
+
+
+def test_vary_is_a_real_repeat():
+    snd = sfxgen.make("boing", 1)
+    assert sfxgen.vary(snd, 1)[0] is snd  # take 1 is the sound as designed
+    faster, info = sfxgen.vary(snd, 2)
+    assert info == {"speed": 1.07, "brightness_db": 3.0}
+    assert len(faster.x) == pytest.approx(len(snd.x) / 1.07, abs=2)
+    assert faster.hit_at == pytest.approx(snd.hit_at / 1.07)
+    loop = sfxgen.make("drone", 1, dur=3.0)
+    assert sfxgen.vary(loop, 3)[0] is loop  # loops are never varied

@@ -1,0 +1,54 @@
+# Engine hum: part of the Tuhin Studio core pack. From Kenney's sci-fi-sounds (CC0), converted to the pack standard.
+schema_version: 1
+id: engine-hum
+type: sfx
+name: Engine hum
+description: Spaceship engine hum.
+category: tech
+intensity: soft
+loop: false
+tags:
+- engine
+- space
+best_for:
+- spaceships
+- machines running
+- travel
+avoid_for:
+- quiet nature
+files:
+- file: engine-hum-1.flac
+  duration: 5.0
+  loudness: -8.6
+  peak: -1.0
+  hit_at: 3.483
+  original: sci-fi-sounds/spaceEngineLow_000.ogg
+- file: engine-hum-2.flac
+  duration: 5.0
+  loudness: -9.0
+  peak: -1.0
+  hit_at: 3.806
+  original: sci-fi-sounds/spaceEngineLow_001.ogg
+- file: engine-hum-3.flac
+  duration: 5.0
+  loudness: -15.4
+  peak: -1.0
+  hit_at: 4.308
+  original: sci-fi-sounds/spaceEngineLow_002.ogg
+- file: engine-hum-4.flac
+  duration: 5.0
+  loudness: -11.4
+  peak: -1.0
+  hit_at: 2.64
+  original: sci-fi-sounds/spaceEngineLow_003.ogg
+- file: engine-hum-5.flac
+  duration: 5.0
+  loudness: -10.6
+  peak: -1.0
+  hit_at: 2.731
+  original: sci-fi-sounds/spaceEngineLow_004.ogg
+license:
+  id: CC0-1.0
+  file: ../../LICENSE-kenney.txt
+  source: https://kenney.nl/assets/sci-fi-sounds
+  author: Kenney (www.kenney.nl)

@@ -1,0 +1,46 @@
+# Question: part of the Tuhin Studio core pack. From Kenney's interface-sounds (CC0), converted to the pack standard.
+schema_version: 1
+id: question
+type: sfx
+name: Question
+description: Curious, questioning tone.
+category: interface
+intensity: soft
+loop: false
+tags:
+- ask
+best_for:
+- asking the viewer
+- a question appears
+avoid_for:
+- answers
+files:
+- file: question-1.flac
+  duration: 0.487
+  loudness: -9.7
+  peak: -1.0
+  hit_at: 0.167
+  original: interface-sounds/question_001.ogg
+- file: question-2.flac
+  duration: 0.329
+  loudness: -11.3
+  peak: -1.0
+  hit_at: 0.049
+  original: interface-sounds/question_002.ogg
+- file: question-3.flac
+  duration: 0.329
+  loudness: -8.4
+  peak: -1.0
+  hit_at: 0.048
+  original: interface-sounds/question_003.ogg
+- file: question-4.flac
+  duration: 0.329
+  loudness: -11.6
+  peak: -1.0
+  hit_at: 0.049
+  original: interface-sounds/question_004.ogg
+license:
+  id: CC0-1.0
+  file: ../../LICENSE-kenney.txt
+  source: https://kenney.nl/assets/interface-sounds
+  author: Kenney (www.kenney.nl)

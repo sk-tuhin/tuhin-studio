@@ -23,15 +23,21 @@ files:
   peak: -1.0
   hit_at: 1.124
 - file: power-up-2.flac
-  duration: 1.228
-  loudness: -6.2
+  duration: 1.156
+  loudness: -6.5
   peak: -1.0
-  hit_at: 1.104
+  hit_at: 1.04
+  variation:
+    speed: 1.07
+    brightness_db: 3.0
 - file: power-up-3.flac
-  duration: 1.242
-  loudness: -6.2
+  duration: 1.338
+  loudness: -6.1
   peak: -1.0
-  hit_at: 1.117
+  hit_at: 1.203
+  variation:
+    speed: 0.93
+    brightness_db: -3.0
 generator:
   recipe: power
   params:

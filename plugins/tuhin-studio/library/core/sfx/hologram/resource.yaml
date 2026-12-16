@@ -23,15 +23,21 @@ files:
   peak: -1.0
   hit_at: 0.348
 - file: hologram-2.flac
-  duration: 2.161
-  loudness: -9.2
+  duration: 2.02
+  loudness: -9.4
   peak: -1.0
-  hit_at: 0.348
+  hit_at: 0.325
+  variation:
+    speed: 1.07
+    brightness_db: 3.0
 - file: hologram-3.flac
-  duration: 2.465
-  loudness: -7.8
+  duration: 2.65
+  loudness: -7.9
   peak: -1.0
-  hit_at: 0.348
+  hit_at: 0.374
+  variation:
+    speed: 0.93
+    brightness_db: -3.0
 generator:
   recipe: hologram
   params:

@@ -1,0 +1,45 @@
+# Thruster: part of the Tuhin Studio core pack. From Kenney's sci-fi-sounds (CC0), converted to the pack standard.
+schema_version: 1
+id: thruster
+type: sfx
+name: Thruster
+description: Rocket thruster firing.
+category: tech
+intensity: medium
+loop: false
+tags:
+- rocket
+- space
+best_for:
+- rockets
+- launches
+- acceleration
+avoid_for:
+- quiet scenes
+files:
+- file: thruster-1.flac
+  duration: 5.0
+  loudness: -19.2
+  peak: -1.0
+  hit_at: 1.139
+  original: sci-fi-sounds/thrusterFire_000.ogg
+- file: thruster-2.flac
+  duration: 5.0
+  loudness: -19.3
+  peak: -1.0
+  hit_at: 1.139
+  original: sci-fi-sounds/thrusterFire_004.ogg
+- file: thruster-3.flac
+  duration: 4.673
+  loudness: -20.2
+  peak: -1.0
+  hit_at: 1.064
+  original: sci-fi-sounds/thrusterFire_000.ogg
+  variation:
+    speed: 1.07
+    brightness_db: 3.0
+license:
+  id: CC0-1.0
+  file: ../../LICENSE-kenney.txt
+  source: https://kenney.nl/assets/sci-fi-sounds
+  author: Kenney (www.kenney.nl)

@@ -1,0 +1,48 @@
+# Footstep on snow: part of the Tuhin Studio core pack. From Kenney's impact-sounds (CC0), converted to the pack standard.
+schema_version: 1
+id: footstep-snow
+type: sfx
+name: Footstep on snow
+description: One footstep on snow; repeat takes for walking.
+category: real-world
+intensity: soft
+loop: false
+tags:
+- walk
+- snow
+best_for:
+- walking
+- someone arriving
+- journeys
+avoid_for:
+- fast action
+files:
+- file: footstep-snow-1.flac
+  duration: 0.187
+  loudness: -23.5
+  peak: -1.0
+  hit_at: 0.014
+  original: impact-sounds/footstep_snow_000.ogg
+- file: footstep-snow-2.flac
+  duration: 0.368
+  loudness: -20.2
+  peak: -1.0
+  hit_at: 0.022
+  original: impact-sounds/footstep_snow_001.ogg
+- file: footstep-snow-3.flac
+  duration: 0.371
+  loudness: -24.8
+  peak: -1.0
+  hit_at: 0.005
+  original: impact-sounds/footstep_snow_003.ogg
+- file: footstep-snow-4.flac
+  duration: 0.371
+  loudness: -24.3
+  peak: -1.0
+  hit_at: 0.041
+  original: impact-sounds/footstep_snow_004.ogg
+license:
+  id: CC0-1.0
+  file: ../../LICENSE-kenney.txt
+  source: https://kenney.nl/assets/impact-sounds
+  author: Kenney (www.kenney.nl)

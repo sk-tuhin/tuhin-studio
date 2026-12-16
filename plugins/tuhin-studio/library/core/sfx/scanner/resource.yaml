@@ -23,15 +23,21 @@ files:
   peak: -1.0
   hit_at: 0.05
 - file: scanner-2.flac
-  duration: 1.6
-  loudness: -7.9
+  duration: 1.495
+  loudness: -7.7
   peak: -1.0
-  hit_at: 0.05
+  hit_at: 0.047
+  variation:
+    speed: 1.07
+    brightness_db: 3.0
 - file: scanner-3.flac
-  duration: 1.6
-  loudness: -7.9
+  duration: 1.72
+  loudness: -8.0
   peak: -1.0
-  hit_at: 0.05
+  hit_at: 0.054
+  variation:
+    speed: 0.93
+    brightness_db: -3.0
 generator:
   recipe: scanner
   params:

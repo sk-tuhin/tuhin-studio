@@ -23,15 +23,21 @@ files:
   peak: -1.0
   hit_at: 0.0
 - file: boing-2.flac
-  duration: 0.645
-  loudness: -15.5
+  duration: 0.603
+  loudness: -15.9
   peak: -1.0
   hit_at: 0.0
+  variation:
+    speed: 1.07
+    brightness_db: 3.0
 - file: boing-3.flac
-  duration: 0.645
-  loudness: -15.5
+  duration: 0.692
+  loudness: -15.2
   peak: -1.0
   hit_at: 0.0
+  variation:
+    speed: 0.93
+    brightness_db: -3.0
 generator:
   recipe: boing
   params:

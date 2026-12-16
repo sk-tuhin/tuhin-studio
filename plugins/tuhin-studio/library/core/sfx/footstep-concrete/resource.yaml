@@ -1,0 +1,54 @@
+# Footstep on concrete: part of the Tuhin Studio core pack. From Kenney's impact-sounds (CC0), converted to the pack standard.
+schema_version: 1
+id: footstep-concrete
+type: sfx
+name: Footstep on concrete
+description: One footstep on concrete; repeat takes for walking.
+category: real-world
+intensity: soft
+loop: false
+tags:
+- walk
+- concrete
+best_for:
+- walking
+- someone arriving
+- journeys
+avoid_for:
+- fast action
+files:
+- file: footstep-concrete-1.flac
+  duration: 0.103
+  loudness: -28.5
+  peak: -1.0
+  hit_at: 0.003
+  original: impact-sounds/footstep_concrete_000.ogg
+- file: footstep-concrete-2.flac
+  duration: 0.105
+  loudness: -30.0
+  peak: -1.0
+  hit_at: 0.003
+  original: impact-sounds/footstep_concrete_001.ogg
+- file: footstep-concrete-3.flac
+  duration: 0.11
+  loudness: -30.0
+  peak: -1.0
+  hit_at: 0.003
+  original: impact-sounds/footstep_concrete_002.ogg
+- file: footstep-concrete-4.flac
+  duration: 0.108
+  loudness: -29.1
+  peak: -1.0
+  hit_at: 0.003
+  original: impact-sounds/footstep_concrete_003.ogg
+- file: footstep-concrete-5.flac
+  duration: 0.111
+  loudness: -28.4
+  peak: -1.0
+  hit_at: 0.003
+  original: impact-sounds/footstep_concrete_004.ogg
+license:
+  id: CC0-1.0
+  file: ../../LICENSE-kenney.txt
+  source: https://kenney.nl/assets/impact-sounds
+  author: Kenney (www.kenney.nl)

@@ -1,0 +1,54 @@
+# Metal hit (heavy): part of the Tuhin Studio core pack. From Kenney's impact-sounds (CC0), converted to the pack standard.
+schema_version: 1
+id: metal-hit-heavy
+type: sfx
+name: Metal hit (heavy)
+description: Heavy hit on metal.
+category: real-world
+intensity: medium
+loop: false
+tags:
+- metal
+- hit
+best_for:
+- metal objects
+- materials
+- things knocking together
+avoid_for:
+- unrelated scenes
+files:
+- file: metal-hit-heavy-1.flac
+  duration: 0.165
+  loudness: -27.1
+  peak: -1.0
+  hit_at: 0.003
+  original: impact-sounds/impactMetal_heavy_000.ogg
+- file: metal-hit-heavy-2.flac
+  duration: 0.356
+  loudness: -26.7
+  peak: -1.0
+  hit_at: 0.003
+  original: impact-sounds/impactMetal_heavy_001.ogg
+- file: metal-hit-heavy-3.flac
+  duration: 0.114
+  loudness: -26.4
+  peak: -1.0
+  hit_at: 0.003
+  original: impact-sounds/impactMetal_heavy_002.ogg
+- file: metal-hit-heavy-4.flac
+  duration: 0.204
+  loudness: -26.6
+  peak: -1.0
+  hit_at: 0.003
+  original: impact-sounds/impactMetal_heavy_003.ogg
+- file: metal-hit-heavy-5.flac
+  duration: 0.131
+  loudness: -26.7
+  peak: -1.0
+  hit_at: 0.003
+  original: impact-sounds/impactMetal_heavy_004.ogg
+license:
+  id: CC0-1.0
+  file: ../../LICENSE-kenney.txt
+  source: https://kenney.nl/assets/impact-sounds
+  author: Kenney (www.kenney.nl)

@@ -48,3 +48,13 @@ Fonts first; music, sound effects and icons follow one by one, in the same forma
 - Every take records duration, loudness (momentary max, LUFS), peak and hit point;
   3-5 takes per sound; loops marked. `sfxlib.py` measures, checks and makes reels.
 - Phase 1: 48 generated sounds (161 takes, 17 MB), approved 2026-12-16.
+- Phase 1b (2026-12-16): 62 sounds from 7 Kenney CC0 packs (Interface Sounds, UI Audio,
+  Sci-fi Sounds, Impact Sounds, Digital Audio, Casino Audio, RPG Audio): 259 takes,
+  converted to the pack standard; only the sounds that suit video.
+- Takes must differ (decided 2026-12-16 after listening): seed-only takes of tonal
+  recipes were copies. Takes after the first are varied in speed (pitch and length
+  together) and brightness; the check rejects takes under 3 dB apart that last as
+  long. Take 1 of every committed sound kept; only the copy takes were replaced.
+- At render time (assembly, not built yet): per-placement volume, ducking under the
+  voice, trims and fades, placing by hit point; small random pitch and volume on
+  repeats on top of the takes. Time-stretch only within about ±20%.

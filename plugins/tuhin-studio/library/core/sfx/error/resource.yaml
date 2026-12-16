@@ -23,15 +23,21 @@ files:
   peak: -1.0
   hit_at: 0.0
 - file: error-2.flac
-  duration: 0.606
-  loudness: -10.9
+  duration: 1.271
+  loudness: -12.3
   peak: -1.0
   hit_at: 0.0
+  variation:
+    speed: 1.07
+    brightness_db: 3.0
 - file: error-3.flac
-  duration: 0.59
-  loudness: -10.6
+  duration: 1.462
+  loudness: -9.6
   peak: -1.0
   hit_at: 0.0
+  variation:
+    speed: 0.93
+    brightness_db: -3.0
 generator:
   recipe: chord_blips
   params:

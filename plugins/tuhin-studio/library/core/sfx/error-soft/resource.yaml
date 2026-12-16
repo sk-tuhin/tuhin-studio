@@ -1,0 +1,52 @@
+# Soft error: part of the Tuhin Studio core pack. From Kenney's interface-sounds (CC0), converted to the pack standard.
+schema_version: 1
+id: error-soft
+type: sfx
+name: Soft error
+description: Gentle error tone; something is not right, without drama.
+category: interface
+intensity: soft
+loop: false
+tags:
+- wrong
+best_for:
+- wrong options
+- warnings in app mockups
+avoid_for:
+- success
+files:
+- file: error-soft-1.flac
+  duration: 0.162
+  loudness: -22.3
+  peak: -1.0
+  hit_at: 0.003
+  original: interface-sounds/error_001.ogg
+- file: error-soft-2.flac
+  duration: 0.404
+  loudness: -17.5
+  peak: -1.0
+  hit_at: 0.051
+  original: interface-sounds/error_003.ogg
+- file: error-soft-3.flac
+  duration: 0.185
+  loudness: -21.0
+  peak: -1.0
+  hit_at: 0.016
+  original: interface-sounds/error_005.ogg
+- file: error-soft-4.flac
+  duration: 0.238
+  loudness: -18.6
+  peak: -1.0
+  hit_at: 0.069
+  original: interface-sounds/error_006.ogg
+- file: error-soft-5.flac
+  duration: 0.139
+  loudness: -26.4
+  peak: -1.0
+  hit_at: 0.016
+  original: interface-sounds/error_008.ogg
+license:
+  id: CC0-1.0
+  file: ../../LICENSE-kenney.txt
+  source: https://kenney.nl/assets/interface-sounds
+  author: Kenney (www.kenney.nl)

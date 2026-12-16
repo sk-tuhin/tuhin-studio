@@ -1,0 +1,48 @@
+# Wood hit (heavy): part of the Tuhin Studio core pack. From Kenney's impact-sounds (CC0), converted to the pack standard.
+schema_version: 1
+id: wood-hit-heavy
+type: sfx
+name: Wood hit (heavy)
+description: Heavy hit on wood.
+category: real-world
+intensity: medium
+loop: false
+tags:
+- wood
+- hit
+best_for:
+- wood objects
+- materials
+- things knocking together
+avoid_for:
+- unrelated scenes
+files:
+- file: wood-hit-heavy-1.flac
+  duration: 0.31
+  loudness: -23.5
+  peak: -1.0
+  hit_at: 0.003
+  original: impact-sounds/impactWood_heavy_000.ogg
+- file: wood-hit-heavy-2.flac
+  duration: 0.31
+  loudness: -23.6
+  peak: -1.0
+  hit_at: 0.003
+  original: impact-sounds/impactWood_heavy_002.ogg
+- file: wood-hit-heavy-3.flac
+  duration: 0.31
+  loudness: -23.8
+  peak: -1.0
+  hit_at: 0.003
+  original: impact-sounds/impactWood_heavy_003.ogg
+- file: wood-hit-heavy-4.flac
+  duration: 0.31
+  loudness: -23.6
+  peak: -1.0
+  hit_at: 0.003
+  original: impact-sounds/impactWood_heavy_004.ogg
+license:
+  id: CC0-1.0
+  file: ../../LICENSE-kenney.txt
+  source: https://kenney.nl/assets/impact-sounds
+  author: Kenney (www.kenney.nl)

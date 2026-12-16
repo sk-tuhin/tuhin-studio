@@ -1,0 +1,47 @@
+# Door close: part of the Tuhin Studio core pack. From Kenney's rpg-audio (CC0), converted to the pack standard.
+schema_version: 1
+id: door-close
+type: sfx
+name: Door close
+description: A wooden door closing.
+category: real-world
+intensity: medium
+loop: false
+tags:
+- door
+best_for:
+- leaving
+- endings
+- shutting out
+avoid_for:
+- sci-fi
+files:
+- file: door-close-1.flac
+  duration: 0.653
+  loudness: -12.3
+  peak: -1.0
+  hit_at: 0.201
+  original: rpg-audio/doorClose_1.ogg
+- file: door-close-2.flac
+  duration: 0.608
+  loudness: -11.7
+  peak: -1.0
+  hit_at: 0.069
+  original: rpg-audio/doorClose_2.ogg
+- file: door-close-3.flac
+  duration: 0.714
+  loudness: -8.9
+  peak: -1.0
+  hit_at: 0.292
+  original: rpg-audio/doorClose_3.ogg
+- file: door-close-4.flac
+  duration: 0.598
+  loudness: -15.6
+  peak: -1.0
+  hit_at: 0.105
+  original: rpg-audio/doorClose_4.ogg
+license:
+  id: CC0-1.0
+  file: ../../LICENSE-kenney.txt
+  source: https://kenney.nl/assets/rpg-audio
+  author: Kenney (www.kenney.nl)

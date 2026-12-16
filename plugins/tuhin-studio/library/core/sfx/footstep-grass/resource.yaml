@@ -1,0 +1,48 @@
+# Footstep on grass: part of the Tuhin Studio core pack. From Kenney's impact-sounds (CC0), converted to the pack standard.
+schema_version: 1
+id: footstep-grass
+type: sfx
+name: Footstep on grass
+description: One footstep on grass; repeat takes for walking.
+category: real-world
+intensity: soft
+loop: false
+tags:
+- walk
+- grass
+best_for:
+- walking
+- someone arriving
+- journeys
+avoid_for:
+- fast action
+files:
+- file: footstep-grass-1.flac
+  duration: 0.775
+  loudness: -28.7
+  peak: -1.0
+  hit_at: 0.003
+  original: impact-sounds/footstep_grass_000.ogg
+- file: footstep-grass-2.flac
+  duration: 0.671
+  loudness: -27.8
+  peak: -1.0
+  hit_at: 0.003
+  original: impact-sounds/footstep_grass_001.ogg
+- file: footstep-grass-3.flac
+  duration: 0.666
+  loudness: -29.1
+  peak: -1.0
+  hit_at: 0.003
+  original: impact-sounds/footstep_grass_003.ogg
+- file: footstep-grass-4.flac
+  duration: 0.587
+  loudness: -28.4
+  peak: -1.0
+  hit_at: 0.003
+  original: impact-sounds/footstep_grass_004.ogg
+license:
+  id: CC0-1.0
+  file: ../../LICENSE-kenney.txt
+  source: https://kenney.nl/assets/impact-sounds
+  author: Kenney (www.kenney.nl)

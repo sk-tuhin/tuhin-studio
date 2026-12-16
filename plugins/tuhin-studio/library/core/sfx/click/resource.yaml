@@ -23,25 +23,37 @@ files:
   peak: -1.0
   hit_at: 0.0
 - file: click-2.flac
-  duration: 0.035
-  loudness: -25.1
+  duration: 0.033
+  loudness: -24.8
   peak: -1.0
   hit_at: 0.0
+  variation:
+    speed: 1.07
+    brightness_db: 3.0
 - file: click-3.flac
-  duration: 0.035
-  loudness: -25.0
+  duration: 0.038
+  loudness: -24.5
   peak: -1.0
   hit_at: 0.0
+  variation:
+    speed: 0.93
+    brightness_db: -3.0
 - file: click-4.flac
-  duration: 0.035
-  loudness: -23.1
+  duration: 0.031
+  loudness: -23.5
   peak: -1.0
   hit_at: 0.0
+  variation:
+    speed: 1.13
+    brightness_db: -2.0
 - file: click-5.flac
-  duration: 0.035
-  loudness: -25.2
+  duration: 0.04
+  loudness: -24.7
   peak: -1.0
   hit_at: 0.0
+  variation:
+    speed: 0.88
+    brightness_db: 2.0
 generator:
   recipe: click
   params:

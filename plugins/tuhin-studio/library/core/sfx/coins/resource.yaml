@@ -1,0 +1,44 @@
+# Coins: part of the Tuhin Studio core pack. From Kenney's rpg-audio (CC0), converted to the pack standard.
+schema_version: 1
+id: coins
+type: sfx
+name: Coins
+description: A handful of coins.
+category: real-world
+intensity: soft
+loop: false
+tags:
+- money
+best_for:
+- money
+- prices
+- economics
+avoid_for:
+- unrelated scenes
+files:
+- file: coins-1.flac
+  duration: 0.717
+  loudness: -20.6
+  peak: -1.0
+  hit_at: 0.112
+  original: rpg-audio/handleCoins.ogg
+- file: coins-2.flac
+  duration: 0.338
+  loudness: -18.8
+  peak: -1.0
+  hit_at: 0.184
+  original: rpg-audio/handleCoins2.ogg
+- file: coins-3.flac
+  duration: 0.67
+  loudness: -21.4
+  peak: -1.0
+  hit_at: 0.105
+  original: rpg-audio/handleCoins.ogg
+  variation:
+    speed: 1.07
+    brightness_db: 3.0
+license:
+  id: CC0-1.0
+  file: ../../LICENSE-kenney.txt
+  source: https://kenney.nl/assets/rpg-audio
+  author: Kenney (www.kenney.nl)

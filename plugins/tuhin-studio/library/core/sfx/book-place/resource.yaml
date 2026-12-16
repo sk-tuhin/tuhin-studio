@@ -1,0 +1,40 @@
+# Book down: part of the Tuhin Studio core pack. From Kenney's rpg-audio (CC0), converted to the pack standard.
+schema_version: 1
+id: book-place
+type: sfx
+name: Book down
+description: A book put down on a table.
+category: writing
+intensity: soft
+loop: false
+tags:
+- book
+best_for:
+- placing documents
+- evidence
+avoid_for:
+- fast action
+files:
+- file: book-place-1.flac
+  duration: 0.272
+  loudness: -18.3
+  peak: -1.0
+  hit_at: 0.071
+  original: rpg-audio/bookPlace1.ogg
+- file: book-place-2.flac
+  duration: 0.284
+  loudness: -17.2
+  peak: -1.0
+  hit_at: 0.084
+  original: rpg-audio/bookPlace2.ogg
+- file: book-place-3.flac
+  duration: 0.252
+  loudness: -18.1
+  peak: -1.0
+  hit_at: 0.041
+  original: rpg-audio/bookPlace3.ogg
+license:
+  id: CC0-1.0
+  file: ../../LICENSE-kenney.txt
+  source: https://kenney.nl/assets/rpg-audio
+  author: Kenney (www.kenney.nl)

@@ -23,20 +23,29 @@ files:
   peak: -1.0
   hit_at: 0.0
 - file: hit-heavy-2.flac
-  duration: 1.387
-  loudness: -10.8
+  duration: 2.152
+  loudness: -11.2
   peak: -1.0
   hit_at: 0.0
+  variation:
+    speed: 1.07
+    brightness_db: 3.0
 - file: hit-heavy-3.flac
-  duration: 1.293
+  duration: 2.328
+  loudness: -10.5
+  peak: -1.0
+  hit_at: 0.0
+  variation:
+    speed: 0.93
+    brightness_db: -3.0
+- file: hit-heavy-4.flac
+  duration: 1.934
   loudness: -10.7
   peak: -1.0
   hit_at: 0.0
-- file: hit-heavy-4.flac
-  duration: 1.376
-  loudness: -10.9
-  peak: -1.0
-  hit_at: 0.0
+  variation:
+    speed: 1.13
+    brightness_db: -2.0
 generator:
   recipe: impact
   params:

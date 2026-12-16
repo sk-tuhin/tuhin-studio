@@ -1,0 +1,46 @@
+# Book open: part of the Tuhin Studio core pack. From Kenney's rpg-audio (CC0), converted to the pack standard.
+schema_version: 1
+id: book-open
+type: sfx
+name: Book open
+description: A book opening.
+category: writing
+intensity: soft
+loop: false
+tags:
+- book
+best_for:
+- opening a story
+- studying
+avoid_for:
+- endings
+files:
+- file: book-open-1.flac
+  duration: 0.146
+  loudness: -24.6
+  peak: -1.0
+  hit_at: 0.061
+  original: rpg-audio/bookOpen.ogg
+- file: book-open-2.flac
+  duration: 0.141
+  loudness: -25.4
+  peak: -1.0
+  hit_at: 0.057
+  original: rpg-audio/bookOpen.ogg
+  variation:
+    speed: 1.07
+    brightness_db: 3.0
+- file: book-open-3.flac
+  duration: 0.162
+  loudness: -23.3
+  peak: -1.0
+  hit_at: 0.066
+  original: rpg-audio/bookOpen.ogg
+  variation:
+    speed: 0.93
+    brightness_db: -3.0
+license:
+  id: CC0-1.0
+  file: ../../LICENSE-kenney.txt
+  source: https://kenney.nl/assets/rpg-audio
+  author: Kenney (www.kenney.nl)

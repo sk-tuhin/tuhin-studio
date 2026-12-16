@@ -1,0 +1,54 @@
+# Soft thump: part of the Tuhin Studio core pack. From Kenney's impact-sounds (CC0), converted to the pack standard.
+schema_version: 1
+id: soft-thump
+type: sfx
+name: Soft thump
+description: Soft, padded thump.
+category: impact
+intensity: soft
+loop: false
+tags:
+- pad
+- land
+best_for:
+- things landing softly
+- pillows
+- gentle emphasis
+avoid_for:
+- sharp moments
+files:
+- file: soft-thump-1.flac
+  duration: 0.508
+  loudness: -18.9
+  peak: -1.0
+  hit_at: 0.004
+  original: impact-sounds/impactSoft_heavy_000.ogg
+- file: soft-thump-2.flac
+  duration: 0.569
+  loudness: -18.5
+  peak: -1.0
+  hit_at: 0.004
+  original: impact-sounds/impactSoft_heavy_002.ogg
+- file: soft-thump-3.flac
+  duration: 0.498
+  loudness: -18.8
+  peak: -1.0
+  hit_at: 0.005
+  original: impact-sounds/impactSoft_heavy_004.ogg
+- file: soft-thump-4.flac
+  duration: 0.132
+  loudness: -22.1
+  peak: -1.0
+  hit_at: 0.004
+  original: impact-sounds/impactSoft_medium_002.ogg
+- file: soft-thump-5.flac
+  duration: 0.144
+  loudness: -21.8
+  peak: -1.0
+  hit_at: 0.004
+  original: impact-sounds/impactSoft_medium_004.ogg
+license:
+  id: CC0-1.0
+  file: ../../LICENSE-kenney.txt
+  source: https://kenney.nl/assets/impact-sounds
+  author: Kenney (www.kenney.nl)

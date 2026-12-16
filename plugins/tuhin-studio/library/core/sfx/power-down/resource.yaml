@@ -23,15 +23,21 @@ files:
   peak: -1.0
   hit_at: 0.0
 - file: power-down-2.flac
-  duration: 1.223
-  loudness: -5.8
+  duration: 1.143
+  loudness: -6.3
   peak: -1.0
   hit_at: 0.0
+  variation:
+    speed: 1.07
+    brightness_db: 3.0
 - file: power-down-3.flac
-  duration: 1.236
-  loudness: -5.8
+  duration: 1.329
+  loudness: -5.7
   peak: -1.0
   hit_at: 0.0
+  variation:
+    speed: 0.93
+    brightness_db: -3.0
 generator:
   recipe: power
   params:

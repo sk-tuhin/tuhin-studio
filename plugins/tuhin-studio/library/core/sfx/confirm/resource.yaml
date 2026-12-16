@@ -1,0 +1,48 @@
+# Confirm: part of the Tuhin Studio core pack. From Kenney's interface-sounds (CC0), converted to the pack standard.
+schema_version: 1
+id: confirm
+type: sfx
+name: Confirm
+description: Positive confirmation tone.
+category: interface
+intensity: soft
+loop: false
+tags:
+- ok
+- done
+best_for:
+- confirming
+- correct choices
+- saving
+avoid_for:
+- failures
+files:
+- file: confirm-1.flac
+  duration: 0.288
+  loudness: -13.4
+  peak: -1.0
+  hit_at: 0.003
+  original: interface-sounds/confirmation_001.ogg
+- file: confirm-2.flac
+  duration: 0.532
+  loudness: -12.0
+  peak: -1.0
+  hit_at: 0.003
+  original: interface-sounds/confirmation_002.ogg
+- file: confirm-3.flac
+  duration: 0.318
+  loudness: -13.3
+  peak: -1.0
+  hit_at: 0.003
+  original: interface-sounds/confirmation_003.ogg
+- file: confirm-4.flac
+  duration: 0.486
+  loudness: -10.4
+  peak: -1.0
+  hit_at: 0.167
+  original: interface-sounds/confirmation_004.ogg
+license:
+  id: CC0-1.0
+  file: ../../LICENSE-kenney.txt
+  source: https://kenney.nl/assets/interface-sounds
+  author: Kenney (www.kenney.nl)

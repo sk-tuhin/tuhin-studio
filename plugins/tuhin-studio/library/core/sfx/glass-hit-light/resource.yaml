@@ -1,0 +1,54 @@
+# Glass hit (light): part of the Tuhin Studio core pack. From Kenney's impact-sounds (CC0), converted to the pack standard.
+schema_version: 1
+id: glass-hit-light
+type: sfx
+name: Glass hit (light)
+description: Light hit on glass.
+category: real-world
+intensity: soft
+loop: false
+tags:
+- glass
+- hit
+best_for:
+- glass objects
+- materials
+- things knocking together
+avoid_for:
+- unrelated scenes
+files:
+- file: glass-hit-light-1.flac
+  duration: 0.191
+  loudness: -22.3
+  peak: -1.0
+  hit_at: 0.003
+  original: impact-sounds/impactGlass_light_000.ogg
+- file: glass-hit-light-2.flac
+  duration: 0.207
+  loudness: -22.6
+  peak: -1.0
+  hit_at: 0.003
+  original: impact-sounds/impactGlass_light_001.ogg
+- file: glass-hit-light-3.flac
+  duration: 0.207
+  loudness: -21.3
+  peak: -1.0
+  hit_at: 0.003
+  original: impact-sounds/impactGlass_light_002.ogg
+- file: glass-hit-light-4.flac
+  duration: 0.207
+  loudness: -22.5
+  peak: -1.0
+  hit_at: 0.003
+  original: impact-sounds/impactGlass_light_003.ogg
+- file: glass-hit-light-5.flac
+  duration: 0.191
+  loudness: -22.6
+  peak: -1.0
+  hit_at: 0.003
+  original: impact-sounds/impactGlass_light_004.ogg
+license:
+  id: CC0-1.0
+  file: ../../LICENSE-kenney.txt
+  source: https://kenney.nl/assets/impact-sounds
+  author: Kenney (www.kenney.nl)

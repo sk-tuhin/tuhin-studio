@@ -24,15 +24,21 @@ files:
   peak: -1.0
   hit_at: 0.08
 - file: braam-2.flac
-  duration: 3.65
-  loudness: -7.1
+  duration: 3.411
+  loudness: -6.9
   peak: -1.0
-  hit_at: 0.08
+  hit_at: 0.075
+  variation:
+    speed: 1.07
+    brightness_db: 3.0
 - file: braam-3.flac
-  duration: 3.689
-  loudness: -5.7
+  duration: 3.967
+  loudness: -5.9
   peak: -1.0
-  hit_at: 0.08
+  hit_at: 0.086
+  variation:
+    speed: 0.93
+    brightness_db: -3.0
 generator:
   recipe: braam
   params:

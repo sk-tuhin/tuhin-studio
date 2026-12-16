@@ -1,0 +1,44 @@
+# Door open: part of the Tuhin Studio core pack. From Kenney's rpg-audio (CC0), converted to the pack standard.
+schema_version: 1
+id: door-open
+type: sfx
+name: Door open
+description: A wooden door opening.
+category: real-world
+intensity: soft
+loop: false
+tags:
+- door
+best_for:
+- entering
+- new places
+- opportunities
+avoid_for:
+- sci-fi
+files:
+- file: door-open-1.flac
+  duration: 0.919
+  loudness: -15.0
+  peak: -1.0
+  hit_at: 0.202
+  original: rpg-audio/doorOpen_1.ogg
+- file: door-open-2.flac
+  duration: 1.413
+  loudness: -16.2
+  peak: -1.0
+  hit_at: 0.221
+  original: rpg-audio/doorOpen_2.ogg
+- file: door-open-3.flac
+  duration: 0.858
+  loudness: -16.0
+  peak: -1.0
+  hit_at: 0.188
+  original: rpg-audio/doorOpen_1.ogg
+  variation:
+    speed: 1.07
+    brightness_db: 3.0
+license:
+  id: CC0-1.0
+  file: ../../LICENSE-kenney.txt
+  source: https://kenney.nl/assets/rpg-audio
+  author: Kenney (www.kenney.nl)

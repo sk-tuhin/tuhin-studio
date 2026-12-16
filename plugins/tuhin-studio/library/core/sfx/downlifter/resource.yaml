@@ -23,15 +23,21 @@ files:
   peak: -1.0
   hit_at: 0.0
 - file: downlifter-2.flac
-  duration: 1.951
-  loudness: -10.3
+  duration: 1.787
+  loudness: -11.0
   peak: -1.0
   hit_at: 0.0
+  variation:
+    speed: 1.07
+    brightness_db: 3.0
 - file: downlifter-3.flac
-  duration: 1.876
-  loudness: -10.4
+  duration: 2.061
+  loudness: -9.9
   peak: -1.0
   hit_at: 0.0
+  variation:
+    speed: 0.93
+    brightness_db: -3.0
 generator:
   recipe: downlifter
   params:

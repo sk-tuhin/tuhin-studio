@@ -1,0 +1,47 @@
+# Cloth: part of the Tuhin Studio core pack. From Kenney's rpg-audio (CC0), converted to the pack standard.
+schema_version: 1
+id: cloth
+type: sfx
+name: Cloth
+description: Cloth rustling.
+category: real-world
+intensity: soft
+loop: false
+tags:
+- fabric
+best_for:
+- clothes
+- bags
+- people moving
+avoid_for:
+- machines
+files:
+- file: cloth-1.flac
+  duration: 0.628
+  loudness: -19.5
+  peak: -1.0
+  hit_at: 0.217
+  original: rpg-audio/cloth1.ogg
+- file: cloth-2.flac
+  duration: 0.409
+  loudness: -19.7
+  peak: -1.0
+  hit_at: 0.114
+  original: rpg-audio/cloth2.ogg
+- file: cloth-3.flac
+  duration: 0.477
+  loudness: -18.7
+  peak: -1.0
+  hit_at: 0.168
+  original: rpg-audio/cloth3.ogg
+- file: cloth-4.flac
+  duration: 0.384
+  loudness: -18.8
+  peak: -1.0
+  hit_at: 0.033
+  original: rpg-audio/cloth4.ogg
+license:
+  id: CC0-1.0
+  file: ../../LICENSE-kenney.txt
+  source: https://kenney.nl/assets/rpg-audio
+  author: Kenney (www.kenney.nl)

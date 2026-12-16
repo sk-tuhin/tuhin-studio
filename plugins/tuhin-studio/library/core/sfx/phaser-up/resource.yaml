@@ -1,0 +1,54 @@
+# Phaser up: part of the Tuhin Studio core pack. From Kenney's digital-audio (CC0), converted to the pack standard.
+schema_version: 1
+id: phaser-up
+type: sfx
+name: Phaser up
+description: Rising digital phaser.
+category: tech
+intensity: medium
+loop: false
+tags:
+- retro
+- rise
+best_for:
+- energy rising
+- activation
+- retro tech
+avoid_for:
+- calm scenes
+files:
+- file: phaser-up-1.flac
+  duration: 0.435
+  loudness: -13.7
+  peak: -1.0
+  hit_at: 0.343
+  original: digital-audio/phaserUp1.ogg
+- file: phaser-up-2.flac
+  duration: 0.452
+  loudness: -13.9
+  peak: -1.0
+  hit_at: 0.135
+  original: digital-audio/phaserUp3.ogg
+- file: phaser-up-3.flac
+  duration: 0.297
+  loudness: -16.1
+  peak: -1.0
+  hit_at: 0.028
+  original: digital-audio/phaserUp4.ogg
+- file: phaser-up-4.flac
+  duration: 0.248
+  loudness: -18.3
+  peak: -1.0
+  hit_at: 0.043
+  original: digital-audio/phaserUp5.ogg
+- file: phaser-up-5.flac
+  duration: 0.31
+  loudness: -13.2
+  peak: -1.0
+  hit_at: 0.128
+  original: digital-audio/phaserUp7.ogg
+license:
+  id: CC0-1.0
+  file: ../../LICENSE-kenney.txt
+  source: https://kenney.nl/assets/digital-audio
+  author: Kenney (www.kenney.nl)

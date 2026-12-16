@@ -23,20 +23,29 @@ files:
   peak: -1.0
   hit_at: 0.0
 - file: electric-zap-2.flac
-  duration: 0.5
-  loudness: -7.9
+  duration: 0.467
+  loudness: -9.0
   peak: -1.0
   hit_at: 0.0
+  variation:
+    speed: 1.07
+    brightness_db: 3.0
 - file: electric-zap-3.flac
-  duration: 0.5
-  loudness: -7.6
+  duration: 0.538
+  loudness: -8.0
   peak: -1.0
   hit_at: 0.0
+  variation:
+    speed: 0.93
+    brightness_db: -3.0
 - file: electric-zap-4.flac
-  duration: 0.5
-  loudness: -8.4
+  duration: 0.442
+  loudness: -9.2
   peak: -1.0
   hit_at: 0.0
+  variation:
+    speed: 1.13
+    brightness_db: -2.0
 generator:
   recipe: zap
   params:

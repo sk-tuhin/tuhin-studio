@@ -23,15 +23,21 @@ files:
   peak: -1.0
   hit_at: 0.0
 - file: success-2.flac
-  duration: 0.835
-  loudness: -10.1
+  duration: 0.781
+  loudness: -10.5
   peak: -1.0
   hit_at: 0.0
+  variation:
+    speed: 1.07
+    brightness_db: 3.0
 - file: success-3.flac
-  duration: 0.843
-  loudness: -10.1
+  duration: 0.907
+  loudness: -9.7
   peak: -1.0
   hit_at: 0.0
+  variation:
+    speed: 0.93
+    brightness_db: -3.0
 generator:
   recipe: chord_blips
   params:

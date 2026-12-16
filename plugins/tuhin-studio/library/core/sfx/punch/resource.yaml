@@ -1,0 +1,54 @@
+# Punch: part of the Tuhin Studio core pack. From Kenney's impact-sounds (CC0), converted to the pack standard.
+schema_version: 1
+id: punch
+type: sfx
+name: Punch
+description: A solid punch.
+category: impact
+intensity: hard
+loop: false
+tags:
+- fight
+- hit
+best_for:
+- hits
+- conflict
+- a word landing hard
+avoid_for:
+- calm topics
+files:
+- file: punch-1.flac
+  duration: 0.544
+  loudness: -18.4
+  peak: -1.0
+  hit_at: 0.035
+  original: impact-sounds/impactPunch_heavy_000.ogg
+- file: punch-2.flac
+  duration: 0.395
+  loudness: -18.1
+  peak: -1.0
+  hit_at: 0.026
+  original: impact-sounds/impactPunch_heavy_002.ogg
+- file: punch-3.flac
+  duration: 0.456
+  loudness: -18.3
+  peak: -1.0
+  hit_at: 0.03
+  original: impact-sounds/impactPunch_heavy_004.ogg
+- file: punch-4.flac
+  duration: 0.357
+  loudness: -19.3
+  peak: -1.0
+  hit_at: 0.039
+  original: impact-sounds/impactPunch_medium_002.ogg
+- file: punch-5.flac
+  duration: 0.403
+  loudness: -18.5
+  peak: -1.0
+  hit_at: 0.027
+  original: impact-sounds/impactPunch_heavy_003.ogg
+license:
+  id: CC0-1.0
+  file: ../../LICENSE-kenney.txt
+  source: https://kenney.nl/assets/impact-sounds
+  author: Kenney (www.kenney.nl)

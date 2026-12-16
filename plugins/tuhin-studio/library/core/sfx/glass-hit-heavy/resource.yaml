@@ -1,0 +1,54 @@
+# Glass hit (heavy): part of the Tuhin Studio core pack. From Kenney's impact-sounds (CC0), converted to the pack standard.
+schema_version: 1
+id: glass-hit-heavy
+type: sfx
+name: Glass hit (heavy)
+description: Heavy hit on glass.
+category: real-world
+intensity: medium
+loop: false
+tags:
+- glass
+- hit
+best_for:
+- glass objects
+- materials
+- things knocking together
+avoid_for:
+- unrelated scenes
+files:
+- file: glass-hit-heavy-1.flac
+  duration: 0.238
+  loudness: -27.1
+  peak: -1.0
+  hit_at: 0.003
+  original: impact-sounds/impactGlass_heavy_000.ogg
+- file: glass-hit-heavy-2.flac
+  duration: 0.429
+  loudness: -27.6
+  peak: -1.0
+  hit_at: 0.003
+  original: impact-sounds/impactGlass_heavy_001.ogg
+- file: glass-hit-heavy-3.flac
+  duration: 0.244
+  loudness: -28.1
+  peak: -1.0
+  hit_at: 0.003
+  original: impact-sounds/impactGlass_heavy_002.ogg
+- file: glass-hit-heavy-4.flac
+  duration: 0.169
+  loudness: -25.4
+  peak: -1.0
+  hit_at: 0.003
+  original: impact-sounds/impactGlass_heavy_003.ogg
+- file: glass-hit-heavy-5.flac
+  duration: 0.396
+  loudness: -26.6
+  peak: -1.0
+  hit_at: 0.003
+  original: impact-sounds/impactGlass_heavy_004.ogg
+license:
+  id: CC0-1.0
+  file: ../../LICENSE-kenney.txt
+  source: https://kenney.nl/assets/impact-sounds
+  author: Kenney (www.kenney.nl)

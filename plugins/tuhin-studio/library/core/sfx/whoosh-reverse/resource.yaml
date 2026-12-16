@@ -22,20 +22,29 @@ files:
   peak: -1.0
   hit_at: 0.953
 - file: whoosh-reverse-2.flac
-  duration: 0.953
-  loudness: -10.9
+  duration: 1.098
+  loudness: -11.5
   peak: -1.0
-  hit_at: 0.949
+  hit_at: 1.095
+  variation:
+    speed: 1.07
+    brightness_db: 3.0
 - file: whoosh-reverse-3.flac
-  duration: 0.963
-  loudness: -11.1
+  duration: 1.314
+  loudness: -11.4
   peak: -1.0
-  hit_at: 0.959
+  hit_at: 1.31
+  variation:
+    speed: 0.93
+    brightness_db: -3.0
 - file: whoosh-reverse-4.flac
-  duration: 0.938
-  loudness: -11.3
+  duration: 0.845
+  loudness: -11.6
   peak: -1.0
-  hit_at: 0.934
+  hit_at: 0.842
+  variation:
+    speed: 1.13
+    brightness_db: -2.0
 generator:
   recipe: reverse_whoosh
   params:

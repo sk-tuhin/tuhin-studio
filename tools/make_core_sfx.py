@@ -259,15 +259,35 @@ def build(entry: dict, out_root: Path) -> None:
     files = []
     loop = False
     ext = "flac" if entry["codec"] == "flac" else "ogg"
+    prints = []
+    used = set()
     for i in range(1, entry["takes"] + 1):
-        snd = sfxgen.make(entry["recipe"], seed=1000 * i + sum(map(ord, entry["id"])), **entry["params"])
+        made = sfxgen.make(entry["recipe"], seed=1000 * i + sum(map(ord, entry["id"])), **entry["params"])
         path = folder / f"{entry['id']}-{i}.{ext}"
-        info = sfxgen.finish(snd, path, codec=entry["codec"], mono=entry["mono"])
+        # Takes after the first are the sound performed again, never a copy:
+        # if a variation still sounds like an earlier take, the next one is tried.
+        for slot in [i] + [k for k in range(1, len(sfxgen.VARIATIONS) + 1) if k != i]:
+            if slot in used:
+                continue
+            snd, variation = sfxgen.vary(made, slot)
+            info = sfxgen.finish(snd, path, codec=entry["codec"], mono=entry["mono"])
+            if snd.loop:
+                break
+            fp = sfxlib.fingerprint(path, info["hit_at"])
+            if not any(sfxlib.same_take(fp, other) for other in prints):
+                break
+        else:
+            raise SystemExit(f"{entry['id']}: take {i} sounds like an earlier take whatever the variation.")
+        used.add(slot)
+        if not snd.loop:
+            prints.append(fp)
         loop = snd.loop
         m = sfxlib.measure(path)
         item = {"file": path.name, **m.to_config()}
         if not snd.loop:
             item["hit_at"] = info["hit_at"]
+        if variation:
+            item["variation"] = variation
         files.append(item)
     data = {
         "schema_version": 1, "id": entry["id"], "type": "sfx", "name": entry["name"],

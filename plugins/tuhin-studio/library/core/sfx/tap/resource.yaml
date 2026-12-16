@@ -1,0 +1,47 @@
+# Tap: part of the Tuhin Studio core pack. From Kenney's impact-sounds (CC0), converted to the pack standard.
+schema_version: 1
+id: tap
+type: sfx
+name: Tap
+description: Light tap on a surface.
+category: impact
+intensity: soft
+loop: false
+tags:
+- touch
+best_for:
+- tapping
+- light touches
+- small emphasis
+avoid_for:
+- big moments
+files:
+- file: tap-1.flac
+  duration: 0.142
+  loudness: -25.7
+  peak: -1.0
+  hit_at: 0.003
+  original: impact-sounds/impactGeneric_light_000.ogg
+- file: tap-2.flac
+  duration: 0.115
+  loudness: -27.6
+  peak: -1.0
+  hit_at: 0.003
+  original: impact-sounds/impactGeneric_light_001.ogg
+- file: tap-3.flac
+  duration: 0.144
+  loudness: -26.9
+  peak: -1.0
+  hit_at: 0.003
+  original: impact-sounds/impactGeneric_light_002.ogg
+- file: tap-4.flac
+  duration: 0.135
+  loudness: -27.4
+  peak: -1.0
+  hit_at: 0.003
+  original: impact-sounds/impactGeneric_light_003.ogg
+license:
+  id: CC0-1.0
+  file: ../../LICENSE-kenney.txt
+  source: https://kenney.nl/assets/impact-sounds
+  author: Kenney (www.kenney.nl)

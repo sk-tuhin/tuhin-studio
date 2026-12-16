@@ -23,25 +23,37 @@ files:
   peak: -1.0
   hit_at: 0.0
 - file: glitch-2.flac
-  duration: 0.45
-  loudness: -14.8
+  duration: 0.421
+  loudness: -14.0
   peak: -1.0
   hit_at: 0.0
+  variation:
+    speed: 1.07
+    brightness_db: 3.0
 - file: glitch-3.flac
-  duration: 0.428
-  loudness: -15.4
+  duration: 0.481
+  loudness: -16.0
   peak: -1.0
   hit_at: 0.0
+  variation:
+    speed: 0.93
+    brightness_db: -3.0
 - file: glitch-4.flac
-  duration: 0.411
-  loudness: -14.3
+  duration: 0.398
+  loudness: -13.9
   peak: -1.0
   hit_at: 0.0
+  variation:
+    speed: 1.13
+    brightness_db: -2.0
 - file: glitch-5.flac
-  duration: 0.428
-  loudness: -21.4
+  duration: 0.511
+  loudness: -19.8
   peak: -1.0
   hit_at: 0.0
+  variation:
+    speed: 0.88
+    brightness_db: 2.0
 generator:
   recipe: glitch
   params:

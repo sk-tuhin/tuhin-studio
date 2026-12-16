@@ -23,15 +23,21 @@ files:
   peak: -1.0
   hit_at: 0.075
 - file: shimmer-2.flac
-  duration: 2.423
-  loudness: -9.0
+  duration: 2.265
+  loudness: -8.8
   peak: -1.0
-  hit_at: 0.08
+  hit_at: 0.075
+  variation:
+    speed: 1.07
+    brightness_db: 3.0
 - file: shimmer-3.flac
-  duration: 2.448
+  duration: 2.631
   loudness: -10.8
   peak: -1.0
-  hit_at: 0.08
+  hit_at: 0.086
+  variation:
+    speed: 0.93
+    brightness_db: -3.0
 generator:
   recipe: shimmer
   params:

@@ -24,15 +24,21 @@ files:
   peak: -1.0
   hit_at: 0.0
 - file: sub-drop-2.flac
-  duration: 1.691
+  duration: 1.584
   loudness: -6.6
   peak: -1.0
   hit_at: 0.0
+  variation:
+    speed: 1.07
+    brightness_db: 3.0
 - file: sub-drop-3.flac
-  duration: 1.558
+  duration: 1.678
   loudness: -6.8
   peak: -1.0
   hit_at: 0.0
+  variation:
+    speed: 0.93
+    brightness_db: -3.0
 generator:
   recipe: sub_drop
   params:

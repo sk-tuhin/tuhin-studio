@@ -1,0 +1,53 @@
+# Button click: part of the Tuhin Studio core pack. From Kenney's ui-audio (CC0), converted to the pack standard.
+schema_version: 1
+id: button-click
+type: sfx
+name: Button click
+description: Soft, clean button press.
+category: interface
+intensity: soft
+loop: false
+tags:
+- button
+best_for:
+- buttons
+- selections
+- menus
+avoid_for:
+- dramatic moments
+files:
+- file: button-click-1.flac
+  duration: 0.091
+  loudness: -26.9
+  peak: -1.0
+  hit_at: 0.018
+  original: ui-audio/click1.ogg
+- file: button-click-2.flac
+  duration: 0.053
+  loudness: -24.1
+  peak: -1.0
+  hit_at: 0.013
+  original: ui-audio/click2.ogg
+- file: button-click-3.flac
+  duration: 0.082
+  loudness: -29.4
+  peak: -1.0
+  hit_at: 0.028
+  original: ui-audio/click3.ogg
+- file: button-click-4.flac
+  duration: 0.038
+  loudness: -23.7
+  peak: -1.0
+  hit_at: 0.01
+  original: ui-audio/click4.ogg
+- file: button-click-5.flac
+  duration: 0.035
+  loudness: -23.6
+  peak: -1.0
+  hit_at: 0.012
+  original: ui-audio/click5.ogg
+license:
+  id: CC0-1.0
+  file: ../../LICENSE-kenney.txt
+  source: https://kenney.nl/assets/ui-audio
+  author: Kenney (www.kenney.nl)

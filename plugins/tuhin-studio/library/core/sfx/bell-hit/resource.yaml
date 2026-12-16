@@ -1,0 +1,54 @@
+# Bell hit: part of the Tuhin Studio core pack. From Kenney's impact-sounds (CC0), converted to the pack standard.
+schema_version: 1
+id: bell-hit
+type: sfx
+name: Bell hit
+description: A heavy bell struck once.
+category: impact
+intensity: hard
+loop: false
+tags:
+- bell
+- ring
+best_for:
+- round starts
+- alarms
+- time's up
+avoid_for:
+- quiet scenes
+files:
+- file: bell-hit-1.flac
+  duration: 1.444
+  loudness: -21.6
+  peak: -1.0
+  hit_at: 0.003
+  original: impact-sounds/impactBell_heavy_000.ogg
+- file: bell-hit-2.flac
+  duration: 1.728
+  loudness: -19.6
+  peak: -1.0
+  hit_at: 0.003
+  original: impact-sounds/impactBell_heavy_001.ogg
+- file: bell-hit-3.flac
+  duration: 0.697
+  loudness: -22.8
+  peak: -1.0
+  hit_at: 0.003
+  original: impact-sounds/impactBell_heavy_002.ogg
+- file: bell-hit-4.flac
+  duration: 0.654
+  loudness: -23.4
+  peak: -1.0
+  hit_at: 0.003
+  original: impact-sounds/impactBell_heavy_003.ogg
+- file: bell-hit-5.flac
+  duration: 0.299
+  loudness: -24.8
+  peak: -1.0
+  hit_at: 0.003
+  original: impact-sounds/impactBell_heavy_004.ogg
+license:
+  id: CC0-1.0
+  file: ../../LICENSE-kenney.txt
+  source: https://kenney.nl/assets/impact-sounds
+  author: Kenney (www.kenney.nl)

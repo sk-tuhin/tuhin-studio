@@ -1,0 +1,52 @@
+# Expand: part of the Tuhin Studio core pack. From Kenney's interface-sounds (CC0), converted to the pack standard.
+schema_version: 1
+id: expand
+type: sfx
+name: Expand
+description: Something growing to fill the screen.
+category: interface
+intensity: soft
+loop: false
+tags:
+- grow
+best_for:
+- boxes growing
+- zooming a card
+avoid_for:
+- shrinking
+files:
+- file: expand-1.flac
+  duration: 0.257
+  loudness: -11.5
+  peak: -1.0
+  hit_at: 0.254
+  original: interface-sounds/maximize_001.ogg
+- file: expand-2.flac
+  duration: 0.208
+  loudness: -13.7
+  peak: -1.0
+  hit_at: 0.167
+  original: interface-sounds/maximize_003.ogg
+- file: expand-3.flac
+  duration: 0.521
+  loudness: -12.5
+  peak: -1.0
+  hit_at: 0.472
+  original: interface-sounds/maximize_005.ogg
+- file: expand-4.flac
+  duration: 0.178
+  loudness: -14.4
+  peak: -1.0
+  hit_at: 0.003
+  original: interface-sounds/maximize_007.ogg
+- file: expand-5.flac
+  duration: 0.208
+  loudness: -12.5
+  peak: -1.0
+  hit_at: 0.029
+  original: interface-sounds/maximize_009.ogg
+license:
+  id: CC0-1.0
+  file: ../../LICENSE-kenney.txt
+  source: https://kenney.nl/assets/interface-sounds
+  author: Kenney (www.kenney.nl)

@@ -41,6 +41,8 @@ LOOP_JUMP = 6.0  # a loop's seam may be at most this many times a normal sample 
 DURATION_TOL = 0.01
 LOUDNESS_TOL = 0.6
 MAX_TAKES = 5
+SAME_SOUND_DB = 3.0  # takes closer than this (average dB, where they are audible) sound the same...
+SAME_LENGTH = 0.03  # ...if their lengths also differ by less than 3%
 PACK_BUDGET_MB = 80.0
 
 
@@ -138,6 +140,7 @@ def check_sfx(res, problems_cls) -> list:
         out.append(P(where, f"more than {MAX_TAKES} takes; keep the best {MAX_TAKES}."))
     if shipped and not loop and len(items) < 3 and d.get("category") not in ("ambience",):
         out.append(P(where, f"only {len(items)} take(s); 3 or more keep a repeated sound from sounding copied.", error=False))
+    prints: list[tuple[str, tuple]] = []
     for item in items:
         name = item["file"]
         path = res.folder / name
@@ -173,12 +176,58 @@ def check_sfx(res, problems_cls) -> list:
             elif real is not None and abs(given - real) > tol:
                 out.append(P(where, f"{name}: `{key}` says {given}, the file measures {round(real, 3)}."))
         hit = item.get("hit_at")
+        if not loop and isinstance(hit, (int, float)) and len(items) > 1:
+            prints.append((name, fingerprint(path, hit)))
         if not loop:
             if not isinstance(hit, (int, float)):
                 out.append(P(where, f"{name}: `hit_at` (where the sound lands, seconds) is missing."))
             elif not 0 <= hit <= m.duration:
                 out.append(P(where, f"{name}: `hit_at` {hit} is outside the sound (0–{m.duration:.2f} s)."))
+    for (na, fa), (nb, fb) in ((p, q) for i, p in enumerate(prints) for q in prints[i + 1:]):
+        if same_take(fa, fb):
+            out.append(P(where, f"{nb} sounds the same as {na} and lasts as long; a take must be a different "
+                                f"performance of the sound. Remove it or vary it."))
     return out
+
+
+_BANDS = np.geomspace(100, 16000, 25)
+
+
+def fingerprint(path: Path, hit_at: float | None = None) -> tuple[np.ndarray, float]:
+    """What a take sounds like: its level in 24 bands every 10 ms (dB, 0 at
+    its loudest), from 50 ms before the hit point, for at most 2 s; and its
+    length. Two takes are compared with take_difference."""
+    x, sr = decode_native(path)
+    x = x.astype(float).mean(axis=1)
+    duration = len(x) / sr
+    x = x[max(0, int(((hit_at or 0.0) - 0.05) * sr)):][: int(2.0 * sr)]
+    n, hop = 2048, sr // 100
+    x = np.pad(x, (n // 2, n))
+    frames = np.lib.stride_tricks.sliding_window_view(x, n)[::hop] * np.hanning(n)
+    power = np.abs(np.fft.rfft(frames, axis=1)) ** 2
+    f = np.fft.rfftfreq(n, 1 / sr)
+    bands = np.stack([power[:, (f >= lo) & (f < hi)].sum(axis=1) for lo, hi in zip(_BANDS[:-1], _BANDS[1:])], 1)
+    db = 10 * np.log10(bands + 1e-12)
+    return db - db.max(), duration
+
+
+def take_difference(a: tuple[np.ndarray, float], b: tuple[np.ndarray, float]) -> float:
+    """Average level difference (dB) between two takes over the parts that
+    can be heard (within 40 dB of the loudest moment of either)."""
+    (sa, _), (sb, _) = a, b
+    n = max(len(sa), len(sb))
+    sa = np.pad(sa, ((0, n - len(sa)), (0, 0)), constant_values=-120)
+    sb = np.pad(sb, ((0, n - len(sb)), (0, 0)), constant_values=-120)
+    heard = np.maximum(sa, sb) > -40
+    if not heard.any():
+        return 0.0
+    return float(np.mean(np.abs(np.maximum(sa, -40) - np.maximum(sb, -40))[heard]))
+
+
+def same_take(a: tuple[np.ndarray, float], b: tuple[np.ndarray, float]) -> bool:
+    """True when two takes sound the same and last as long: a duplicate."""
+    la, lb = a[1], b[1]
+    return take_difference(a, b) < SAME_SOUND_DB and abs(la - lb) / max(la, lb, 1e-9) < SAME_LENGTH
 
 
 def pack_size_mb(folder: Path) -> float:
@@ -187,7 +236,8 @@ def pack_size_mb(folder: Path) -> float:
 
 # ---------------------------------------------------------------- listening reel
 
-GAP_S = 0.7  # silence between takes
+TAKE_GAP_S = 0.3  # between takes of one sound: close together, as they repeat in a video
+SOUND_GAP_S = 1.2  # between sounds
 LABEL_GAP_S = 0.35
 
 
@@ -237,7 +287,8 @@ def reel(sounds: list, out: Path, speak=None) -> tuple[Path, list[dict]]:
                     fade = np.linspace(1, 0, int(0.3 * RATE))[:, None]
                     x[-len(fade):] *= fade
                 add(x)
-                add(silence(GAP_S))
+                add(silence(TAKE_GAP_S))
+            add(silence(SOUND_GAP_S - TAKE_GAP_S))
         data = np.concatenate(parts) if parts else silence(1)
         raw = Path(tmp) / "reel.f32"
         data.astype(np.float32).tofile(raw)

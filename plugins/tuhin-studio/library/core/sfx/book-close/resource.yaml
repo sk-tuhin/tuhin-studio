@@ -1,0 +1,46 @@
+# Book close: part of the Tuhin Studio core pack. From Kenney's rpg-audio (CC0), converted to the pack standard.
+schema_version: 1
+id: book-close
+type: sfx
+name: Book close
+description: A book closing.
+category: writing
+intensity: soft
+loop: false
+tags:
+- book
+best_for:
+- endings
+- summaries
+avoid_for:
+- openings
+files:
+- file: book-close-1.flac
+  duration: 0.231
+  loudness: -20.4
+  peak: -1.0
+  hit_at: 0.078
+  original: rpg-audio/bookClose.ogg
+- file: book-close-2.flac
+  duration: 0.216
+  loudness: -20.9
+  peak: -1.0
+  hit_at: 0.073
+  original: rpg-audio/bookClose.ogg
+  variation:
+    speed: 1.07
+    brightness_db: 3.0
+- file: book-close-3.flac
+  duration: 0.248
+  loudness: -20.1
+  peak: -1.0
+  hit_at: 0.084
+  original: rpg-audio/bookClose.ogg
+  variation:
+    speed: 0.93
+    brightness_db: -3.0
+license:
+  id: CC0-1.0
+  file: ../../LICENSE-kenney.txt
+  source: https://kenney.nl/assets/rpg-audio
+  author: Kenney (www.kenney.nl)

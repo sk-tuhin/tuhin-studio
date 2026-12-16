@@ -23,15 +23,21 @@ files:
   peak: -1.0
   hit_at: 0.0
 - file: chime-2.flac
-  duration: 1.995
-  loudness: -8.7
+  duration: 1.835
+  loudness: -9.3
   peak: -1.0
   hit_at: 0.0
+  variation:
+    speed: 1.07
+    brightness_db: 3.0
 - file: chime-3.flac
-  duration: 1.861
-  loudness: -8.9
+  duration: 2.011
+  loudness: -8.4
   peak: -1.0
   hit_at: 0.0
+  variation:
+    speed: 0.93
+    brightness_db: -3.0
 generator:
   recipe: bell
   params:

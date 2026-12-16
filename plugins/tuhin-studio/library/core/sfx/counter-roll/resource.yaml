@@ -23,15 +23,21 @@ files:
   peak: -1.0
   hit_at: 1.14
 - file: counter-roll-2.flac
-  duration: 1.154
-  loudness: -12.5
+  duration: 1.121
+  loudness: -12.2
   peak: -1.0
-  hit_at: 1.14
+  hit_at: 1.065
+  variation:
+    speed: 1.07
+    brightness_db: 3.0
 - file: counter-roll-3.flac
-  duration: 1.154
-  loudness: -12.5
+  duration: 1.29
+  loudness: -13.0
   peak: -1.0
-  hit_at: 1.14
+  hit_at: 1.226
+  variation:
+    speed: 0.93
+    brightness_db: -3.0
 generator:
   recipe: counter_roll
   params:

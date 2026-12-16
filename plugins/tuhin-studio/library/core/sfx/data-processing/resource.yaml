@@ -23,15 +23,21 @@ files:
   peak: -1.0
   hit_at: 0.0
 - file: data-processing-2.flac
-  duration: 1.356
-  loudness: -12.9
+  duration: 1.268
+  loudness: -13.6
   peak: -1.0
   hit_at: 0.0
+  variation:
+    speed: 1.07
+    brightness_db: 3.0
 - file: data-processing-3.flac
-  duration: 1.36
-  loudness: -12.8
+  duration: 1.462
+  loudness: -13.1
   peak: -1.0
   hit_at: 0.0
+  variation:
+    speed: 0.93
+    brightness_db: -3.0
 generator:
   recipe: data_burst
   params:

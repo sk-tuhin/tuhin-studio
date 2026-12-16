@@ -24,15 +24,21 @@ files:
   peak: -1.0
   hit_at: 1.398
 - file: sparkle-rise-2.flac
-  duration: 2.884
-  loudness: -9.0
+  duration: 2.696
+  loudness: -8.8
   peak: -1.0
-  hit_at: 1.499
+  hit_at: 1.401
+  variation:
+    speed: 1.07
+    brightness_db: 3.0
 - file: sparkle-rise-3.flac
-  duration: 2.84
-  loudness: -8.5
+  duration: 3.061
+  loudness: -8.2
   peak: -1.0
-  hit_at: 1.495
+  hit_at: 1.608
+  variation:
+    speed: 0.93
+    brightness_db: -3.0
 generator:
   recipe: shimmer
   params:

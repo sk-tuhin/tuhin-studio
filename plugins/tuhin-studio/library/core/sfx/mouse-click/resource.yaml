@@ -1,0 +1,44 @@
+# Mouse click: part of the Tuhin Studio core pack. From Kenney's ui-audio (CC0), converted to the pack standard.
+schema_version: 1
+id: mouse-click
+type: sfx
+name: Mouse click
+description: Real computer mouse click.
+category: interface
+intensity: soft
+loop: false
+tags:
+- mouse
+- computer
+best_for:
+- cursor clicks in screen recordings
+- app mockups
+avoid_for:
+- big moments
+files:
+- file: mouse-click-1.flac
+  duration: 0.056
+  loudness: -25.2
+  peak: -1.0
+  hit_at: 0.016
+  original: ui-audio/mouseclick1.ogg
+- file: mouse-click-2.flac
+  duration: 0.066
+  loudness: -26.0
+  peak: -1.0
+  hit_at: 0.027
+  original: ui-audio/mouserelease1.ogg
+- file: mouse-click-3.flac
+  duration: 0.053
+  loudness: -26.7
+  peak: -1.0
+  hit_at: 0.015
+  original: ui-audio/mouseclick1.ogg
+  variation:
+    speed: 1.07
+    brightness_db: 3.0
+license:
+  id: CC0-1.0
+  file: ../../LICENSE-kenney.txt
+  source: https://kenney.nl/assets/ui-audio
+  author: Kenney (www.kenney.nl)

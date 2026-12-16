@@ -598,10 +598,50 @@ def counter_roll(rng, dur=1.2, rate=24.0):
 
 # ---------------------------------------------------------------- finishing
 
-def finish(snd: Sound, out: Path, codec: str = "flac", mono: bool = False) -> dict:
-    """Trim the start, fade the end (not loops), normalize to -1 dBFS, write
-    48 kHz FLAC (or Ogg Vorbis for long loops). Returns duration and hit_at."""
+# Each take after the first is the same sound performed again: a little
+# faster or slower (pitch and length move together, like a real repeat) and
+# a little brighter or darker. Take 1 is the sound as designed.
+VARIATIONS = ((1.0, 0.0), (1.07, 3.0), (0.93, -3.0), (1.13, -2.0), (0.88, 2.0),
+              (1.18, 1.0), (0.84, -1.0), (1.10, -4.0), (0.90, 4.0))  # spares, when a take still sounds the same
+
+
+def resample(x: np.ndarray, speed: float) -> np.ndarray:
+    """Play [n, c] samples `speed` times as fast (band-limited)."""
+    pad = int(0.02 * SR)
+    xp = np.pad(x, ((pad, pad), (0, 0)))
+    m = max(2, int(round(len(xp) / speed)))
+    X = np.fft.rfft(xp, axis=0)
+    Y = np.zeros((m // 2 + 1, x.shape[1]), complex)
+    k = min(len(X), len(Y))
+    Y[:k] = X[:k]
+    y = np.fft.irfft(Y, n=m, axis=0) * (m / len(xp))
+    start = int(round(pad / speed))
+    return y[start:start + max(1, int(round(len(x) / speed)))]
+
+
+def tilt(x: np.ndarray, db: float) -> np.ndarray:
+    """Brighter (+dB) or darker (-dB): a gentle shelf rising from 1 to 8 kHz."""
+    return fft_filter(x, lambda f: 10 ** (db / 20 * np.clip(np.log2(np.maximum(f, 1.0) / 1000) / 3, 0, 1)))
+
+
+def vary(snd: Sound, take: int) -> tuple[Sound, dict]:
+    """The sound with variation number `take` (1 = unchanged). Loops are never varied."""
+    speed, bright = VARIATIONS[(take - 1) % len(VARIATIONS)]
+    if take == 1 or snd.loop:
+        return snd, {}
     x = np.asarray(snd.x, float)
+    x = x[:, None] if x.ndim == 1 else x
+    y = tilt(resample(x, speed), bright)
+    y = y[:, 0] if np.asarray(snd.x).ndim == 1 else y
+    hit = None if snd.hit_at is None else snd.hit_at / speed
+    return Sound(y, hit, snd.loop), {"speed": speed, "brightness_db": bright}
+
+
+def finish(snd: Sound, out: Path, codec: str = "flac", mono: bool = False, fade_power: float = 2.0) -> dict:
+    """Trim the start, fade the end (not loops), normalize to -1 dBFS, write
+    48 kHz FLAC (or Ogg Vorbis for long loops). Returns duration and hit_at.
+    The sound itself is left as it is."""
+    x = np.array(snd.x, float)  # a copy: fading below must not change snd
     if x.ndim == 1:
         x = stereo(x) * np.sqrt(2)
     hit = snd.hit_at
@@ -616,7 +656,7 @@ def finish(snd: Sound, out: Path, codec: str = "flac", mono: bool = False) -> di
             hit = max(0.0, hit - start / SR)
         fade = min(len(x) // 4, int(0.012 * SR))
         if fade > 0:
-            x[-fade:] *= np.linspace(1, 0, fade)[:, None] ** 2
+            x[-fade:] *= np.linspace(1, 0, fade)[:, None] ** fade_power
     if mono:
         x = x.mean(axis=1, keepdims=True)
     x *= 10 ** (TARGET_PEAK_DB / 20) / (np.abs(x).max() + 1e-12)

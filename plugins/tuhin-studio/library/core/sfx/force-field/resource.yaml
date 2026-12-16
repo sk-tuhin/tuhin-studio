@@ -1,0 +1,54 @@
+# Force field: part of the Tuhin Studio core pack. From Kenney's sci-fi-sounds (CC0), converted to the pack standard.
+schema_version: 1
+id: force-field
+type: sfx
+name: Force field
+description: Humming energy shield.
+category: tech
+intensity: medium
+loop: false
+tags:
+- energy
+- sci-fi
+best_for:
+- shields
+- barriers
+- energy
+avoid_for:
+- natural scenes
+files:
+- file: force-field-1.flac
+  duration: 0.812
+  loudness: -8.9
+  peak: -1.0
+  hit_at: 0.13
+  original: sci-fi-sounds/forceField_000.ogg
+- file: force-field-2.flac
+  duration: 0.819
+  loudness: -9.2
+  peak: -1.0
+  hit_at: 0.135
+  original: sci-fi-sounds/forceField_001.ogg
+- file: force-field-3.flac
+  duration: 0.816
+  loudness: -8.8
+  peak: -1.0
+  hit_at: 0.144
+  original: sci-fi-sounds/forceField_002.ogg
+- file: force-field-4.flac
+  duration: 0.817
+  loudness: -8.9
+  peak: -1.0
+  hit_at: 0.144
+  original: sci-fi-sounds/forceField_003.ogg
+- file: force-field-5.flac
+  duration: 0.815
+  loudness: -8.9
+  peak: -1.0
+  hit_at: 0.138
+  original: sci-fi-sounds/forceField_004.ogg
+license:
+  id: CC0-1.0
+  file: ../../LICENSE-kenney.txt
+  source: https://kenney.nl/assets/sci-fi-sounds
+  author: Kenney (www.kenney.nl)
