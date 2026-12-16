@@ -1,4 +1,4 @@
-"""The resource library: fonts now; music, sound effects and icons next.
+"""The resource library: fonts, sound effects and transitions; music and icons next.
 
 Every resource is a folder with a `resource.yaml` (id, name, description,
 license, the file or files) next to its files:
@@ -34,7 +34,7 @@ PACK_FILE = "pack.yaml"
 SCHEMA_VERSION = 1
 
 # type -> folder name, in a pack and in a workspace's resources/
-TYPES = {"font": "fonts", "music": "music", "sfx": "sfx", "icon": "icons"}
+TYPES = {"font": "fonts", "music": "music", "sfx": "sfx", "icon": "icons", "transition": "transitions"}
 
 FONT_CATEGORIES = ("sans-serif", "serif", "monospace", "display", "handwriting")
 FONT_STYLES = ("normal", "italic")
@@ -325,6 +325,10 @@ def check(workspace: Path | None = None, root: Path | None = None) -> tuple[list
             from . import sfxlib
 
             problems += sfxlib.check_sfx(res, Problem)
+        elif res.type == "transition":
+            from . import transitions
+
+            problems += transitions.check_transition(res, Problem, {r.id for r in resources if r.type == "sfx"})
         elif not res.files():
             problems.append(Problem(str(res.folder), "`file` is missing."))
         else:

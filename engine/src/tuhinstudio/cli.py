@@ -313,11 +313,14 @@ def _cmd_library(args: argparse.Namespace) -> int:
             if r.type == "sfx":
                 n = len(r.files())
                 extra = f"  ({r.data.get('category')}; {n} take{'s' if n != 1 else ''}{'; loop' if r.data.get('loop') else ''})"
+            if r.type == "transition":
+                dflt = r.data.get("defaults") or {}
+                extra = f"  ({r.data.get('family')}; {dflt.get('duration', 0):g} s; sound {(r.data.get('sound') or {}).get('id', 'none')})"
             if r.type == "font":
                 weights = sorted({f.get("weight") for f in r.data.get("files") or [] if isinstance(f, dict)})
                 extra = f"  ({r.data.get('category')}; weights {', '.join(str(w) for w in weights)})"
-            print(f"{r.type:<5} {r.id:<22} {r.name}{extra}  [{r.source}]")
-            print(f"      {r.description}")
+            print(f"{r.type:<10} {r.id:<22} {r.name}{extra}  [{r.source}]")
+            print(f"           {r.description}")
         return 0
 
     if args.action == "check":
@@ -366,8 +369,28 @@ def _cmd_library(args: argparse.Namespace) -> int:
             for m in made:
                 print(f"{m['category']:<11} {m['sounds']:>3} sounds  {m['reel']}")
         return 0
+    if type_ == "transition":
+        from . import transitions
+
+        items = library.load("transition", ws, root)
+        if not items:
+            print("No transitions found.", file=sys.stderr)
+            return 1
+        folder = Path(args.out) if args.out else config_dir() / "previews" / "transitions"
+        try:
+            path, cues = transitions.preview(items, folder / "transitions.mp4", ws, root)
+        except transitions.TransitionError as exc:
+            print(json.dumps({"error": str(exc)}) if args.json else str(exc), file=None if args.json else sys.stderr)
+            return 1
+        sheet = folder / "transitions.md"
+        sheet.write_text("# Transitions\n\n| Time | Transition | Family | Length | Sound |\n|---|---|---|---|---|\n"
+                         + "".join(f"| {fmt_clock(c['time'])} | {c['name']} (`{c['id']}`) | {c['family']} | "
+                                   f"{c['duration']:g} s | {c['sound'] or '-'} |\n" for c in cues), encoding="utf-8")
+        print(json.dumps({"preview": str(path), "cue_sheet": str(sheet), "transitions": len(items)}) if args.json
+              else f"Transition preview: {path}\nCue sheet: {sheet}")
+        return 0
     if type_ not in (None, "font"):
-        print("Previews exist for fonts and sound effects so far.", file=sys.stderr)
+        print("Previews exist for fonts, sound effects and transitions so far.", file=sys.stderr)
         return 1
     fonts = library.load("font", ws, root)
     if not fonts:
@@ -459,12 +482,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_form.add_argument("--json", action="store_true", help="print a JSON result")
     p_form.set_defaults(func=_cmd_form)
 
-    p_lib = sub.add_parser("library", help="fonts, music, sound effects and icons that videos can use")
+    p_lib = sub.add_parser("library", help="fonts, sound effects, transitions, music and icons that videos can use")
     p_lib.add_argument("action", choices=["list", "check", "preview", "use"],
                        help="list: show resources; check: prove every resource is complete; "
                             "preview: a sample sheet image; use: remember where the plugin's library is")
     p_lib.add_argument("path", nargs="?", help="for `use`: the plugin's library folder")
-    p_lib.add_argument("--type", choices=["font", "music", "sfx", "icon"], help="only this type")
+    p_lib.add_argument("--type", choices=["font", "music", "sfx", "icon", "transition"], help="only this type")
     p_lib.add_argument("--out", help="for `preview`: where to save the image (fonts) or the reels (sounds)")
     p_lib.add_argument("--category", help="for `preview --type sfx`: only this category")
     p_lib.add_argument("--no-voice", action="store_true", help="for `preview --type sfx`: do not announce each sound")

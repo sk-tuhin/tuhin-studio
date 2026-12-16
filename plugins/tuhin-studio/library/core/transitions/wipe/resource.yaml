@@ -1,0 +1,25 @@
+# Wipe: a ready-made transition, part of the Tuhin Studio core pack.
+# A video may change: duration, direction, color, sound (false, or another sound's id), volume_db, take.
+schema_version: 1
+id: wipe
+type: transition
+name: Wipe
+description: A soft-edged line sweeps across, uncovering the next scene.
+family: tech
+effect: wipe
+defaults:
+  duration: 0.6
+  direction: left
+sound:
+  id: swipe
+  volume_db: -9
+use_for:
+- before and after
+- comparisons
+- replacing one idea with another
+avoid_for:
+- emotional moments
+license:
+  id: MIT
+  file: ../../LICENSE-generated.txt
+  source: designed by Tuhin Studio

@@ -1,0 +1,26 @@
+# Blur dissolve: a ready-made transition, part of the Tuhin Studio core pack.
+# A video may change: duration, direction, color, sound (false, or another sound's id), volume_db, take.
+schema_version: 1
+id: blur-dissolve
+type: transition
+name: Blur dissolve
+description: Goes out of focus, crosses over, comes back into focus.
+family: cinematic
+effect: blur-dissolve
+settings:
+  blur: 1.0
+defaults:
+  duration: 0.8
+sound:
+  id: whoosh-soft
+  volume_db: -12
+use_for:
+- dreamy or reflective moments
+- memories
+- imagining
+avoid_for:
+- fast, energetic sections
+license:
+  id: MIT
+  file: ../../LICENSE-generated.txt
+  source: designed by Tuhin Studio

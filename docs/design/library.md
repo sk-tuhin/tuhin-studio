@@ -58,3 +58,20 @@ Fonts first; music, sound effects and icons follow one by one, in the same forma
 - At render time (assembly, not built yet): per-placement volume, ducking under the
   voice, trims and fades, placing by hit point; small random pitch and volume on
   repeats on top of the takes. Time-stretch only within about ±20%.
+
+## Transitions (decided 2026-12-16)
+
+- Ready-made templates in the library (`<pack>/transitions/<id>/resource.yaml`), no media:
+  effect, fixed look (`settings`), defaults, sound from the sound library, when to use.
+  Built once; a video only names one and may set duration, direction, colour, sound
+  (off or another id), volume, take. `transitions.join(a, b, name, out, **settings)`.
+- 12 in the core pack: cut, crossfade, dip to black, flash, push, whip, wipe, iris,
+  zoom in, zoom out, glitch, blur dissolve. Families: clean, energetic, cinematic, tech.
+- FFmpeg's own effects for crossfade, push (slide), wipe (smooth), iris (circle),
+  zoom in; the engine draws dip, flash, whip (motion blur), zoom out, glitch and blur
+  dissolve with NumPy and Pillow on the overlapping frames only. No MoviePy (whole video
+  through Python, slow) and no OpenCV for now (not needed; add only if quality or speed
+  falls short).
+- The scenes overlap for the duration, so the joined video is shorter by that much:
+  the planner must give scenes that much extra time. The sound's hit point lands on the
+  change. Morph and match cut are made inside the animation, not here.

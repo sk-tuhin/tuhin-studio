@@ -1,0 +1,23 @@
+# Dip to black: a ready-made transition, part of the Tuhin Studio core pack.
+# A video may change: duration, direction, color, sound (false, or another sound's id), volume_db, take.
+schema_version: 1
+id: dip-to-black
+type: transition
+name: Dip to black
+description: Fades out to a colour (black unless set), holds a moment, fades in.
+family: cinematic
+effect: dip
+defaults:
+  duration: 1.0
+  color: black
+use_for:
+- a new chapter or act
+- endings
+- a pause to let an idea land
+avoid_for:
+- inside a section
+- quick lists
+license:
+  id: MIT
+  file: ../../LICENSE-generated.txt
+  source: designed by Tuhin Studio

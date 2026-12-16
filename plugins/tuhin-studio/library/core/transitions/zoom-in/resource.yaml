@@ -1,0 +1,23 @@
+# Zoom in: a ready-made transition, part of the Tuhin Studio core pack.
+# A video may change: duration, direction, color, sound (false, or another sound's id), volume_db, take.
+schema_version: 1
+id: zoom-in
+type: transition
+name: Zoom in
+description: Dives into the current scene and comes out in the next.
+family: energetic
+effect: zoom-in
+defaults:
+  duration: 0.5
+sound:
+  id: sweep-up
+  volume_db: -9
+use_for:
+- going deeper into a detail
+- inside a system
+avoid_for:
+- stepping back to a summary
+license:
+  id: MIT
+  file: ../../LICENSE-generated.txt
+  source: designed by Tuhin Studio

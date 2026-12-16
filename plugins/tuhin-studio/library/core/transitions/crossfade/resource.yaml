@@ -1,0 +1,21 @@
+# Crossfade: a ready-made transition, part of the Tuhin Studio core pack.
+# A video may change: duration, direction, color, sound (false, or another sound's id), volume_db, take.
+schema_version: 1
+id: crossfade
+type: transition
+name: Crossfade
+description: One scene dissolves into the next.
+family: clean
+effect: crossfade
+defaults:
+  duration: 0.6
+use_for:
+- time passing
+- calm topics
+- related ideas
+avoid_for:
+- fast, energetic sections
+license:
+  id: MIT
+  file: ../../LICENSE-generated.txt
+  source: designed by Tuhin Studio

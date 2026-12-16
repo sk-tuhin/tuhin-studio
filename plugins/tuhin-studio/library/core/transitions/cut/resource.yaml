@@ -1,0 +1,18 @@
+# Cut: a ready-made transition, part of the Tuhin Studio core pack.
+# A video may change: duration, direction, color, sound (false, or another sound's id), volume_db, take.
+schema_version: 1
+id: cut
+type: transition
+name: Cut
+description: An instant change, no effect. The default for most scene changes.
+family: clean
+effect: cut
+use_for:
+- most scene changes
+- keeping pace
+avoid_for:
+- marking a new chapter
+license:
+  id: MIT
+  file: ../../LICENSE-generated.txt
+  source: designed by Tuhin Studio

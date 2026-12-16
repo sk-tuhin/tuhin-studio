@@ -1,0 +1,26 @@
+# Flash: a ready-made transition, part of the Tuhin Studio core pack.
+# A video may change: duration, direction, color, sound (false, or another sound's id), volume_db, take.
+schema_version: 1
+id: flash
+type: transition
+name: Flash
+description: A quick burst of light that reveals the next scene, with a hit.
+family: energetic
+effect: flash
+defaults:
+  duration: 0.5
+  color: white
+sound:
+  id: hit-heavy
+  volume_db: -6
+use_for:
+- a reveal
+- a big fact
+- a surprising result
+avoid_for:
+- calm topics
+- repeating often
+license:
+  id: MIT
+  file: ../../LICENSE-generated.txt
+  source: designed by Tuhin Studio

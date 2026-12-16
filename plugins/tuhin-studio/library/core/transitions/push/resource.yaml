@@ -1,0 +1,24 @@
+# Push: a ready-made transition, part of the Tuhin Studio core pack.
+# A video may change: duration, direction, color, sound (false, or another sound's id), volume_db, take.
+schema_version: 1
+id: push
+type: transition
+name: Push
+description: The next scene pushes the current one off the screen.
+family: clean
+effect: push
+defaults:
+  duration: 0.5
+  direction: left
+sound:
+  id: swish
+  volume_db: -9
+use_for:
+- the next item in a list or sequence
+- moving along a process
+avoid_for:
+- unrelated topics
+license:
+  id: MIT
+  file: ../../LICENSE-generated.txt
+  source: designed by Tuhin Studio

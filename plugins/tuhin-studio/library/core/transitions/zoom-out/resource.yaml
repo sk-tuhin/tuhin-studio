@@ -1,0 +1,26 @@
+# Zoom out: a ready-made transition, part of the Tuhin Studio core pack.
+# A video may change: duration, direction, color, sound (false, or another sound's id), volume_db, take.
+schema_version: 1
+id: zoom-out
+type: transition
+name: Zoom out
+description: The scene shrinks away while the next settles in behind it.
+family: energetic
+effect: zoom-out
+settings:
+  depth: 0.2
+defaults:
+  duration: 0.6
+sound:
+  id: sweep-down
+  volume_db: -9
+use_for:
+- pulling back to the big picture
+- summaries
+- context
+avoid_for:
+- going deeper into a detail
+license:
+  id: MIT
+  file: ../../LICENSE-generated.txt
+  source: designed by Tuhin Studio

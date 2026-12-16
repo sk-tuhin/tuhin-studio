@@ -1,0 +1,25 @@
+# Iris: a ready-made transition, part of the Tuhin Studio core pack.
+# A video may change: duration, direction, color, sound (false, or another sound's id), volume_db, take.
+schema_version: 1
+id: iris
+type: transition
+name: Iris
+description: A circle opens on the next scene (or closes on the current one).
+family: clean
+effect: iris
+defaults:
+  duration: 0.6
+  direction: open
+sound:
+  id: pop
+  volume_db: -9
+use_for:
+- focusing on one thing
+- playful topics
+- endings (close)
+avoid_for:
+- serious topics
+license:
+  id: MIT
+  file: ../../LICENSE-generated.txt
+  source: designed by Tuhin Studio

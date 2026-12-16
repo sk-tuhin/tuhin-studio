@@ -1,0 +1,28 @@
+# Whip: a ready-made transition, part of the Tuhin Studio core pack.
+# A video may change: duration, direction, color, sound (false, or another sound's id), volume_db, take.
+schema_version: 1
+id: whip
+type: transition
+name: Whip
+description: A fast slide with motion blur.
+family: energetic
+effect: whip
+settings:
+  blur: 1.0
+defaults:
+  duration: 0.4
+  direction: left
+sound:
+  id: whoosh-fast
+  volume_db: -6
+use_for:
+- a quick change of topic
+- energy
+- jumping between examples
+avoid_for:
+- calm topics
+- chapter breaks
+license:
+  id: MIT
+  file: ../../LICENSE-generated.txt
+  source: designed by Tuhin Studio
